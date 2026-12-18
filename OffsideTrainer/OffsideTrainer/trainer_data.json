@@ -13,6 +13,10 @@
         "en": "Correct",
         "ru": "Верно"
       },
+      "stat_not_correct": {
+        "en": "Not correct",
+        "ru": "Неверно"
+      },
       "stat_missed": {
         "en": "Missed",
         "ru": "Пропущено"

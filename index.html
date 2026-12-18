@@ -148,10 +148,7 @@
 <header>
   <div class="stats">
     <span class="stat good">✅ <span data-i18n="stat_correct">Correct</span> <b id="stCorrect">0</b></span>
-    <span class="stat bad">⏱ <span data-i18n="stat_missed">Missed</span> <b id="stMissed">0</b></span>
-    <span class="stat bad">🚫 <span data-i18n="stat_wrong">Wrong flags</span> <b id="stWrong">0</b></span>
-    <span class="stat">📈 <span data-i18n="stat_accuracy">Accuracy</span> <b id="stAcc">—</b></span>
-    <span class="stat">🔥 <span data-i18n="stat_streak">Streak</span> <b id="stStreak">0</b></span>
+    <span class="stat bad">❌ <span data-i18n="stat_not_correct">Not correct</span> <b id="stNotCorrect">0</b></span>
   </div>
   <div class="lang-switch" id="langSwitch">
     <button data-lang="en" class="active">EN</button>
@@ -692,6 +689,7 @@ const I18N = {
     title: 'Offside Trainer',
     tagline: 'Linesman / assistant-referee practice — judge at the moment the ball is played',
     stat_correct: 'Correct',
+    stat_not_correct: 'Not correct',
     stat_missed: 'Missed',
     stat_wrong: 'Wrong flags',
     stat_accuracy: 'Accuracy',
@@ -739,6 +737,7 @@ const I18N = {
     title: 'Тренировка офсайда',
     tagline: 'Практика для бокового судьи — оценивайте в момент передачи мяча',
     stat_correct: 'Верно',
+    stat_not_correct: 'Неверно',
     stat_missed: 'Пропущено',
     stat_wrong: 'Ложные сигналы',
     stat_accuracy: 'Точность',
@@ -1314,10 +1313,7 @@ function updateStats(choice, correct, wasOffside){
     s.streak = 0;
   }
   el('stCorrect').textContent = s.correct + s.playOn;
-  el('stMissed').textContent = s.missed;
-  el('stWrong').textContent = s.wrong;
-  el('stAcc').textContent = Math.round(100 * (s.correct + s.playOn) / s.total) + '%';
-  el('stStreak').textContent = s.streak + (s.streak > 0 ? ' 🔥' : '');
+  el('stNotCorrect').textContent = s.missed + s.wrong;
 }
 
 /* ============================ Result rendering ============================ */

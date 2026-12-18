@@ -54,12 +54,7 @@ struct OffsideTrainerView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 statPill("✅ " + app.text(ui, "stat_correct"), "\(game.stats.correctTotal)", color: Theme.ok)
-                statPill("⏱ " + app.text(ui, "stat_missed"), "\(game.stats.missed)", color: Theme.danger)
-                statPill("🚫 " + app.text(ui, "stat_wrong"), "\(game.stats.wrong)", color: Theme.danger)
-                statPill("📈 " + app.text(ui, "stat_accuracy"),
-                         game.stats.total > 0 ? "\(game.stats.accuracy)%" : "—")
-                statPill("🔥 " + app.text(ui, "stat_streak"),
-                         game.stats.streak > 0 ? "\(game.stats.streak) 🔥" : "\(game.stats.streak)")
+                statPill("❌ " + app.text(ui, "stat_not_correct"), "\(game.stats.missed + game.stats.wrong)", color: Theme.danger)
             }
         }
     }
