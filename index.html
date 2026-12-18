@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offside Trainer — Linesman Practice</title>
+<style>
+  :root{
+    --green:#0b7a3b; --green-dark:#075f2e; --stripe:#0d8842; --stripe2:#0a7036;
+    --line:#f4f7f5; --red:#e0393f; --blue:#2b6bd6; --amber:#f5b81c;
+    --ink:#17211b; --paper:#f6f8f5; --card:#ffffff; --muted:#5c6b61;
+    --accent:#0b7a3b; --danger:#d0303f; --ok:#1f9d55;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#eef3ee,#e2eae3);
+    color:var(--ink); min-height:100vh;
+  }
+  header{
+    background:var(--green-dark); color:#fff; padding:14px 22px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.18);
+  }
+  header h1{margin:0; font-size:1.25rem; letter-spacing:.3px; display:flex; align-items:center; gap:10px}
+  header h1 .flag{font-size:1.4rem}
+  header .tagline{font-size:.8rem; opacity:.85; font-weight:400; margin-top:2px}
+  .header-right{display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+  .lang-switch{display:flex; gap:3px; background:rgba(255,255,255,.12); border-radius:10px; padding:3px}
+  .lang-switch button{
+    background:transparent; color:#fff; border:none; border-radius:7px;
+    padding:4px 11px; font-size:.78rem; font-weight:700; letter-spacing:.5px; cursor:pointer;
+    transition:background .12s, color .12s;
+  }
+  .lang-switch button.active{background:#fff; color:var(--green-dark)}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.85rem; justify-content:flex-end}
+  .stat{background:rgba(255,255,255,.12); border-radius:10px; padding:6px 11px; white-space:nowrap}
+  .stat b{font-size:1rem}
+  .stat.good b{color:#7ee2a4}
+  .stat.bad b{color:#ffb4b4}
+  main{max-width:1180px; margin:0 auto; padding:20px; display:grid; grid-template-columns:minmax(300px, 520px) 1fr; gap:22px; align-items:start}
+  @media (max-width:820px){ main{grid-template-columns:1fr} }
+
+  .pitch-wrap{display:flex; flex-direction:column; gap:12px}
+  .banner{
+    background:var(--card); border:1px solid #d9e2da; border-radius:14px;
+    padding:12px 16px; box-shadow:0 1px 4px rgba(0,0,0,.05);
+  }
+  .banner-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px}
+  .banner .chip{
+    display:inline-block; background:#e7f3ea; color:var(--green-dark);
+    font-size:.72rem; font-weight:600; letter-spacing:.4px; text-transform:uppercase;
+    border-radius:999px; padding:3px 10px;
+  }
+  .scnum{
+    display:inline-block; background:var(--green-dark); color:#fff;
+    font-size:.72rem; font-weight:700; letter-spacing:.4px;
+    border-radius:999px; padding:3px 10px;
+  }
+  .banner p{margin:0; font-size:1.02rem; line-height:1.45}
+  .banner p .hint{color:var(--muted); font-size:.86rem}
+
+  .frame{
+    position:relative; background:#0a4a24; border-radius:16px; padding:10px;
+    box-shadow:0 6px 22px rgba(0,0,0,.22); border:3px solid #063a1c;
+  }
+  canvas{display:block; width:100%; height:auto; border-radius:8px; background:var(--green)}
+
+  .panel{display:flex; flex-direction:column; gap:14px}
+  .card{background:var(--card); border:1px solid #d9e2da; border-radius:14px; padding:16px; box-shadow:0 1px 4px rgba(0,0,0,.05)}
+
+  .controls{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  #playBtn,#replayBtn,#nextBtn{grid-column:1 / -1}
+  .jump{margin-bottom:12px}
+  .jump select{
+    width:100%; font-family:inherit; font-size:.9rem; padding:10px 12px;
+    border-radius:10px; border:1px solid #cbd6cc; background:#fff; color:var(--ink);
+  }
+  .order-row{display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:.82rem; color:var(--muted)}
+  .order-label{white-space:nowrap}
+  .seg{display:flex; gap:3px; background:#e7ece8; border-radius:9px; padding:3px}
+  .seg button{
+    background:transparent; color:var(--ink); border:none; border-radius:7px;
+    padding:5px 11px; font-size:.78rem; font-weight:700; cursor:pointer;
+  }
+  .seg button.active{background:#fff; color:var(--green-dark); box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  button{
+    font-family:inherit; border:none; cursor:pointer; border-radius:12px;
+    font-size:1rem; font-weight:700; padding:14px 18px; transition:transform .06s, box-shadow .12s, opacity .12s;
+  }
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.4; cursor:not-allowed; transform:none}
+  #playBtn{background:#0b7a3b; color:#fff}
+  #playBtn:hover:not(:disabled){background:#096b34}
+  #flagBtn{
+    background:linear-gradient(180deg,#2fb46b,#1f9d55); color:#fff;
+    font-size:1.2rem; padding:20px 14px; box-shadow:0 5px 0 #14713c;
+  }
+  #flagBtn:hover:not(:disabled){box-shadow:0 3px 0 #14713c; transform:translateY(2px)}
+  #flagBtn:active{box-shadow:0 1px 0 #14713c; transform:translateY(4px)}
+  #noOffBtn{
+    background:linear-gradient(180deg,#ff4b57,#d0303f); color:#fff;
+    font-size:1.2rem; padding:20px 14px; box-shadow:0 5px 0 #8f1f2a;
+  }
+  #noOffBtn:hover:not(:disabled){box-shadow:0 3px 0 #8f1f2a; transform:translateY(2px)}
+  #noOffBtn:active{box-shadow:0 1px 0 #8f1f2a; transform:translateY(4px)}
+  #nextBtn{background:#1f6fb0; color:#fff; display:none}
+  #nextBtn:hover:not(:disabled){background:#1a5f99}
+  #replayBtn{background:#7a6bb0; color:#fff}
+  #replayBtn:hover:not(:disabled){background:#6a5b9f}
+
+  .kbd{font-size:.75rem; color:var(--muted); text-align:center}
+
+  #result{min-height:60px}
+  #result .verdict{font-size:1.15rem; font-weight:800; margin-bottom:8px; display:flex; align-items:center; gap:8px}
+  #result .verdict.offside{color:var(--danger)}
+  #result .verdict.onside{color:var(--ok)}
+  #result .reason{color:var(--ink); line-height:1.5}
+  #result ol{margin:10px 0 0; padding-left:20px}
+  #result ol li{margin:8px 0; line-height:1.5}
+  #result ol li b{color:var(--green-dark)}
+
+  .rules summary{cursor:pointer; font-weight:700; color:var(--green-dark)}
+  .rules ul{margin:10px 0 0; padding-left:20px}
+  .rules li{margin:7px 0; line-height:1.45}
+  .rules .fine{color:var(--muted); font-size:.82rem; margin-top:8px; font-style:italic}
+
+  .legend{display:flex; flex-wrap:wrap; gap:10px; font-size:.78rem; color:var(--muted); margin-top:10px}
+  .legend span{display:flex; align-items:center; gap:5px}
+  .dot{width:12px; height:12px; border-radius:50%; display:inline-block}
+
+  .toast{
+    position:fixed; top:16px; left:50%; z-index:1000;
+    transform:translateX(-50%) translateY(-24px);
+    padding:10px 22px; border-radius:999px; color:#fff;
+    font-weight:800; font-size:1rem; text-align:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    box-shadow:0 6px 18px rgba(0,0,0,.3); max-width:90%;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  .toast.good{background:#14532d}
+  .toast.bad{background:#7f1d1d}
+</style>
+</head>
+<body>
+<header>
+  <div class="stats">
+    <span class="stat good">✅ <span data-i18n="stat_correct">Correct</span> <b id="stCorrect">0</b></span>
+    <span class="stat bad">⏱ <span data-i18n="stat_missed">Missed</span> <b id="stMissed">0</b></span>
+    <span class="stat bad">🚫 <span data-i18n="stat_wrong">Wrong flags</span> <b id="stWrong">0</b></span>
+    <span class="stat">📈 <span data-i18n="stat_accuracy">Accuracy</span> <b id="stAcc">—</b></span>
+    <span class="stat">🔥 <span data-i18n="stat_streak">Streak</span> <b id="stStreak">0</b></span>
+  </div>
+  <div class="lang-switch" id="langSwitch">
+    <button data-lang="en" class="active">EN</button>
+    <button data-lang="ru">RU</button>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+
+<main>
+  <section class="pitch-wrap">
+    <div class="banner">
+      <div class="banner-top">
+        <div class="scnum" id="scnum">Scenario #1</div>
+        <div class="chip" id="chip">—</div>
+      </div>
+      <p id="situation">Loading…</p>
+    </div>
+    <div class="frame">
+      <canvas id="pitch"></canvas>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <div class="card">
+      <div class="jump">
+        <select id="scenarioSelect"></select>
+      </div>
+      <div class="order-row">
+        <span class="order-label" data-i18n="order_label">Order:</span>
+        <div class="seg" id="orderSeg">
+          <button type="button" data-order="sequential" class="active" data-i18n="order_sequential">Consecutive</button>
+          <button type="button" data-order="random" data-i18n="order_random">Random</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="playBtn" data-i18n="btn_play">▶ Play the ball</button>
+        <button id="flagBtn" data-i18n="btn_offside" disabled>🚩 OFFSIDE</button>
+        <button id="noOffBtn" data-i18n="btn_no_offside" disabled>✅ NO OFFSIDE</button>
+        <button id="replayBtn" data-i18n="btn_replay" style="display:none">↻ Replay the ball</button>
+        <button id="nextBtn" data-i18n="btn_next">Next scenario ▶</button>
+      </div>
+      <div class="kbd" data-i18n-html="kbd">Shortcuts: <b>Space</b> Offside · <b>N</b> No offside · <b>Enter</b> play/next · <b>R</b> replay</div>
+    </div>
+
+    <div class="card" id="result" aria-live="polite"></div>
+
+    <div class="card rules">
+      <details open>
+        <summary data-i18n="rules_title">📖 Offside — quick rules reference</summary>
+        <ul id="rulesList">
+          <li><b>Offside position:</b> any part of the head, body or feet is in the opponents' half <b>and</b> nearer to the goal line than <b>both</b> the ball and the second-last opponent.</li>
+          <li><b>Level</b> with the second-last opponent (or last two) = <b>onside</b>.</li>
+          <li><b>Behind the ball</b>, in <b>your own half</b>, or on the <b>halfway line</b> = <b>onside</b>.</li>
+          <li>Being in an offside position is <b>not</b> an offence by itself — you must become involved in <b>active play</b>.</li>
+          <li><b>Interfering with play:</b> playing or touching a ball passed/touched by a team-mate.</li>
+          <li><b>Interfering with an opponent:</b> blocking their line of vision, or challenging them for the ball.</li>
+          <li><b>Gaining an advantage:</b> playing a ball that rebounded off the goalpost/crossbar, or after a <b>deliberate save</b> by an opponent.</li>
+          <li><b>No offside</b> when the ball comes <b>directly</b> from a <b>goal kick</b>, <b>throw-in</b>, or <b>corner kick</b>.</li>
+          <li>A <b>deliberate play</b> by an opponent (not a save) means <b>no</b> offside, even from an offside position.</li>
+          <li><b>Judge at the moment the ball is played or touched</b> by a team-mate — not when it is received.</li>
+        </ul>
+        <div class="fine" data-i18n="rules_fine">Based on IFAB Laws of the Game — Law 11 (Offside).</div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+
+/* ============================ Pitch geometry ============================ */
+const PW = 680, PH = 755.4, M = 34;         // logical canvas size + margin (field 0.7x length)
+const canvas = document.getElementById('pitch');
+const ctx = canvas.getContext('2d');
+
+function resize(){
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = PW * dpr;
+  canvas.height = PH * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+const fx = x => M + x * (PW - 2*M);   // x: 0..1 across pitch
+const fy = y => M + y * (PH - 2*M);   // y: 0 (top goal) .. 1 (own goal)
+
+/* ============================ Scenario library ============================ */
+// red attacks TOWARD the top (y=0). Offside line is judged near the top goal.
+function A(x,y,n,run){ return {x,y,n,t:'red', run:run||null}; }
+function D(x,y,n,run){ return {x,y,n,t:'blue', run:run||null}; }
+function GK(x,y){ return {x,y,n:1,t:'gk', run:null}; }
+
+const SCENARIOS = [
+  {
+    id:'clear-offside', category:'Interfering with play',
+    situation:'Open play. Red #8 threads a through-ball toward goal.',
+    red:[A(0.45,0.52,8), A(0.50,0.24,9), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the ball is played by <b>Red #8</b>.',
+      'Find the <b>second-last opponent</b> — the defender nearest the goal line after the goalkeeper. The offside line is drawn level with them (dashed line).',
+      '<b>Red #9</b> has part of his body nearer to the goal line than <b>both</b> the ball and that second-last opponent → he is in an <b>offside position</b>.',
+      'He then plays the ball — that is <b>interfering with play</b>.',
+      'Offside position + involvement = <b>offside offence</b>. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'level', category:'Level = onside',
+    situation:'Open play. Red #8 plays a ball over the top of the defence.',
+    red:[A(0.45,0.52,8), A(0.38,0.32,9), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside — Red #9 is <b>level</b> with the second-last opponent, so he is not in an offside position.',
+    steps:[]
+  },
+  {
+    id:'behind-ball', category:'Behind the ball',
+    situation:'Open play. Red #8 has broken the line and slips a pass to his support runner.',
+    red:[A(0.45,0.30,8), A(0.60,0.33,9), A(0.72,0.40,10), A(0.20,0.44,7)],
+    blue:[D(0.30,0.34,3), D(0.55,0.40,4), D(0.72,0.44,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.30}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside — Red #9 is <b>behind (or level with) the ball</b> when it is played, so he cannot be offside.',
+    steps:[]
+  },
+  {
+    id:'own-half', category:'Own half',
+    situation:'Open play. Red is building up deep in their own half.',
+    red:[A(0.50,0.60,8), A(0.50,0.55,9), A(0.75,0.52,10), A(0.25,0.62,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
+    steps:[]
+  },
+  {
+    id:'halfway', category:'Halfway line',
+    situation:'Open play. Red plays a long ball from inside their own half.',
+    red:[A(0.50,0.58,8), A(0.42,0.50,9), A(0.72,0.44,10), A(0.20,0.55,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.',
+    steps:[]
+  },
+  {
+    id:'corner', category:'Corner kick — no offside',
+    situation:'Corner kick. Red #7 swings the ball into the box.',
+    red:[A(-0.012,-0.012,7), A(0.30,0.14,9), A(0.60,0.22,10), A(0.20,0.30,8)],
+    blue:[D(0.35,0.20,3), D(0.55,0.22,4), D(0.75,0.26,5)], gk:GK(0.50,0.06),
+    ball:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:true,
+    noOffside:'No offside — the ball came <b>directly from a corner kick</b>. There is no offside from a corner kick.',
+    steps:[]
+  },
+  {
+    id:'throwin', category:'Throw-in — no offside',
+    situation:'Throw-in. Red #2 launches a long throw into the penalty area.',
+    red:[A(-0.028,0.45,2), A(0.45,0.20,9), A(0.70,0.40,10), A(0.25,0.50,8)],
+    blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:-0.028,y:0.45}, passer:0, subject:1, involved:'play', exempt:true,
+    noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
+    steps:[]
+  },
+  {
+    id:'goalkick', category:'Goal kick — no offside',
+    situation:"Goal kick. Red's goalkeeper plays it long upfield.",
+    red:[A(0.50,0.95,1), A(0.50,0.18,9), A(0.70,0.34,10), A(0.28,0.44,7)],
+    blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
+    noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
+    steps:[]
+  },
+  {
+    id:'not-involved', category:'Not involved',
+    situation:'Open play. Red #8 passes — but watch which player actually goes for the ball.',
+    red:[A(0.50,0.50,8), A(0.30,0.22,9), A(0.65,0.32,10), A(0.20,0.55,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.34,4), D(0.72,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'none', exempt:false,
+    passTarget:{x:0.65,y:0.32},
+    noOffside:'No offside — Red #9 is in an offside position, but he does <b>not</b> touch the ball or interfere with an opponent. Being in an offside position alone is <b>not</b> an offence.',
+    steps:[]
+  },
+  {
+    id:'blocking-vision', category:'Blocking the keeper',
+    situation:'Open play. Red #10 shoots from the edge of the box — an attacker is right in front of the keeper.',
+    red:[A(0.50,0.195,10), A(0.50,0.10,9), A(0.18,0.26,8), A(0.78,0.27,7)],
+    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.195}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
+    passTarget:{x:0.50,y:0.04},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).',
+      'Red #9 is standing directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b> to the ball.',
+      '<b>Touching the ball is not required</b> — a player in an offside position is also penalised for <b>interfering with an opponent</b>. Clearly obstructing the keeper’s line of vision counts.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'challenge', category:'Challenging an opponent',
+    situation:'Open play. A ball into the channel — an attacker races in to challenge for it.',
+    red:[A(0.50,0.46,8), A(0.36,0.26,9), A(0.70,0.40,10), A(0.20,0.50,7)],
+    blue:[D(0.34,0.30,3), D(0.60,0.34,4), D(0.75,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.46}, passer:0, subject:1, involved:'opponent-challenge', exempt:false,
+    via:[{x:0.34, y:0.30, touch:true, label:'challenge for the ball'}],
+    passTarget:{x:0.34,y:0.30},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the pass is played by <b>Red #8</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'Red #9 runs in and <b>challenges the defender (Blue #3) for the ball</b>, preventing the defender from playing it.',
+      '<b>Red #9 does not need to touch the ball</b> — challenging an opponent for the ball is itself <b>interfering with an opponent</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'rebound', category:'Rebound (gaining advantage)',
+    situation:'Open play. Red #10 shoots — the ball rebounds off the post.',
+    red:[A(0.50,0.20,10), A(0.38,0.10,9), A(0.20,0.28,8), A(0.78,0.29,7)],
+    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-rebound', exempt:false,
+    via:[{x:0.44, y:0.02, touch:true, label:'rebound off the post'}],
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'The ball <b>rebounded off the goalpost/crossbar</b> to Red #9, who then plays it.',
+      'Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩'
+    ]
+  },
+  {
+    id:'save', category:'Deliberate save (gaining advantage)',
+    situation:'Open play. Red #10 shoots — the keeper parries it away.',
+    red:[A(0.50,0.20,10), A(0.43,0.10,9), A(0.22,0.28,8), A(0.78,0.29,7)],
+    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-save', exempt:false,
+    via:[{x:0.50, y:0.09, touch:true, label:'save by the keeper'}],
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'The goalkeeper makes a <b>deliberate save</b> (stops a ball going near the goal).',
+      'A save is <b>not</b> a “deliberate play” by an opponent, so Red #9 has <b>gained an advantage</b>. Offside offence. 🚩'
+    ]
+  },
+  {
+    id:'deliberate-play', category:'Deliberate play by opponent',
+    situation:'Open play. A defender gets a deliberate touch on the ball before it reaches the striker.',
+    red:[A(0.50,0.50,8), A(0.40,0.20,9), A(0.72,0.42,10), A(0.20,0.54,7)],
+    blue:[D(0.30,0.30,3), D(0.50,0.34,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
+    via:[{x:0.50, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
+    noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
+    steps:[]
+  },
+  {
+    id:'freekick-offside', category:'Free kick — offside',
+    situation:'Free kick. Red #6 delivers the ball into the penalty area.',
+    red:[A(0.50,0.55,6), A(0.50,0.22,9), A(0.72,0.44,10), A(0.25,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.55}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
+      'A free kick is judged <b>exactly like open play</b> — there is <b>no</b> offside exemption.',
+      '<b>Red #9</b> is beyond the second-last opponent → offside position, and he plays the ball.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'freekick-onside', category:'Free kick — onside',
+    situation:'Free kick. Red #6 clips the ball over the top of the defence.',
+    red:[A(0.50,0.55,6), A(0.42,0.34,9), A(0.72,0.44,10), A(0.25,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.55}, passer:0, subject:1, involved:'play', exempt:false,
+    noOffside:'No offside — Red #9 was <b>onside</b> (behind the second-last opponent) when the free kick was taken.',
+    steps:[]
+  },
+  {
+    id:'runner-offside', category:'Runner — early sprint, offside',
+    situation:'Open play. Red #9 makes an early sprint as Red #8 plays a through-ball.',
+    red:[A(0.45,0.52,8), A(0.42,0.24,9,{x:0.48,y:0.15}), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.48,y:0.17},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment <b>Red #8</b> plays the through-ball.',
+      'The second-last opponent is Blue #3, so the offside line runs through him.',
+      '<b>Red #9</b> had already started his run and is nearer the goal line than the line → <b>offside position</b> at the moment of the pass.',
+      'He then plays the ball — <b>interfering with play</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'runner-onside', category:'Runner — well-timed run, onside',
+    situation:'Open play. Red #9 times his run as Red #8 plays the pass.',
+    red:[A(0.45,0.52,8), A(0.40,0.30,9,{x:0.48,y:0.15}), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.48,y:0.17},
+    noOffside:'No offside — <b>Red #9</b> was <b>level with the second-last opponent</b> when the ball was played. His run was well timed, so he is onside.',
+    steps:[]
+  },
+  {
+    id:'runner-halfway', category:'Runner from halfway line — onside',
+    situation:'Open play. Red #9 starts on the halfway line and bursts forward onto a long ball.',
+    red:[A(0.50,0.60,8), A(0.45,0.50,9,{x:0.48,y:0.32}), A(0.72,0.46,10), A(0.20,0.55,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.48,y:0.30},
+    noOffside:'No offside — <b>Red #9</b> was on the <b>halfway line</b> (his own half) when the ball was played, so he cannot be offside. He then runs forward onto the ball.',
+    steps:[]
+  },
+  {
+    id:'short-corner-cross', category:'Short corner → cross (offside)',
+    situation:'Corner taken short to Red #8, who then crosses the ball into the box.',
+    red:[A(0.20,0.14,8), A(0.42,0.10,9,{x:0.45,y:0.07}), A(-0.012,-0.012,7), A(0.70,0.30,10)],
+    blue:[D(0.30,0.16,3), D(0.55,0.18,4), D(0.75,0.20,5)], gk:GK(0.50,0.06),
+    ball:{x:0.20,y:0.14}, ballStart:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:false,
+    via:[{x:0.20, y:0.14, touch:true, label:'short corner to Red #8'}],
+    passTarget:{x:0.44,y:0.09},
+    animDur:1500,
+    noOffside:'No offside.',
+    steps:[
+      'No offside <b>directly</b> from a corner kick — but this corner was taken <b>short</b>, so the exemption is over.',
+      'The moment to judge is when <b>Red #8</b> plays the ball again (the cross), not the corner itself.',
+      'The second-last opponent is Blue #3, so the line runs through him.',
+      '<b>Red #9</b> is beyond the line at that moment → offside position, and he plays the ball.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'penalty-rebound', category:'Penalty rebound — no offside',
+    situation:"Penalty. Red #9's shot rebounds off the post, and Red #10 taps in the rebound.",
+    red:[A(0.50,0.105,9), A(0.62,0.28,10,{x:0.58,y:0.16}), A(0.30,0.32,7), A(0.72,0.36,8)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.105}, passer:0, subject:1, involved:'none', exempt:true,
+    via:[{x:0.50, y:0.04, touch:true, label:'rebound off the post'}],
+    passTarget:{x:0.58,y:0.16},
+    noOffside:'No offside — at a penalty, every other attacker must be <b>behind the ball</b>, so <b>Red #10</b> was onside when the penalty was taken. He can score the rebound.',
+    steps:[]
+  },
+  {
+    id:'offside-mirror', category:'Interfering with play',
+    situation:'Open play. A through-ball is played from the right side.',
+    red:[A(0.55,0.52,11), A(0.50,0.24,9), A(0.28,0.46,10), A(0.80,0.50,7)],
+    blue:[D(0.70,0.32,3), D(0.45,0.36,4), D(0.28,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.55,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.50,y:0.24},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the ball is played by <b>Red #11</b>.',
+      'The second-last opponent is Blue #3 — the offside line runs through him.',
+      '<b>Red #9</b> is nearer the goal line than <b>both</b> the ball and that defender → <b>offside position</b>.',
+      'He then plays the ball — <b>interfering with play</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'offside-farpost', category:'Interfering with play',
+    situation:'Open play. A cross is whipped in toward the far post.',
+    red:[A(0.15,0.25,7), A(0.80,0.10,9), A(0.50,0.30,10), A(0.28,0.36,8)],
+    blue:[D(0.35,0.14,3), D(0.60,0.16,4), D(0.78,0.18,5)], gk:GK(0.50,0.06),
+    ball:{x:0.15,y:0.25}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.80,y:0.10},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the cross is played by <b>Red #7</b>.',
+      'The second-last opponent is Blue #3, so the offside line runs through him.',
+      '<b>Red #9</b> at the far post is nearer the goal line than both the ball and Blue #3 → <b>offside position</b>.',
+      'He then heads/plays the ball — <b>interfering with play</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'level-2', category:'Level = onside',
+    situation:'Open play. Red #9 is level with the last defender as the pass is played.',
+    red:[A(0.50,0.50,8), A(0.62,0.32,9), A(0.28,0.44,10), A(0.80,0.48,7)],
+    blue:[D(0.30,0.28,3), D(0.62,0.32,4), D(0.78,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.62,y:0.32},
+    noOffside:'No offside — Red #9 is <b>level</b> with the second-last opponent (Blue #4), so he is not in an offside position.',
+    steps:[]
+  },
+  {
+    id:'behind-ball-2', category:'Behind the ball',
+    situation:'Open play. Red #8 has gone past the defence and squares it back.',
+    red:[A(0.45,0.22,8), A(0.55,0.26,9), A(0.75,0.40,10), A(0.25,0.45,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.22}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.55,y:0.26},
+    noOffside:'No offside — Red #9 is <b>behind the ball</b> when it is played (and behind the second-last opponent), so he cannot be offside.',
+    steps:[]
+  },
+  {
+    id:'own-half-2', category:'Own half',
+    situation:'Open play. Red plays a long ball from deep in their own half.',
+    red:[A(0.50,0.62,8), A(0.55,0.72,9), A(0.75,0.70,10), A(0.25,0.65,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.62}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.55,y:0.72},
+    noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
+    steps:[]
+  },
+  {
+    id:'halfway-2', category:'Halfway line',
+    situation:'Open play. Red #9 stands on the halfway line as the ball is played.',
+    red:[A(0.50,0.58,8), A(0.60,0.50,9), A(0.30,0.55,10), A(0.80,0.52,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.60,y:0.50},
+    noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half.',
+    steps:[]
+  },
+  {
+    id:'throwin-2', category:'Throw-in — no offside',
+    situation:'Throw-in. Red #2 hurls a long throw toward the back post.',
+    red:[A(-0.028,0.40,2), A(0.60,0.10,9), A(0.35,0.30,10), A(0.20,0.50,8)],
+    blue:[D(0.40,0.16,3), D(0.60,0.18,4), D(0.78,0.20,5)], gk:GK(0.50,0.06),
+    ball:{x:-0.028,y:0.40}, passer:0, subject:1, involved:'play', exempt:true,
+    passTarget:{x:0.60,y:0.10},
+    noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
+    steps:[]
+  },
+  {
+    id:'goalkick-2', category:'Goal kick — no offside',
+    situation:'Goal kick. The keeper launches it long to a deep runner.',
+    red:[A(0.50,0.95,1), A(0.45,0.16,9), A(0.65,0.30,10), A(0.25,0.40,7)],
+    blue:[D(0.35,0.28,3), D(0.55,0.31,4), D(0.75,0.34,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
+    passTarget:{x:0.45,y:0.16},
+    noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
+    steps:[]
+  },
+  {
+    id:'freekick-2', category:'Free kick — offside',
+    situation:'Free kick. Red #6 curls it toward the far post.',
+    red:[A(0.25,0.50,6), A(0.70,0.20,9), A(0.50,0.35,10), A(0.45,0.45,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.25,y:0.50}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.70,y:0.20},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
+      'A free kick is judged <b>like open play</b> — no offside exemption.',
+      '<b>Red #9</b> at the far post is beyond the second-last opponent → offside position, and he plays the ball.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'deliberate-play-2', category:'Deliberate play by opponent',
+    situation:'Open play. A defender deliberately heads the ball clear.',
+    red:[A(0.50,0.50,8), A(0.62,0.18,9), A(0.30,0.40,10), A(0.80,0.45,7)],
+    blue:[D(0.35,0.30,3), D(0.62,0.34,4), D(0.78,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
+    via:[{x:0.62, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
+    noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
+    steps:[]
+  },
+  {
+    id:'rebound-crossbar', category:'Rebound (gaining advantage)',
+    situation:"Open play. Red #10's shot comes back off the crossbar.",
+    red:[A(0.50,0.20,10), A(0.30,0.08,9), A(0.20,0.30,8), A(0.75,0.32,7)],
+    blue:[D(0.32,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-rebound', exempt:false,
+    via:[{x:0.50, y:0.015, touch:true, label:'rebound off the crossbar'}],
+    passTarget:{x:0.30,y:0.08},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'The ball <b>rebounds off the crossbar</b> to Red #9, who then plays it.',
+      'Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩'
+    ]
+  },
+  {
+    id:'blocking-freekick', category:'Blocking the keeper',
+    situation:'Free kick. The ball is driven goalwards with an attacker screening the keeper.',
+    red:[A(0.50,0.50,6), A(0.50,0.10,9), A(0.30,0.30,10), A(0.70,0.32,7)],
+    blue:[D(0.32,0.18,3), D(0.55,0.20,4), D(0.72,0.22,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
+    passTarget:{x:0.50,y:0.04},
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).',
+      'Red #9 stands directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b>.',
+      '<b>Touching the ball is not required</b> — obstructing the keeper is <b>interfering with an opponent</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  }
+];
+
+/* ============================ Offside logic ============================ */
+const OFFENCE_INVOLVED = new Set(['play','opponent-blocking','opponent-challenge','advantage-rebound','advantage-save']);
+
+// Compute offside line & whether the subject is in an offside position.
+function computeLine(sc){
+  const opps = [...sc.blue, sc.gk].slice().sort((a,b)=>a.y - b.y);
+  const secondLast = opps[1] || opps[0];
+  const lineY = Math.min(sc.ball.y, secondLast.y);
+  const subject = sc.red[sc.subject];
+  const inOffsidePosition = subject.y < lineY && subject.y < 0.5;
+  return { secondLast, lineY, inOffsidePosition };
+}
+
+function evaluate(sc){
+  const { inOffsidePosition } = computeLine(sc);
+  const isOffside = inOffsidePosition && OFFENCE_INVOLVED.has(sc.involved) && !sc.exempt;
+  return isOffside;
+}
+
+/* ============================ State machine ============================ */
+const state = {
+  phase:'setup',          // setup | live | replay | result
+  sc:null,
+  scNum:1,
+  isOffside:false,
+  anim:{path:[], start:0, dur:900, touch:null, touchT:null},
+  order:[], idx:0,
+  randomOrder: (localStorage.getItem('offside-order') || 'sequential') === 'random',
+  lastChoice:null, lastCorrect:false,
+  stats:{correct:0, missed:0, wrong:0, playOn:0, streak:0, best:0, total:0},
+};
+
+const el = id => document.getElementById(id);
+const playBtn = el('playBtn'), flagBtn = el('flagBtn'), noOffBtn = el('noOffBtn'), nextBtn = el('nextBtn'), replayBtn = el('replayBtn'), scenarioSelect = el('scenarioSelect');
+const resultEl = el('result'), situationEl = el('situation'), chipEl = el('chip'), scnumEl = el('scnum');
+
+/* ============================ i18n ============================ */
+let lang = localStorage.getItem('offside-lang') || 'en';
+if(lang !== 'en' && lang !== 'ru') lang = 'en';
+
+const I18N = {
+  en: {
+    title: 'Offside Trainer',
+    tagline: 'Linesman / assistant-referee practice — judge at the moment the ball is played',
+    stat_correct: 'Correct',
+    stat_missed: 'Missed',
+    stat_wrong: 'Wrong flags',
+    stat_accuracy: 'Accuracy',
+    stat_streak: 'Streak',
+    scenario_of: 'Scenario #{n} of {m}',
+    jump_label: 'Jump to scenario:',
+    order_label: 'Order:',
+    order_random: 'Random',
+    order_sequential: 'Consecutive',
+    btn_play: '▶ Play the ball',
+    btn_offside: '🚩 OFFSIDE',
+    btn_no_offside: '✅ NO OFFSIDE',
+    btn_replay: '↻ Replay the ball',
+    btn_next: 'Next scenario ▶',
+    kbd: 'Shortcuts: <b>Space</b> Offside · <b>N</b> No offside · <b>Enter</b> play/next · <b>R</b> replay',
+    legend_attack: 'Attacking team',
+    legend_defenders: 'Defenders',
+    legend_gk: 'Goalkeeper',
+    legend_line: '◌ offside line drawn level with the second-last opponent',
+    rules_title: '📖 Offside — quick rules reference',
+    rules_fine: 'Based on IFAB Laws of the Game — Law 11 (Offside).',
+    rules: [
+      "<b>Offside position:</b> any part of the head, body or feet is in the opponents' half <b>and</b> nearer to the goal line than <b>both</b> the ball and the second-last opponent.",
+      "<b>Level</b> with the second-last opponent (or last two) = <b>onside</b>.",
+      "<b>Behind the ball</b>, in <b>your own half</b>, or on the <b>halfway line</b> = <b>onside</b>.",
+      "Being in an offside position is <b>not</b> an offence by itself — you must become involved in <b>active play</b>.",
+      "<b>Interfering with play:</b> playing or touching a ball passed/touched by a team-mate.",
+      "<b>Interfering with an opponent:</b> blocking their line of vision, or challenging them for the ball.",
+      "<b>Gaining an advantage:</b> playing a ball that rebounded off the goalpost/crossbar, or after a <b>deliberate save</b> by an opponent.",
+      "<b>No offside</b> when the ball comes <b>directly</b> from a <b>goal kick</b>, <b>throw-in</b>, or <b>corner kick</b>.",
+      "A <b>deliberate play</b> by an opponent (not a save) means <b>no</b> offside, even from an offside position.",
+      "<b>Judge at the moment the ball is played or touched</b> by a team-mate — not when it is received."
+    ],
+    result_correct_offside: '✅ Correct — offside.',
+    result_right_call: 'You made the right call.',
+    result_interfered: 'Red #9 interfered with play.',
+    result_show_reasoning: 'Show the full reasoning',
+    result_missed: '❌ Missed — this WAS offside.',
+    result_here_why: 'Here is why, step by step:',
+    result_no_offside: '🚫 No offside.',
+    result_correct_playon: '✅ Correct — play on, no offside.',
+    offside_line_label: 'OFFSIDE LINE'
+  },
+  ru: {
+    title: 'Тренировка офсайда',
+    tagline: 'Практика для бокового судьи — оценивайте в момент передачи мяча',
+    stat_correct: 'Верно',
+    stat_missed: 'Пропущено',
+    stat_wrong: 'Ложные сигналы',
+    stat_accuracy: 'Точность',
+    stat_streak: 'Серия',
+    scenario_of: 'Сценарий №{n} из {m}',
+    jump_label: 'Перейти к сценарию:',
+    order_label: 'Порядок:',
+    order_random: 'Случайно',
+    order_sequential: 'По порядку',
+    btn_play: '▶ Разыграть мяч',
+    btn_offside: '🚩 ОФСАЙД',
+    btn_no_offside: '✅ НЕТ ОФСАЙДА',
+    btn_replay: '↻ Повторить',
+    btn_next: 'Следующий сценарий ▶',
+    kbd: 'Горячие клавиши: <b>Space</b> — офсайд · <b>N</b> — нет офсайда · <b>Enter</b> — играть/далее · <b>R</b> — повтор',
+    legend_attack: 'Атакующая команда',
+    legend_defenders: 'Защитники',
+    legend_gk: 'Вратарь',
+    legend_line: '◌ линия офсайда проводится по предпоследнему сопернику',
+    rules_title: '📖 Офсайд — краткая справка',
+    rules_fine: 'По Правилам игры IFAB — Правило 11 (Офсайд).',
+    rules: [
+      "<b>Положение вне игры:</b> любая часть головы, корпуса или ног находится на половине поля соперника <b>и</b> ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> предпоследний соперник.",
+      "<b>На одной линии</b> с предпоследним соперником (или двумя последними) = <b>в игре</b>.",
+      "<b>За мячом</b>, на <b>своей половине</b> или на <b>линии середины поля</b> = <b>в игре</b>.",
+      "Само по себе положение вне игры — <b>не</b> нарушение; нужно активно <b>участвовать в игре</b>.",
+      "<b>Вмешательство в игру:</b> игра в мяч или касание мяча, переданного партнёром.",
+      "<b>Вмешательство в действия соперника:</b> перекрытие линии обзора или борьба с ним за мяч.",
+      "<b>Получение преимущества:</b> игра в мяч, отскочивший от штанги или перекладины, либо после <b>умышленного сейва</b> соперника.",
+      "<b>Офсайда нет</b>, если мяч пришёл <b>напрямую</b> от <b>удара от ворот</b>, <b>вбрасывания</b> или <b>углового</b>.",
+      "<b>Умышленная игра</b> соперника (не сейв) означает <b>отсутствие</b> офсайда, даже из положения вне игры.",
+      "<b>Оценивайте в момент передачи или касания мяча</b> партнёром — а не в момент приёма."
+    ],
+    result_correct_offside: '✅ Верно — офсайд.',
+    result_right_call: 'Вы приняли верное решение.',
+    result_interfered: 'Красный №9 вмешался в игру.',
+    result_show_reasoning: 'Показать полное объяснение',
+    result_missed: '❌ Пропущено — здесь БЫЛ офсайд.',
+    result_here_why: 'Вот почему, шаг за шагом:',
+    result_no_offside: '🚫 Нет офсайда.',
+    result_correct_playon: '✅ Верно — игра продолжается, офсайда нет.',
+    offside_line_label: 'ЛИНИЯ ОФСАЙДА'
+  }
+};
+
+function t(key){
+  const pack = I18N[lang] || I18N.en;
+  return pack[key] !== undefined ? pack[key] : I18N.en[key];
+}
+function tpl(key, vars){
+  let s = t(key);
+  for(const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+}
+
+/* Scenario content translation (English lives in the scenario objects) */
+const SCENARIO_I18N = {
+  ru: {
+    'clear-offside': {
+      category: 'Вмешательство в игру',
+      situation: 'Открытая игра. Красный №8 отдаёт проникающую передачу к воротам.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент, когда мяч отдаёт <b>Красный №8</b>.',
+        'Найдите <b>предпоследнего соперника</b> — защитника, ближайшего к линии ворот после вратаря. Линия офсайда проводится по нему (пунктир).',
+        '<b>Красный №9</b> частью тела находится ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> этот предпоследний соперник → он <b>в положении вне игры</b>.',
+        'Затем он играет в мяч — это <b>вмешательство в игру</b>.',
+        'Положение вне игры + участие в игре = <b>нарушение (офсайд)</b>. Взять флаг. 🚩'
+      ]
+    },
+    'level': {
+      category: 'На одной линии = в игре',
+      situation: 'Открытая игра. Красный №8 забрасывает мяч за спину защитникам.',
+      noOffside: 'Нет офсайда — Красный №9 на <b>одной линии</b> с предпоследним соперником, поэтому он не в положении вне игры.',
+      steps: []
+    },
+    'behind-ball': {
+      category: 'За мячом',
+      situation: 'Открытая игра. Красный №8 обыграл линию и отдаёт передачу ближнему партнёру.',
+      noOffside: 'Нет офсайда — Красный №9 находится <b>за мячом (или на одной линии с ним)</b> в момент передачи, поэтому офсайд невозможен.',
+      steps: []
+    },
+    'own-half': {
+      category: 'Своя половина',
+      situation: 'Открытая игра. Красные строят атаку на своей половине.',
+      noOffside: 'Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может.',
+      steps: []
+    },
+    'halfway': {
+      category: 'Линия середины поля',
+      situation: 'Открытая игра. Красные играют длинную передачу со своей половины.',
+      noOffside: 'Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной. Офсайда нет.',
+      steps: []
+    },
+    'corner': {
+      category: 'Угловой — без офсайда',
+      situation: 'Угловой. Красный №7 навешивает в штрафную.',
+      noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от углового</b>. С углового офсайда нет.',
+      steps: []
+    },
+    'throwin': {
+      category: 'Вбрасывание — без офсайда',
+      situation: 'Вбрасывание. Красный №2 бросает мяч в штрафную.',
+      noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от вбрасывания</b>. Со вбрасывания офсайда нет.',
+      steps: []
+    },
+    'goalkick': {
+      category: 'Удар от ворот — без офсайда',
+      situation: 'Удар от ворот. Вратарь красных выбивает мяч далеко вперёд.',
+      noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет.',
+      steps: []
+    },
+    'not-involved': {
+      category: 'Не участвует в игре',
+      situation: 'Открытая игра. Красный №8 отдаёт передачу — но смотрите, кто на самом деле идёт за мячом.',
+      noOffside: 'Нет офсайда — Красный №9 в положении вне игры, но он <b>не</b> касается мяча и не мешает сопернику. Само положение вне игры — <b>не</b> нарушение.',
+      steps: []
+    },
+    'blocking-vision': {
+      category: 'Перекрытие обзора вратарю',
+      situation: 'Открытая игра. Красный №10 бьёт с края штрафной — прямо перед вратарём стоит атакующий.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №10</b>.',
+        '<b>Красный №9</b> находится <b>в положении вне игры</b> (ближе к линии ворот, чем мяч и предпоследний соперник).',
+        'Красный №9 стоит прямо перед вратарём и явно <b>перекрывает ему обзор</b> мяча.',
+        '<b>Касание мяча не требуется</b> — игрок в положении вне игры наказывается и за <b>вмешательство в действия соперника</b>. Явное перекрытие линии обзора вратарю считается таковым.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'challenge': {
+      category: 'Борьба с соперником',
+      situation: 'Открытая игра. Передача в канал — атакующий врывается в борьбу за мяч.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент передачи <b>Красного №8</b>.',
+        '<b>Красный №9</b> в этот момент <b>в положении вне игры</b>.',
+        'Красный №9 врывается и <b>вступает в борьбу с защитником (Синий №3) за мяч</b>, не давая ему сыграть.',
+        '<b>Красному №9 не нужно касаться мяча</b> — борьба с соперником за мяч сама по себе является <b>вмешательством в действия соперника</b>.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'rebound': {
+      category: 'Отскок (получение преимущества)',
+      situation: 'Открытая игра. Красный №10 бьёт — мяч отскакивает от штанги.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №10</b>.',
+        '<b>Красный №9</b> в этот момент <b>в положении вне игры</b>.',
+        'Мяч <b>отскочил от штанги или перекладины</b> к Красному №9, и он играет в него.',
+        'Игра в мяч, отскочивший от каркаса ворот из положения вне игры = <b>получение преимущества</b>. Офсайд. 🚩'
+      ]
+    },
+    'save': {
+      category: 'Умышленный сейв (получение преимущества)',
+      situation: 'Открытая игра. Красный №10 бьёт — вратарь отбивает мяч.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №10</b>.',
+        '<b>Красный №9</b> в этот момент <b>в положении вне игры</b>.',
+        'Вратарь совершает <b>умышленный сейв</b> (останавливает мяч, летящий в ворота).',
+        'Сейв — это <b>не</b> «умышленная игра» соперника, поэтому Красный №9 <b>получил преимущество</b>. Офсайд. 🚩'
+      ]
+    },
+    'deliberate-play': {
+      category: 'Умышленная игра соперника',
+      situation: 'Открытая игра. Защитник умышленно касается мяча до того, как он дойдёт до нападающего.',
+      noOffside: 'Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества.',
+      steps: []
+    },
+    'freekick-offside': {
+      category: 'Свободный удар — офсайд',
+      situation: 'Свободный удар. Красный №6 навешивает в штрафную.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №6</b>.',
+        'Свободный удар оценивается <b>точно так же, как открытая игра</b> — <b>никакого</b> исключения для офсайда нет.',
+        '<b>Красный №9</b> находится за предпоследним соперником → положение вне игры, и он играет в мяч.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'freekick-onside': {
+      category: 'Свободный удар — в игре',
+      situation: 'Свободный удар. Красный №6 перебрасывает мяч через защитников.',
+      noOffside: 'Нет офсайда — Красный №9 был <b>в игре</b> (за предпоследним соперником) в момент свободного удара.',
+      steps: []
+    },
+    'runner-offside': {
+      category: 'Рывок — ранний старт, офсайд',
+      situation: 'Открытая игра. Красный №9 рано начинает рывок, а Красный №8 отдаёт проникающую передачу.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент, когда <b>Красный №8</b> отдаёт проникающую передачу.',
+        'Предпоследний соперник — Синий №3, линия офсайда проходит по нему.',
+        '<b>Красный №9</b> уже начал рывок и находится ближе к линии ворот, чем линия → <b>положение вне игры</b> в момент передачи.',
+        'Затем он играет в мяч — <b>вмешательство в игру</b>.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'runner-onside': {
+      category: 'Рывок — своевременный старт, в игре',
+      situation: 'Открытая игра. Красный №9 рассчитывает рывок в момент передачи Красного №8.',
+      noOffside: 'Нет офсайда — <b>Красный №9</b> был <b>на одной линии с предпоследним соперником</b> в момент передачи. Рывок был своевременным, он в игре.',
+      steps: []
+    },
+    'runner-halfway': {
+      category: 'Рывок с линии середины поля — в игре',
+      situation: 'Открытая игра. Красный №9 стартует с линии середины поля и врывается к длинной передаче.',
+      noOffside: 'Нет офсайда — <b>Красный №9</b> был на <b>линии середины поля</b> (своя половина) в момент передачи, поэтому офсайда быть не может. Затем он бежит вперёд к мячу.',
+      steps: []
+    },
+    'short-corner-cross': {
+      category: 'Короткий угловой → навес (офсайд)',
+      situation: 'Угловой разыгран коротко на Красного №8, который навешивает в штрафную.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Напрямую с углового офсайда нет — но этот угловой разыгран <b>коротко</b>, значит исключение больше не действует.',
+        'Оценивать нужно момент, когда <b>Красный №8</b> снова играет в мяч (навес), а не сам угловой.',
+        'Предпоследний соперник — Синий №3, линия проходит по нему.',
+        '<b>Красный №9</b> в этот момент за линией → положение вне игры, и он играет в мяч.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'penalty-rebound': {
+      category: 'Отскок после пенальти — без офсайда',
+      situation: 'Пенальти. Удар Красного №9 отскакивает от штанги, и Красный №10 добивает.',
+      noOffside: 'Нет офсайда — при пенальти все остальные атакующие должны быть <b>за мячом</b>, поэтому <b>Красный №10</b> был в игре в момент удара. Он может забить с отскока.',
+      steps: []
+    },
+    'offside-mirror': {
+      category: 'Вмешательство в игру',
+      situation: 'Открытая игра. Проникающая передача с правого фланга.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент, когда мяч отдаёт <b>Красный №11</b>.',
+        'Предпоследний соперник — Синий №3, линия офсайда проходит по нему.',
+        '<b>Красный №9</b> ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> этот защитник → <b>положение вне игры</b>.',
+        'Затем он играет в мяч — <b>вмешательство в игру</b>.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'offside-farpost': {
+      category: 'Вмешательство в игру',
+      situation: 'Открытая игра. Навес в сторону дальнего угла.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент навеса <b>Красного №7</b>.',
+        'Предпоследний соперник — Синий №3, линия офсайда проходит по нему.',
+        '<b>Красный №9</b> у дальнего угла ближе к линии ворот, чем мяч и Синий №3 → <b>положение вне игры</b>.',
+        'Затем он играет (бьёт головой) мяч — <b>вмешательство в игру</b>.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'level-2': {
+      category: 'На одной линии = в игре',
+      situation: 'Открытая игра. Красный №9 на одной линии с последним защитником в момент передачи.',
+      noOffside: 'Нет офсайда — Красный №9 на <b>одной линии</b> с предпоследним соперником (Синий №4), поэтому он не в положении вне игры.',
+      steps: []
+    },
+    'behind-ball-2': {
+      category: 'За мячом',
+      situation: 'Открытая игра. Красный №8 обошёл защиту и отдаёт назад.',
+      noOffside: 'Нет офсайда — Красный №9 находится <b>за мячом</b> в момент передачи (и за предпоследним соперником), поэтому офсайд невозможен.',
+      steps: []
+    },
+    'own-half-2': {
+      category: 'Своя половина',
+      situation: 'Открытая игра. Красные играют длинную передачу из глубины своей половины.',
+      noOffside: 'Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может.',
+      steps: []
+    },
+    'halfway-2': {
+      category: 'Линия середины поля',
+      situation: 'Открытая игра. Красный №9 стоит на линии середины поля в момент передачи.',
+      noOffside: 'Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной.',
+      steps: []
+    },
+    'throwin-2': {
+      category: 'Вбрасывание — без офсайда',
+      situation: 'Вбрасывание. Красный №2 бросает мяч к дальнему углу.',
+      noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от вбрасывания</b>. Со вбрасывания офсайда нет.',
+      steps: []
+    },
+    'goalkick-2': {
+      category: 'Удар от ворот — без офсайда',
+      situation: 'Удар от ворот. Вратарь выбивает мяч далеко вперёд.',
+      noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет.',
+      steps: []
+    },
+    'freekick-2': {
+      category: 'Свободный удар — офсайд',
+      situation: 'Свободный удар. Красный №6 закручивает мяч к дальнему углу.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №6</b>.',
+        'Свободный удар оценивается <b>как открытая игра</b> — без исключения для офсайда.',
+        '<b>Красный №9</b> у дальнего угла за предпоследним соперником → положение вне игры, и он играет в мяч.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    },
+    'deliberate-play-2': {
+      category: 'Умышленная игра соперника',
+      situation: 'Открытая игра. Защитник умышленно выбивает мяч головой.',
+      noOffside: 'Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества.',
+      steps: []
+    },
+    'rebound-crossbar': {
+      category: 'Отскок (получение преимущества)',
+      situation: 'Открытая игра. Удар Красного №10 возвращается от перекладины.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №10</b>.',
+        '<b>Красный №9</b> в этот момент <b>в положении вне игры</b>.',
+        'Мяч <b>отскакивает от перекладины</b> к Красному №9, и он играет в него.',
+        'Игра в мяч, отскочивший от каркаса ворот из положения вне игры = <b>получение преимущества</b>. Офсайд. 🚩'
+      ]
+    },
+    'blocking-freekick': {
+      category: 'Перекрытие обзора вратарю',
+      situation: 'Свободный удар. Мяч летит в сторону ворот, атакующий перекрывает обзор вратарю.',
+      noOffside: 'Нет офсайда.',
+      steps: [
+        'Зафиксируйте момент удара <b>Красного №6</b>.',
+        '<b>Красный №9</b> находится <b>в положении вне игры</b> (ближе к линии ворот, чем мяч и предпоследний соперник).',
+        'Красный №9 стоит прямо перед вратарём и явно <b>перекрывает ему обзор</b>.',
+        '<b>Касание мяча не требуется</b> — перекрытие обзора вратарю является <b>вмешательством в действия соперника</b>.',
+        'Офсайд. Взять флаг. 🚩'
+      ]
+    }
+  }
+};
+
+const VIA_LABELS = {
+  en: {
+    'rebound off the post': 'rebound off the post',
+    'save by the keeper': 'save by the keeper',
+    'deliberate touch by Blue #4': 'deliberate touch by Blue #4',
+    'challenge for the ball': 'challenge for the ball',
+    'short corner to Red #8': 'short corner to Red #8',
+    'rebound off the crossbar': 'rebound off the crossbar'
+  },
+  ru: {
+    'rebound off the post': 'отскок от штанги',
+    'save by the keeper': 'сейв вратаря',
+    'deliberate touch by Blue #4': 'умышленное касание Синего №4',
+    'challenge for the ball': 'борьба за мяч',
+    'short corner to Red #8': 'короткий угловой на Красного №8',
+    'rebound off the crossbar': 'отскок от перекладины'
+  }
+};
+
+function scField(sc, key){
+  const pack = SCENARIO_I18N[lang];
+  const tr = pack && pack[sc.id];
+  if(tr && tr[key] !== undefined) return tr[key];
+  return sc[key];
+}
+function viaLabel(label){
+  const d = VIA_LABELS[lang];
+  return (d && d[label]) || label;
+}
+
+function applyLanguage(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(node => {
+    node.textContent = t(node.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(node => {
+    node.innerHTML = t(node.getAttribute('data-i18n-html'));
+  });
+  const rules = t('rules');
+  document.querySelectorAll('#rulesList li').forEach((li, i) => {
+    if(rules[i] !== undefined) li.innerHTML = rules[i];
+  });
+  document.querySelectorAll('#langSwitch button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  if(state.sc){
+    chipEl.textContent = scField(state.sc, 'category');
+    scnumEl.textContent = tpl('scenario_of', {n: state.scNum, m: SCENARIOS.length});
+    situationEl.textContent = scField(state.sc, 'situation');
+  }
+  updateScenarioSelect();
+  if((state.phase === 'result' || state.phase === 'replay') && state.lastChoice){
+    renderResult(state.lastChoice, state.lastCorrect);
+  }
+}
+
+function setLanguage(l){
+  if(l === lang) return;
+  lang = l;
+  localStorage.setItem('offside-lang', l);
+  applyLanguage();
+}
+
+function syncControls(){
+  const p = state.phase;
+  const isSetup = p === 'setup';
+  const isLive = p === 'live';
+  const isResult = p === 'result' || p === 'replay';
+  const show = (node, on) => { node.style.display = on ? 'block' : 'none'; };
+  show(playBtn, isSetup);
+  show(flagBtn, isLive);
+  show(noOffBtn, isLive);
+  show(replayBtn, isLive || isResult);
+  show(nextBtn, isResult);
+  playBtn.disabled = !isSetup;
+  flagBtn.disabled = !isLive;
+  noOffBtn.disabled = !isLive;
+}
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function showScenario(sc){
+  state.sc = sc;
+  state.scNum = SCENARIOS.indexOf(sc) + 1;      // stable number for this scenario
+  state.isOffside = evaluate(sc);
+  state.phase = 'setup';
+  const from = sc.ballStart ? {x:sc.ballStart.x, y:sc.ballStart.y} : {x:sc.ball.x, y:sc.ball.y};
+  const to = sc.passTarget || {x:sc.red[sc.subject].x, y:sc.red[sc.subject].y};
+  const via = sc.via || [];
+  state.anim.path = [from, ...via, to];
+  state.anim.dur = sc.animDur || 900;
+  const segs = state.anim.path.length - 1;
+  const touchVia = via.map((v,i)=>({v,i})).filter(o=>o.v.touch).pop();
+  state.anim.touch = touchVia ? touchVia.v : null;
+  state.anim.touchT = touchVia ? (touchVia.i + 1) / segs : null;
+  chipEl.textContent = scField(sc, 'category');
+  scnumEl.textContent = tpl('scenario_of', {n: state.scNum, m: SCENARIOS.length});
+  situationEl.textContent = scField(sc, 'situation');
+  state.lastChoice = null;
+  resultEl.innerHTML = '';
+  syncControls();
+  updateScenarioSelect();
+}
+
+function loadNext(){
+  if(state.randomOrder){
+    if(state.order.length === 0 || state.idx >= state.order.length){
+      state.order = shuffle(SCENARIOS.map((_,i)=>i));
+      state.idx = 0;
+    }
+    const sc = SCENARIOS[state.order[state.idx]];
+    state.idx++;
+    showScenario(sc);
+  } else {
+    const cur = state.sc ? SCENARIOS.indexOf(state.sc) : -1;
+    showScenario(SCENARIOS[(cur + 1) % SCENARIOS.length]);
+  }
+}
+
+function setOrder(mode){
+  state.randomOrder = (mode === 'random');
+  state.order = []; state.idx = 0;
+  localStorage.setItem('offside-order', mode);
+  applyOrderUI();
+}
+
+function applyOrderUI(){
+  const want = state.randomOrder ? 'random' : 'sequential';
+  document.querySelectorAll('#orderSeg button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-order') === want);
+  });
+}
+
+function loadByIndex(i){
+  if(i < 0 || i >= SCENARIOS.length) return;
+  showScenario(SCENARIOS[i]);
+}
+
+function updateScenarioSelect(){
+  if(!scenarioSelect) return;
+  scenarioSelect.innerHTML = SCENARIOS.map((sc, i) =>
+    `<option value="${i}">#${i+1} — ${escapeHtml(scField(sc, 'category'))}</option>`
+  ).join('');
+  scenarioSelect.value = String(state.scNum - 1);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// --- kick sound (synthesised, no audio file needed) ---
+let audioCtx = null;
+function playKickSound(){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+
+    // low thump — the "foot on ball"
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(150, t);
+    osc.frequency.exponentialRampToValueAtTime(45, t + 0.09);
+    gain.gain.setValueAtTime(0.9, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.13);
+
+    // click/punch transient — the "pop" of leather
+    const noise = audioCtx.createBufferSource();
+    const len = Math.floor(audioCtx.sampleRate * 0.03);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i/len);
+    noise.buffer = buf;
+    const ng = audioCtx.createGain();
+    ng.gain.setValueAtTime(0.35, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 800;
+    noise.connect(hp).connect(ng).connect(audioCtx.destination);
+    noise.start(t);
+  } catch(e) { /* audio unavailable — ignore */ }
+}
+
+function startPlay(){
+  if(state.phase !== 'setup') return;
+  state.phase = 'live';
+  state.anim.start = performance.now();
+  playKickSound();
+  syncControls();
+  flagBtn.focus();
+}
+
+let toastTimer = null;
+function showToast(correct){
+  const elToast = document.getElementById('toast');
+  if(!elToast) return;
+  const label = correct
+    ? (lang === 'ru' ? '✅ Верно' : '✅ Correct')
+    : (lang === 'ru' ? '❌ Неверно' : '❌ Incorrect');
+  elToast.textContent = label;
+  elToast.className = 'toast show ' + (correct ? 'good' : 'bad');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { elToast.className = 'toast ' + (correct ? 'good' : 'bad'); }, 1600);
+}
+
+// The player makes a call: "offside" or "no"
+function judge(choice){
+  if(state.phase !== 'live') return;
+  const correct = (choice === 'offside') === state.isOffside;
+  showToast(correct);
+  state.phase = 'result';
+  state.lastChoice = choice;
+  state.lastCorrect = correct;
+  updateStats(choice, correct, state.isOffside);
+  syncControls();
+  renderResult(choice, correct);
+}
+
+function replayBall(){
+  // Works while voting (live) and after the verdict (result/replay).
+  if(state.phase === 'result') state.phase = 'replay';
+  else if(state.phase !== 'live' && state.phase !== 'replay') return;
+  state.anim.start = performance.now();
+  playKickSound();
+  syncControls();
+}
+
+function updateStats(choice, correct, wasOffside){
+  const s = state.stats;
+  s.total++;
+  if(correct){
+    if(choice === 'offside') s.correct++; else s.playOn++;
+    s.streak++;
+    s.best = Math.max(s.best, s.streak);
+  } else {
+    if(wasOffside) s.missed++; else s.wrong++;
+    s.streak = 0;
+  }
+  el('stCorrect').textContent = s.correct + s.playOn;
+  el('stMissed').textContent = s.missed;
+  el('stWrong').textContent = s.wrong;
+  el('stAcc').textContent = Math.round(100 * (s.correct + s.playOn) / s.total) + '%';
+  el('stStreak').textContent = s.streak + (s.streak > 0 ? ' 🔥' : '');
+}
+
+/* ============================ Result rendering ============================ */
+function renderResult(choice, correct){
+  const sc = state.sc;
+  nextBtn.focus();
+
+  const steps = scField(sc, 'steps') || [];
+  const noOffside = scField(sc, 'noOffside');
+
+  let html = '';
+  if(state.isOffside){
+    if(correct){
+      html += `<div class="verdict offside">${t('result_correct_offside')}</div>`;
+      html += `<div class="reason">${t('result_right_call')} ${sc.involved === 'play' ? t('result_interfered') : ''}</div>`;
+      if(steps.length){
+        html += `<details><summary style="cursor:pointer;color:var(--green-dark);font-weight:600">${t('result_show_reasoning')}</summary><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`;
+      }
+    } else {
+      html += `<div class="verdict offside">${t('result_missed')}</div>`;
+      html += `<div class="reason">${t('result_here_why')}</div><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+    }
+  } else {
+    if(choice === 'offside'){
+      html += `<div class="verdict onside">${t('result_no_offside')}</div>`;
+      html += `<div class="reason">${noOffside}</div>`;
+    } else {
+      html += `<div class="verdict onside">${t('result_correct_playon')}</div>`;
+      html += `<div class="reason">${noOffside}</div>`;
+    }
+  }
+  resultEl.innerHTML = html;
+}
+
+/* ============================ Drawing ============================ */
+function drawPitch(){
+  // grass
+  ctx.fillStyle = '#0b7a3b';
+  ctx.fillRect(0,0,PW,PH);
+  const stripes = 10;
+  for(let i=0;i<stripes;i++){
+    if(i%2===0) continue;
+    ctx.fillStyle = 'rgba(255,255,255,0.045)';
+    ctx.fillRect(i*PW/stripes, 0, PW/stripes, PH);
+  }
+  // boundary
+  ctx.strokeStyle = '#f4f7f5'; ctx.lineWidth = 2.5;
+  ctx.strokeRect(M, M, PW-2*M, PH-2*M);
+
+  // halfway line + centre circle
+  ctx.beginPath(); ctx.moveTo(M, fy(0.5)); ctx.lineTo(PW-M, fy(0.5)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(fx(0.5), fy(0.5), 62, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(fx(0.5), fy(0.5), 3.5, 0, Math.PI*2); ctx.fillStyle='#f4f7f5'; ctx.fill();
+
+  // penalty + goal areas (both ends)
+  drawBox(0.0); drawBox(1.0);
+  drawGoal(0.0); drawGoal(1.0);
+
+  // corner arcs
+  [[M,M],[PW-M,M],[M,PH-M],[PW-M,PH-M]].forEach(([cx,cy])=>{
+    ctx.beginPath(); ctx.arc(cx,cy,9,0,Math.PI*2); ctx.stroke();
+  });
+}
+
+function drawBox(endY){
+  // endY 0 = top (attacking target), 1 = bottom (own goal)
+  const paW = (PW-2*M)*0.593, paH = (PH-2*M)*0.157;
+  const gaW = (PW-2*M)*0.269, gaH = (PH-2*M)*0.052;
+  const base = endY===0 ? M : PH-M;
+  const dir = endY===0 ? 1 : -1;
+  ctx.strokeStyle = '#f4f7f5'; ctx.lineWidth = 2;
+  // penalty area
+  ctx.strokeRect(fx(0.5)-paW/2, base, paW, dir*paH);
+  // goal area
+  ctx.strokeRect(fx(0.5)-gaW/2, base, gaW, dir*gaH);
+  // penalty spot
+  const spotY = endY===0 ? M + (PH-2*M)*0.105 : PH-M - (PH-2*M)*0.105;
+  ctx.beginPath(); ctx.arc(fx(0.5), spotY, 3, 0, Math.PI*2); ctx.fillStyle='#f4f7f5'; ctx.fill();
+  // arc
+  const arcR = (PW-2*M)*0.12;
+  ctx.beginPath();
+  ctx.arc(fx(0.5), spotY, arcR, endY===0 ? 0.24*Math.PI : Math.PI+0.24*Math.PI, endY===0 ? 0.76*Math.PI : Math.PI+0.76*Math.PI);
+  ctx.stroke();
+}
+
+function drawGoal(endY){
+  const gw = (PW-2*M)*0.13;
+  const base = endY===0 ? M-8 : PH-M;
+  ctx.fillStyle = '#e8ece8'; ctx.strokeStyle='#cfd6cf'; ctx.lineWidth=1.5;
+  ctx.fillRect(fx(0.5)-gw/2, base- (endY===0?0:0), gw, 8);
+  ctx.strokeRect(fx(0.5)-gw/2, base- (endY===0?0:0), gw, 8);
+}
+
+function playerRenderPos(p, now){
+  // If a player has a `run` target, animate them during live/replay.
+  // Otherwise (and in setup/result, which show the kick-moment freeze frame),
+  // they stay at their base position.
+  if(!p.run) return {x:p.x, y:p.y};
+  if(state.phase !== 'live' && state.phase !== 'replay') return {x:p.x, y:p.y};
+  const t = Math.min(1, (now - state.anim.start)/state.anim.dur);
+  const e = 1 - Math.pow(1-t, 3); // ease-out
+  return { x: p.x + (p.run.x - p.x)*e, y: p.y + (p.run.y - p.y)*e };
+}
+
+function drawRunPath(p){
+  if(!p.run) return;
+  const x1 = fx(p.x), y1 = fy(p.y), x2 = fx(p.run.x), y2 = fy(p.run.y);
+  ctx.save();
+  ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
+  ctx.strokeStyle = p.t==='red' ? 'rgba(224,57,63,.55)' : 'rgba(43,107,214,.55)';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.setLineDash([]);
+  // arrowhead
+  const ang = Math.atan2(y2-y1, x2-x1);
+  const col = p.t==='red' ? 'rgba(224,57,63,.7)' : 'rgba(43,107,214,.7)';
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 9*Math.cos(ang-0.4), y2 - 9*Math.sin(ang-0.4));
+  ctx.lineTo(x2 - 9*Math.cos(ang+0.4), y2 - 9*Math.sin(ang+0.4));
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  ctx.restore();
+}
+
+function drawPlayer(p, ring, pos){
+  const x = fx(pos ? pos.x : p.x), y = fy(pos ? pos.y : p.y);
+  const r = p.t==='gk' ? 16 : 15;
+  // shadow
+  ctx.beginPath(); ctx.arc(x+2, y+2, r, 0, Math.PI*2); ctx.fillStyle='rgba(0,0,0,.22)'; ctx.fill();
+  // body
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
+  ctx.fillStyle = p.t==='red' ? '#e0393f' : p.t==='blue' ? '#2b6bd6' : '#f5b81c';
+  ctx.fill();
+  ctx.lineWidth = 2.5; ctx.strokeStyle = p.t==='gk' ? '#8a6d12' : 'rgba(0,0,0,.28)'; ctx.stroke();
+  // highlight ring
+  if(ring){
+    ctx.beginPath(); ctx.arc(x, y, r+5, 0, Math.PI*2);
+    ctx.lineWidth = 3; ctx.strokeStyle = ring; ctx.stroke();
+  }
+  // number
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui, sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(String(p.n), x, y+0.5);
+}
+
+function drawBall(bx, by, flash){
+  const x = fx(bx), y = fy(by);
+  ctx.beginPath(); ctx.arc(x+1.5, y+1.5, 7, 0, Math.PI*2); ctx.fillStyle='rgba(0,0,0,.25)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();
+  ctx.lineWidth=1.5; ctx.strokeStyle='#222'; ctx.stroke();
+  if(flash>0){
+    ctx.beginPath(); ctx.arc(x, y, 7 + flash*26, 0, Math.PI*2);
+    ctx.strokeStyle = `rgba(255,255,255,${Math.max(0,0.8-flash)})`; ctx.lineWidth=2; ctx.stroke();
+  }
+}
+
+function drawOffsideLine(sc){
+  const { secondLast, lineY } = computeLine(sc);
+  const ypx = fy(lineY);
+  ctx.save();
+  ctx.setLineDash([10,8]); ctx.lineWidth = 3; ctx.strokeStyle = '#ffd23f';
+  ctx.beginPath(); ctx.moveTo(M+6, ypx); ctx.lineTo(PW-M-6, ypx); ctx.stroke();
+  ctx.setLineDash([]);
+  // label
+  const labelText = t('offside_line_label');
+  ctx.font='bold 12px system-ui, sans-serif'; ctx.textAlign='left'; ctx.textBaseline='bottom';
+  const lw = ctx.measureText(labelText).width + 16;
+  ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(M+8, ypx-18, lw, 18);
+  ctx.fillStyle='#ffe08a'; ctx.fillText(labelText, M+12, ypx-3);
+  ctx.restore();
+}
+
+function drawTouchFlash(tx, ty, label, pulse){
+  const x = fx(tx), y = fy(ty);
+  ctx.save();
+  // expanding ring
+  ctx.beginPath(); ctx.arc(x, y, 18 + pulse*14, 0, Math.PI*2);
+  ctx.lineWidth = 3.5; ctx.strokeStyle = `rgba(255,210,63,${0.9 - pulse*0.5})`; ctx.stroke();
+  // label pill
+  if(label){
+    ctx.font = 'bold 13px system-ui, sans-serif';
+    const w = ctx.measureText(label).width + 20;
+    const lx = Math.max(M+4, Math.min(PW-M-w, x - w/2));
+    const ly = y - 40;
+    ctx.fillStyle = 'rgba(0,0,0,.72)';
+    ctx.beginPath();
+    const r = 7;
+    ctx.roundRect ? ctx.roundRect(lx, ly, w, 26, r) : ctx.rect(lx, ly, w, 26);
+    ctx.fill();
+    ctx.fillStyle = '#ffe08a';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label, lx + w/2, ly + 13);
+  }
+  ctx.restore();
+}
+
+function ballPosition(now){
+  const a = state.anim;
+  const path = a.path;
+  if(state.phase==='setup') return path[0];
+  if(state.phase==='result') return path[path.length-1];
+
+  let t;
+  if(state.phase==='replay'){
+    t = Math.min(1, (now - a.start)/a.dur);
+    if(t >= 1){ state.phase = 'result'; return path[path.length-1]; }
+  } else {
+    t = Math.min(1, (now - a.start)/a.dur);
+  }
+
+  // interpolate along the full path with easing applied per-segment
+  const segs = path.length - 1;
+  const pos = t * segs;                 // continuous position across segments
+  const i = Math.min(Math.floor(pos), segs - 1);
+  const f = pos - i;                     // fraction within this segment
+  const e = 1 - Math.pow(1-f, 3);        // ease-out within segment
+  const p0 = path[i], p1 = path[i+1];
+  return { x:p0.x + (p1.x-p0.x)*e, y:p0.y + (p1.y-p0.y)*e };
+}
+
+let lastNow = 0;
+function loop(now){
+  if(!lastNow) lastNow = now;
+  const dt = now - lastNow; lastNow = now;
+
+  // draw
+  ctx.clearRect(0,0,PW,PH);
+  drawPitch();
+
+  const sc = state.sc;
+  if(sc){
+    // run paths (movement arrows) during live/replay
+    if(state.phase==='live' || state.phase==='replay'){
+      for(const p of sc.red) drawRunPath(p);
+      for(const p of sc.blue) drawRunPath(p);
+    }
+    // players
+    for(const p of sc.blue){
+      const ring = (state.phase==='result' && !sc.exempt && p === computeLine(sc).secondLast) ? '#ffffff' : null;
+      drawPlayer(p, ring, playerRenderPos(p, now));
+    }
+    drawPlayer(sc.gk, null, playerRenderPos(sc.gk, now));
+    for(const p of sc.red){
+      const isSubject = (p === sc.red[sc.subject]);
+      const ring = (state.phase==='result' && isSubject) ? '#ffe08a' : null;
+      drawPlayer(p, ring, playerRenderPos(p, now));
+    }
+    // offside line in result phase (only when relevant)
+    if(state.phase==='result' && !sc.exempt){
+      drawOffsideLine(sc);
+    }
+    // ball
+    const b = ballPosition(now);
+    const kickFlash = (state.phase==='live' || state.phase==='replay') ? Math.min(1, (now-state.anim.start)/300) : 0;
+    drawBall(b.x, b.y, kickFlash);
+
+    // touch/rebound flash: visible for a window right after the ball reaches the via point
+    if((state.phase==='live' || state.phase==='replay') && state.anim.touch && state.anim.touchT != null){
+      const prog = Math.min(1, Math.max(0, (now - state.anim.start)/state.anim.dur));
+      const dt = prog - state.anim.touchT;
+      if(dt >= 0 && dt < 0.5){
+        const pulse = 0.5 + 0.5*Math.sin((now - state.anim.start)/70);
+        drawTouchFlash(state.anim.touch.x, state.anim.touch.y, viaLabel(state.anim.touch.label), pulse);
+      }
+    }
+  }
+
+  requestAnimationFrame(loop);
+}
+
+/* ============================ Controls ============================ */
+playBtn.addEventListener('click', startPlay);
+flagBtn.addEventListener('click', () => judge('offside'));
+noOffBtn.addEventListener('click', () => judge('no'));
+nextBtn.addEventListener('click', loadNext);
+replayBtn.addEventListener('click', replayBall);
+scenarioSelect.addEventListener('change', () => {
+  loadByIndex(parseInt(scenarioSelect.value, 10));
+});
+
+document.querySelectorAll('#orderSeg button').forEach(b => {
+  b.addEventListener('click', () => setOrder(b.getAttribute('data-order')));
+});
+
+document.querySelectorAll('#langSwitch button').forEach(b => {
+  b.addEventListener('click', () => setLanguage(b.getAttribute('data-lang')));
+});
+
+document.addEventListener('keydown', e => {
+  if(e.code === 'Space'){
+    e.preventDefault();
+    if(state.phase==='live') judge('offside');
+  } else if(e.key === 'n' || e.key === 'N'){
+    e.preventDefault();
+    if(state.phase==='live') judge('no');
+  } else if(e.key === 'Enter' || e.code === 'Enter'){
+    e.preventDefault();
+    if(state.phase==='setup') startPlay();
+    else if(state.phase==='result') loadNext();
+  } else if(e.key === 'r' || e.key === 'R'){
+    if(state.phase==='result' || state.phase==='live') replayBall();
+  }
+});
+
+/* ============================ Start ============================ */
+loadNext();
+applyLanguage();
+applyOrderUI();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

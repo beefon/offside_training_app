@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assistant Referee Signals — Quiz</title>
+<style>
+  :root{
+    --green:#0b7a3b; --green-dark:#075f2e; --ink:#17211b; --paper:#f6f8f5;
+    --card:#ffffff; --muted:#5c6b61; --red:#d0303f; --ok:#1f9d55; --amber:#f5b81c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#eef3ee,#e2eae3); color:var(--ink); min-height:100vh;
+  }
+  header{
+    background:var(--green-dark); color:#fff; padding:14px 22px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.18);
+  }
+  header h1{margin:0; font-size:1.25rem; letter-spacing:.3px; display:flex; align-items:center; gap:10px}
+  header h1 .flag{font-size:1.4rem}
+  header .tagline{font-size:.8rem; opacity:.85; margin-top:2px}
+  .header-right{display:flex; flex-direction:column; align-items:flex-end; gap:8px}
+  .lang-switch{display:flex; gap:3px; background:rgba(255,255,255,.12); border-radius:10px; padding:3px}
+  .lang-switch button{
+    background:transparent; color:#fff; border:none; border-radius:7px;
+    padding:4px 11px; font-size:.78rem; font-weight:700; letter-spacing:.5px; cursor:pointer;
+  }
+  .lang-switch button.active{background:#fff; color:var(--green-dark)}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.85rem; justify-content:flex-end}
+  .stat{background:rgba(255,255,255,.12); border-radius:10px; padding:6px 11px; white-space:nowrap}
+  .stat b{font-size:1rem}
+  .stat.good b{color:#7ee2a4}
+  .stat.bad b{color:#ffb4b4}
+
+  main{max-width:1120px; margin:0 auto; padding:20px; display:grid; grid-template-columns:1fr 320px; gap:22px; align-items:start}
+  @media (max-width:860px){ main{grid-template-columns:1fr} }
+
+  .card{background:var(--card); border:1px solid #d9e2da; border-radius:14px; padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  .progress{font-size:.78rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+  .prompt{font-size:1.1rem; line-height:1.5; margin-bottom:16px; font-weight:600}
+
+  .options{display:flex; flex-direction:column; gap:10px}
+  .option{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    font-family:inherit; font-size:.98rem; padding:14px 16px; cursor:pointer;
+    background:#fff; border:2px solid #d9e2da; border-radius:12px; color:var(--ink);
+    transition:border-color .12s, background .12s, transform .06s;
+  }
+  .option:hover:not(:disabled){border-color:#9bc5a8; background:#f3faf5}
+  .option:active:not(:disabled){transform:translateY(1px)}
+  .option:disabled{cursor:default}
+  .option .opt-key{
+    flex:0 0 26px; height:26px; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; background:#e7ece8; color:var(--green-dark); font-weight:800; font-size:.8rem;
+  }
+  .option.correct{border-color:var(--ok); background:#e9f8ef}
+  .option.correct .opt-key{background:var(--ok); color:#fff}
+  .option.wrong{border-color:var(--red); background:#fdecee}
+  .option.wrong .opt-key{background:var(--red); color:#fff}
+
+  .feedback{margin-top:16px}
+  .verdict{font-weight:800; font-size:1.05rem; margin-bottom:8px}
+  .verdict.good{color:var(--ok)}
+  .verdict.bad{color:var(--red)}
+  .explain{line-height:1.55; color:#28352c; font-size:.95rem}
+  .diagram{display:flex; flex-direction:column; align-items:center; margin-top:14px; padding:10px; background:#f5f8f5; border-radius:12px; border:1px dashed #cbd6cc}
+  .diag-label{margin-top:4px; font-size:.85rem; color:var(--muted); text-align:center}
+  .runfig{font-size:3rem; line-height:1}
+
+  .actions{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap}
+  button{font-family:inherit; border:none; cursor:pointer; border-radius:12px; font-size:1rem; font-weight:700; padding:13px 18px; transition:transform .06s, background .12s, opacity .12s}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45; cursor:not-allowed; transform:none}
+  #nextBtn{background:var(--green); color:#fff; flex:1}
+  #nextBtn:hover:not(:disabled){background:#096b34}
+  #restartBtn{background:#1f6fb0; color:#fff}
+  #restartBtn:hover{background:#1a5f99}
+
+  .side{display:flex; flex-direction:column; gap:14px}
+  .reference summary{cursor:pointer; font-weight:700; color:var(--green-dark)}
+  .ref-item{padding:10px 0; border-bottom:1px solid #edf1ed}
+  .ref-item:last-child{border-bottom:none}
+  .ref-head{font-weight:700; font-size:.9rem; margin-bottom:4px}
+  .reference .diagram{margin-top:6px; padding:6px}
+
+  .footer-note{font-size:.78rem; color:var(--muted); margin-top:10px; font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><span class="flag">🚩</span> <span data-i18n="title">Assistant Referee Signals</span></h1>
+    <div class="tagline" data-i18n="tagline">Quiz — do you know which flag signal to show for each event?</div>
+  </div>
+  <div class="header-right">
+    <div class="lang-switch" id="langSwitch">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="ru">RU</button>
+    </div>
+    <div class="stats">
+      <span class="stat good">✅ <span data-i18n="stat_correct">Correct</span> <b id="stCorrect">0</b></span>
+      <span class="stat bad">❌ <span data-i18n="stat_wrong">Wrong</span> <b id="stWrong">0</b></span>
+      <span class="stat">📈 <span data-i18n="stat_accuracy">Accuracy</span> <b id="stAcc">—</b></span>
+      <span class="stat">🔥 <span data-i18n="stat_streak">Streak</span> <b id="stStreak">0</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <div class="progress" id="progress">Question 1</div>
+      <div class="prompt" id="prompt">Loading…</div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button id="nextBtn" data-i18n="next" disabled>Next question ▶</button>
+        <button id="restartBtn" data-i18n="restart">↻ Restart quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="card reference">
+      <details open>
+        <summary data-i18n="all_signals">📖 All signals</summary>
+        <div id="refList"></div>
+        <div class="footer-note" data-i18n="footer_note">Based on IFAB Laws of the Game — Law 6 (The Other Match Officials) and assistant-referee flag technique.</div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+
+/* ============================ i18n ============================ */
+let lang = localStorage.getItem('signals-lang') || 'en';
+if(lang !== 'en' && lang !== 'ru') lang = 'en';
+
+const I18N = {
+  en: {
+    title: 'Assistant Referee Signals',
+    tagline: 'Quiz — do you know which flag signal to show for each event?',
+    stat_correct: 'Correct',
+    stat_wrong: 'Wrong',
+    stat_accuracy: 'Accuracy',
+    stat_streak: 'Streak',
+    question_of: 'Question {n} / {m}',
+    next: 'Next question ▶',
+    see_results: 'See results ▶',
+    restart: '↻ Restart quiz',
+    finished: 'Finished',
+    results_score: 'Quiz complete — you scored <b>{c} / {t}</b> ({p}%).',
+    perfect: '🏆 Perfect — you know all the signals!',
+    review: 'Check the reference on the right and try again to lock them in.',
+    correct: '✅ Correct!',
+    not_quite: '❌ Not quite — the correct signal is: <b>{x}</b>',
+    all_signals: '📖 All signals',
+    footer_note: 'Based on IFAB Laws of the Game — Law 6 (The Other Match Officials) and assistant-referee flag technique.'
+  },
+  ru: {
+    title: 'Сигналы помощника судьи',
+    tagline: 'Викторина — знаете ли вы, какой сигнал флагом показывать в каждой ситуации?',
+    stat_correct: 'Верно',
+    stat_wrong: 'Неверно',
+    stat_accuracy: 'Точность',
+    stat_streak: 'Серия',
+    question_of: 'Вопрос {n} из {m}',
+    next: 'Следующий вопрос ▶',
+    see_results: 'Итоги ▶',
+    restart: '↻ Начать заново',
+    finished: 'Завершено',
+    results_score: 'Викторина завершена — вы набрали <b>{c} / {t}</b> ({p}%).',
+    perfect: '🏆 Отлично — вы знаете все сигналы!',
+    review: 'Посмотрите справку справа и попробуйте снова, чтобы закрепить.',
+    correct: '✅ Верно!',
+    not_quite: '❌ Не совсем — правильный сигнал: <b>{x}</b>',
+    all_signals: '📖 Все сигналы',
+    footer_note: 'По Правилам игры IFAB — Правило 6 (Другие официальные лица матча) и технике работы флагом помощника судьи.'
+  }
+};
+
+function t(key){
+  const pack = I18N[lang] || I18N.en;
+  return pack[key] !== undefined ? pack[key] : I18N.en[key];
+}
+function tpl(key, vars){
+  let s = t(key);
+  for(const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+/* ============================ Signals ============================ */
+// angle: degrees above horizontal (90 = straight up, 0 = horizontal, -45 = down)
+const SIGNALS = {
+  offside:     { name:'Offside',              nameRu:'Офсайд',                        angle:90,  label:'Flag raised straight up (vertical)',           labelRu:'Флаг поднят вертикально вверх' },
+  offsideFar:  { name:'Offside — far side',    nameRu:'Офсайд — дальняя сторона',      angle:0,   label:'Flag across the body toward the far side',     labelRu:'Флаг поперёк тела в сторону дальней стороны' },
+  offsideNear: { name:'Offside — near side',   nameRu:'Офсайд — ближняя сторона',      angle:-45, label:'Flag pointing down the touchline',           labelRu:'Флаг направлен вниз вдоль боковой линии' },
+  throwIn:     { name:'Throw-in',              nameRu:'Вбрасывание',                   angle:45,  label:'Flag at 45°, pointing in the throw direction', labelRu:'Флаг под 45°, направлен в сторону вбрасывания' },
+  corner:      { name:'Corner kick',           nameRu:'Угловой',                       angle:-45, label:'Flag at 45° down toward the corner flag',      labelRu:'Флаг под 45° вниз, в сторону углового флажка' },
+  goalKick:    { name:'Goal kick',             nameRu:'Удар от ворот',                 angle:0,   label:'Flag held horizontally across the body',        labelRu:'Флаг горизонтально поперёк тела' },
+  foul:        { name:'Foul',                  nameRu:'Нарушение',                     angle:90,  label:'Flag raised and directed at the referee',       labelRu:'Флаг поднят и направлен в сторону судьи' },
+  indirectFk:  { name:'Indirect free kick',    nameRu:'Непрямой свободный удар',       angle:45,  label:'Flag held at 45° upward',                      labelRu:'Флаг под 45° вверх' },
+  outOfPlay:   { name:'Ball out (goal line)',  nameRu:'Мяч вышел (линия ворот)',       angle:90,  label:'Raise the flag, then indicate the restart',     labelRu:'Поднять флаг, затем указать продолжение' },
+  goal:        { name:'Goal scored',           nameRu:'Гол',                           angle:null,label:'Run toward the halfway line',                   labelRu:'Бег к средней линии' },
+  sub:         { name:'Substitution',          nameRu:'Замена',                        angle:null,label:'Substitution board / hand signal',             labelRu:'Табличка замены / сигнал рукой' }
+};
+
+function sigName(key){
+  const s = SIGNALS[key];
+  return (lang === 'ru' && s.nameRu) ? s.nameRu : s.name;
+}
+function sigLabel(key){
+  const s = SIGNALS[key];
+  return (lang === 'ru' && s.labelRu) ? s.labelRu : s.label;
+}
+
+/* ============================ Questions ============================ */
+const QUESTIONS = [
+  {
+    id:'throwin',
+    prompt:'The ball crosses the touchline. Which flag signal do you show?',
+    options:[
+      { text:'Flag at 45°, pointing in the direction of the throw', signal:'throwIn' },
+      { text:'Flag at 45° pointing down toward the corner flag', signal:'corner' },
+      { text:'Flag held horizontally across the body', signal:'goalKick' },
+      { text:'Flag raised straight up (vertical)', signal:'offside' }
+    ],
+    correct:0,
+    explanation:'Throw-in: raise the flag at 45° and point it in the direction the throw will be taken.'
+  },
+  {
+    id:'corner',
+    prompt:'The ball crosses the goal line, last touched by a defender. What do you signal?',
+    options:[
+      { text:'Flag at 45° pointing down toward the corner flag', signal:'corner' },
+      { text:'Flag held horizontally across the body', signal:'goalKick' },
+      { text:'Flag at 45°, pointing in the direction of the throw', signal:'throwIn' },
+      { text:'Flag raised straight up (vertical)', signal:'offside' }
+    ],
+    correct:0,
+    explanation:'Corner kick: point the flag down at 45° toward the corner flag nearest to where the ball went out.'
+  },
+  {
+    id:'goalkick',
+    prompt:'The ball crosses the goal line, last touched by an attacker. What do you signal?',
+    options:[
+      { text:'Flag held horizontally across the body', signal:'goalKick' },
+      { text:'Flag at 45° pointing down toward the corner flag', signal:'corner' },
+      { text:'Flag at 45°, pointing in the direction of the throw', signal:'throwIn' },
+      { text:'Flag held at 45° upward', signal:'indirectFk' }
+    ],
+    correct:0,
+    explanation:'Goal kick: hold the flag horizontally across the body at waist level.'
+  },
+  {
+    id:'offside',
+    prompt:'You spot an offside offence. What is your first flag signal?',
+    options:[
+      { text:'Flag raised straight up (vertical)', signal:'offside' },
+      { text:'Flag at 45° pointing down toward the corner flag', signal:'corner' },
+      { text:'Flag at 45°, pointing in the direction of the throw', signal:'throwIn' },
+      { text:'Flag held horizontally across the body', signal:'goalKick' }
+    ],
+    correct:0,
+    explanation:'Raise the flag straight up and hold it steady until the referee acknowledges, then indicate where the offence occurred.'
+  },
+  {
+    id:'offside-far',
+    prompt:'The offside offence is on the far side of the field. How do you indicate the location?',
+    options:[
+      { text:'Point the flag across the body toward the far side', signal:'offsideFar' },
+      { text:'Point the flag down the touchline', signal:'offsideNear' },
+      { text:'Raise the flag straight up', signal:'offside' },
+      { text:'Hold the flag horizontally across the body', signal:'goalKick' }
+    ],
+    correct:0,
+    explanation:'For an offside offence on the far side, point the flag across your body toward the far side of the field.'
+  },
+  {
+    id:'offside-near',
+    prompt:'The offside offence is on the near side. How do you indicate the location?',
+    options:[
+      { text:'Point the flag down the touchline', signal:'offsideNear' },
+      { text:'Point the flag across the body toward the far side', signal:'offsideFar' },
+      { text:'Raise the flag straight up', signal:'offside' },
+      { text:'Flag at 45° downward', signal:'corner' }
+    ],
+    correct:0,
+    explanation:'For an offside offence on the near side, lower the flag to point down the touchline.'
+  },
+  {
+    id:'foul',
+    prompt:"A foul is committed that the referee hasn't seen. What do you do?",
+    options:[
+      { text:'Raise the flag and direct it at the referee (often waving)', signal:'foul' },
+      { text:'Hold the flag at 45° upward', signal:'indirectFk' },
+      { text:'Point the flag down toward the corner flag', signal:'corner' },
+      { text:'Hold the flag horizontally across the body', signal:'goalKick' }
+    ],
+    correct:0,
+    explanation:'Raise the flag and direct it toward the referee to alert them. If the referee follows your call, indicate the direction of the free kick.'
+  },
+  {
+    id:'indirect-fk',
+    prompt:'An indirect free kick is awarded. Which flag signal shows this?',
+    options:[
+      { text:'Hold the flag at 45° upward', signal:'indirectFk' },
+      { text:'Raise the flag straight up', signal:'offside' },
+      { text:'Point the flag down toward the corner flag', signal:'corner' },
+      { text:'Hold the flag horizontally across the body', signal:'goalKick' }
+    ],
+    correct:0,
+    explanation:'For an indirect free kick, hold the flag at 45° upward.'
+  },
+  {
+    id:'goal',
+    prompt:'A goal is scored. What does the assistant referee do?',
+    options:[
+      { text:'Run toward the halfway line', signal:'goal' },
+      { text:'Raise the flag straight up', signal:'offside' },
+      { text:'Point the flag down toward the corner flag', signal:'corner' },
+      { text:'Hold the flag horizontally across the body', signal:'goalKick' }
+    ],
+    correct:0,
+    explanation:'After a goal, run toward the halfway line to confirm the goal to the referee.'
+  },
+  {
+    id:'sub',
+    prompt:'A substitution is taking place. What signal do you give?',
+    options:[
+      { text:'Use the substitution board or raise your hand to show the number', signal:'sub' },
+      { text:'Raise the flag straight up', signal:'offside' },
+      { text:'Point the flag down toward the corner flag', signal:'corner' },
+      { text:'Hold the flag horizontally across the body', signal:'goalKick' }
+    ],
+    correct:0,
+    explanation:'Signal a substitution with the substitution board or by showing the player’s number with your hand.'
+  },
+  {
+    id:'ball-out',
+    prompt:'The ball goes out over the goal line near you. What is your first action?',
+    options:[
+      { text:'Raise the flag (right hand) to show the ball is out, then indicate goal kick or corner', signal:'outOfPlay' },
+      { text:'Run toward the halfway line', signal:'goal' },
+      { text:'Hold the flag at 45° upward', signal:'indirectFk' },
+      { text:'Point the flag down toward the corner flag', signal:'corner' }
+    ],
+    correct:0,
+    explanation:'Raise the flag with the right hand (best line of sight) to show the ball is out of play, then indicate whether it is a goal kick or a corner kick.'
+  },
+  {
+    id:'clearly-out',
+    prompt:'The ball clearly crosses the goal line. Do you still have to raise your flag just to show it went out?',
+    options:[
+      { text:'No — if it clearly crossed, you don’t need to raise the flag to show it left the field' },
+      { text:'Yes — always raise the flag' },
+      { text:'Only for a corner kick' },
+      { text:'Only for a goal kick' }
+    ],
+    correct:0,
+    explanation:'When the ball clearly passes over the goal line, the assistant does not need to raise the flag just to show it left the field of play — but still indicate goal kick or corner if it is near them.'
+  }
+];
+
+const Q_RU = {
+  'throwin': {
+    prompt:'Мяч пересекает боковую линию. Какой сигнал флагом вы показываете?',
+    options:[
+      'Флаг под 45°, направлен в сторону вбрасывания',
+      'Флаг под 45° вниз, в сторону углового флажка',
+      'Флаг горизонтально поперёк тела',
+      'Флаг поднят вертикально вверх'
+    ],
+    explanation:'Вбрасывание: поднимите флаг под 45° и направьте его в сторону, откуда будет выполняться вбрасывание.'
+  },
+  'corner': {
+    prompt:'Мяч пересекает линию ворот, последним его коснулся защитник. Какой сигнал?',
+    options:[
+      'Флаг под 45° вниз, в сторону углового флажка',
+      'Флаг горизонтально поперёк тела',
+      'Флаг под 45°, направлен в сторону вбрасывания',
+      'Флаг поднят вертикально вверх'
+    ],
+    explanation:'Угловой: опустите флаг под 45° в сторону ближайшего углового флажка.'
+  },
+  'goalkick': {
+    prompt:'Мяч пересекает линию ворот, последним его коснулся атакующий. Какой сигнал?',
+    options:[
+      'Флаг горизонтально поперёк тела',
+      'Флаг под 45° вниз, в сторону углового флажка',
+      'Флаг под 45°, направлен в сторону вбрасывания',
+      'Флаг под 45° вверх'
+    ],
+    explanation:'Удар от ворот: держите флаг горизонтально поперёк тела на уровне пояса.'
+  },
+  'offside': {
+    prompt:'Вы фиксируете офсайд. Каков ваш первый сигнал флагом?',
+    options:[
+      'Флаг поднят вертикально вверх',
+      'Флаг под 45° вниз, в сторону углового флажка',
+      'Флаг под 45°, направлен в сторону вбрасывания',
+      'Флаг горизонтально поперёк тела'
+    ],
+    explanation:'Поднимите флаг вертикально вверх и держите его, пока судья не отреагирует, затем укажите, где произошло нарушение.'
+  },
+  'offside-far': {
+    prompt:'Офсайд зафиксирован на дальней стороне поля. Как указать место нарушения?',
+    options:[
+      'Направить флаг поперёк тела в сторону дальней стороны',
+      'Направить флаг вниз вдоль боковой линии',
+      'Поднять флаг вертикально вверх',
+      'Держать флаг горизонтально поперёк тела'
+    ],
+    explanation:'При офсайде на дальней стороне направьте флаг поперёк тела в сторону дальней стороны поля.'
+  },
+  'offside-near': {
+    prompt:'Офсайд зафиксирован на ближней стороне. Как указать место нарушения?',
+    options:[
+      'Направить флаг вниз вдоль боковой линии',
+      'Направить флаг поперёк тела в сторону дальней стороны',
+      'Поднять флаг вертикально вверх',
+      'Флаг под 45° вниз'
+    ],
+    explanation:'При офсайде на ближней стороне опустите флаг и направьте его вниз вдоль боковой линии.'
+  },
+  'foul': {
+    prompt:'Совершено нарушение, которое судья не заметил. Что вы делаете?',
+    options:[
+      'Поднимаете флаг и направляете его в сторону судьи (часто помахивая)',
+      'Держите флаг под 45° вверх',
+      'Направляете флаг вниз в сторону углового флажка',
+      'Держите флаг горизонтально поперёк тела'
+    ],
+    explanation:'Поднимите флаг и направьте его в сторону судьи, чтобы привлечь внимание. Если судья поддерживает ваше решение, укажите направление свободного удара.'
+  },
+  'indirect-fk': {
+    prompt:'Назначен непрямой свободный удар. Какой сигнал флагом это показывает?',
+    options:[
+      'Держать флаг под 45° вверх',
+      'Поднять флаг вертикально вверх',
+      'Направить флаг вниз в сторону углового флажка',
+      'Держать флаг горизонтально поперёк тела'
+    ],
+    explanation:'При непрямом свободном ударе держите флаг под 45° вверх.'
+  },
+  'goal': {
+    prompt:'Забит гол. Что делает помощник судьи?',
+    options:[
+      'Бежит к средней линии',
+      'Поднимает флаг вертикально вверх',
+      'Направляет флаг вниз в сторону углового флажка',
+      'Держит флаг горизонтально поперёк тела'
+    ],
+    explanation:'После гола бегите к средней линии, чтобы подтвердить гол судье.'
+  },
+  'sub': {
+    prompt:'Происходит замена. Какой сигнал вы показываете?',
+    options:[
+      'Использовать табличку замены или показать номер рукой',
+      'Поднять флаг вертикально вверх',
+      'Направить флаг вниз в сторону углового флажка',
+      'Держать флаг горизонтально поперёк тела'
+    ],
+    explanation:'Сигнализируйте о замене табличкой замены или показывая номер игрока рукой.'
+  },
+  'ball-out': {
+    prompt:'Мяч уходит за линию ворот рядом с вами. Каково ваше первое действие?',
+    options:[
+      'Поднять флаг (правой рукой), показать, что мяч в аут, затем указать — удар от ворот или угловой',
+      'Бежать к средней линии',
+      'Держать флаг под 45° вверх',
+      'Направить флаг вниз в сторону углового флажка'
+    ],
+    explanation:'Поднимите флаг правой рукой (лучший обзор), чтобы показать, что мяч вышел из игры, затем укажите — удар от ворот или угловой.'
+  },
+  'clearly-out': {
+    prompt:'Мяч явно пересекает линию ворот. Нужно ли всё равно поднимать флаг, только чтобы показать, что мяч вышел?',
+    options:[
+      'Нет — если мяч явно пересёк линию, поднимать флаг только для этого не нужно',
+      'Да — флаг поднимается всегда',
+      'Только при угловом',
+      'Только при ударе от ворот'
+    ],
+    explanation:'Когда мяч явно пересекает линию ворот, помощнику не нужно поднимать флаг только чтобы показать, что мяч вышел с поля, — но удар от ворот или угловой всё равно нужно указать, если это рядом с ним.'
+  }
+};
+
+function qLocal(q){
+  const ru = Q_RU[q.id];
+  if(lang === 'ru' && ru) return ru;
+  return { prompt:q.prompt, options:q.options.map(o => o.text), explanation:q.explanation };
+}
+
+/* ============================ Flag drawing ============================ */
+function flagSVG(angle){
+  const hx = 78, hy = 66;           // hand position
+  const rot = -angle;               // SVG rotate: positive = clockwise; our angle positive = up
+  return `<svg viewBox="0 0 140 150" width="122" height="130" aria-hidden="true">
+    <line x1="10" y1="134" x2="130" y2="134" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="55" cy="42" r="13" fill="#f5b81c" stroke="#8a6d12" stroke-width="2"/>
+    <line x1="55" y1="55" x2="55" y2="100" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+    <line x1="55" y1="100" x2="43" y2="128" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    <line x1="55" y1="100" x2="67" y2="128" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    <line x1="55" y1="68" x2="${hx}" y2="${hy}" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(${hx},${hy}) rotate(${rot})">
+      <line x1="0" y1="0" x2="54" y2="0" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+      <path d="M54 0 L32 -11 L32 11 Z" fill="#e0393f"/>
+    </g>
+  </svg>`;
+}
+
+function signalDiagram(key){
+  const s = SIGNALS[key];
+  if(!s) return '';
+  const fig = s.angle === null ? `<div class="runfig">🏃</div>` : flagSVG(s.angle);
+  return `<div class="diagram">${fig}<div class="diag-label">${escapeHtml(sigLabel(key))}</div></div>`;
+}
+
+/* ============================ Quiz state ============================ */
+const state = {
+  queue: [],
+  i: 0,
+  answered: false,
+  chosen: -1,
+  currentOpts: [],
+  stats: { correct:0, wrong:0, streak:0, total:0 }
+};
+
+const el = id => document.getElementById(id);
+const progressEl = el('progress'), promptEl = el('prompt'), optionsEl = el('options');
+const feedbackEl = el('feedback'), nextBtn = el('nextBtn'), restartBtn = el('restartBtn');
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function updateStatsUI(){
+  const s = state.stats;
+  el('stCorrect').textContent = s.correct;
+  el('stWrong').textContent = s.wrong;
+  el('stAcc').textContent = s.total ? Math.round(100*s.correct/s.total) + '%' : '—';
+  el('stStreak').textContent = s.streak + (s.streak>0 ? ' 🔥' : '');
+}
+
+/* ============================ Quiz flow ============================ */
+function startQuiz(){
+  state.queue = shuffle(QUESTIONS.slice());
+  state.i = 0;
+  state.answered = false;
+  state.chosen = -1;
+  state.stats = { correct:0, wrong:0, streak:0, total:0 };
+  updateStatsUI();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  if(state.i >= state.queue.length){ renderResults(); return; }
+  const q = state.queue[state.i];
+  state.answered = false;
+  state.chosen = -1;
+
+  const loc = qLocal(q);
+  const opts = q.options.map((o, idx) => ({
+    text: loc.options[idx],
+    signal: o.signal,
+    correct: idx === q.correct,
+    orig: idx
+  }));
+  shuffle(opts);
+  state.currentOpts = opts;
+
+  progressEl.textContent = tpl('question_of', {n: state.i+1, m: state.queue.length});
+  promptEl.textContent = loc.prompt;
+  feedbackEl.innerHTML = '';
+  paintOptions();
+  updateNextBtn();
+}
+
+function paintOptions(){
+  optionsEl.innerHTML = '';
+  state.currentOpts.forEach((o, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option';
+    btn.innerHTML = `<span class="opt-key">${String.fromCharCode(65+idx)}</span><span class="opt-text">${escapeHtml(o.text)}</span>`;
+    if(state.answered){
+      btn.disabled = true;
+      if(o.correct) btn.classList.add('correct');
+      else if(idx === state.chosen) btn.classList.add('wrong');
+    } else {
+      btn.addEventListener('click', () => answer(idx));
+    }
+    optionsEl.appendChild(btn);
+  });
+}
+
+function answer(idx){
+  if(state.answered) return;
+  state.answered = true;
+  state.chosen = idx;
+
+  const s = state.stats;
+  s.total++;
+  if(state.currentOpts[idx].correct){ s.correct++; s.streak++; }
+  else { s.wrong++; s.streak = 0; }
+  updateStatsUI();
+
+  paintOptions();
+  paintFeedback();
+  updateNextBtn();
+}
+
+function paintFeedback(){
+  const q = state.queue[state.i];
+  const loc = qLocal(q);
+  const correctOpt = state.currentOpts.find(o => o.correct);
+  const chosen = state.currentOpts[state.chosen];
+  const isCorrect = !!(chosen && chosen.correct);
+
+  let html = '';
+  if(isCorrect){
+    html += `<div class="verdict good">${t('correct')}</div>`;
+  } else {
+    html += `<div class="verdict bad">${tpl('not_quite', {x: escapeHtml(correctOpt.text)})}</div>`;
+  }
+  html += `<div class="explain">${loc.explanation}</div>`;
+  if(correctOpt.signal) html += signalDiagram(correctOpt.signal);
+  feedbackEl.innerHTML = html;
+}
+
+function nextQuestion(){
+  if(!state.answered) return;
+  state.i++;
+  if(state.i >= state.queue.length) renderResults();
+  else renderQuestion();
+}
+
+function renderResults(){
+  const s = state.stats;
+  const pct = s.total ? Math.round(100*s.correct/s.total) : 0;
+  progressEl.textContent = t('finished');
+  promptEl.innerHTML = tpl('results_score', {c: s.correct, t: s.total, p: pct});
+  optionsEl.innerHTML = '';
+  feedbackEl.innerHTML = (s.correct === s.total)
+    ? `<div class="verdict good">${t('perfect')}</div>`
+    : `<div class="explain">${t('review')}</div>`;
+  nextBtn.disabled = true;
+  nextBtn.textContent = t('next');
+}
+
+function updateNextBtn(){
+  if(!state.answered){
+    nextBtn.disabled = true;
+    nextBtn.textContent = t('next');
+    return;
+  }
+  nextBtn.disabled = false;
+  nextBtn.textContent = (state.i+1 >= state.queue.length) ? t('see_results') : t('next');
+}
+
+/* ============================ Reference ============================ */
+function renderReference(){
+  el('refList').innerHTML = Object.keys(SIGNALS).map(k => {
+    return `<div class="ref-item"><div class="ref-head">${escapeHtml(sigName(k))}</div>${signalDiagram(k)}</div>`;
+  }).join('');
+}
+
+/* ============================ Language ============================ */
+function redrawCurrent(){
+  if(state.i < state.queue.length){
+    const q = state.queue[state.i];
+    const loc = qLocal(q);
+    progressEl.textContent = tpl('question_of', {n: state.i+1, m: state.queue.length});
+    promptEl.textContent = loc.prompt;
+    state.currentOpts.forEach(o => { o.text = loc.options[o.orig]; });
+    paintOptions();
+    if(state.answered) paintFeedback();
+    else feedbackEl.innerHTML = '';
+    updateNextBtn();
+  } else {
+    renderResults();
+  }
+}
+
+function applyLanguage(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-html]').forEach(n => { n.innerHTML = t(n.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('#langSwitch button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  renderReference();
+  if(state.queue.length) redrawCurrent();
+}
+
+function setLanguage(l){
+  if(l === lang) return;
+  lang = l;
+  localStorage.setItem('signals-lang', l);
+  applyLanguage();
+}
+
+/* ============================ Controls ============================ */
+nextBtn.addEventListener('click', nextQuestion);
+restartBtn.addEventListener('click', startQuiz);
+document.querySelectorAll('#langSwitch button').forEach(b => {
+  b.addEventListener('click', () => setLanguage(b.getAttribute('data-lang')));
+});
+
+/* ============================ Start ============================ */
+startQuiz();
+applyLanguage();
+</script>
+</body>
+</html>
