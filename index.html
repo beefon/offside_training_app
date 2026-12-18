@@ -48,11 +48,6 @@
     padding:12px 16px; box-shadow:0 1px 4px rgba(0,0,0,.05);
   }
   .banner-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:7px}
-  .banner .chip{
-    display:inline-block; background:#e7f3ea; color:var(--green-dark);
-    font-size:.72rem; font-weight:600; letter-spacing:.4px; text-transform:uppercase;
-    border-radius:999px; padding:3px 10px;
-  }
   .scnum{
     display:inline-block; background:var(--green-dark); color:#fff;
     font-size:.72rem; font-weight:700; letter-spacing:.4px;
@@ -167,7 +162,6 @@
     <div class="banner">
       <div class="banner-top">
         <div class="scnum" id="scnum">Scenario #1</div>
-        <div class="chip" id="chip">—</div>
       </div>
       <p id="situation">Loading…</p>
     </div>
@@ -225,7 +219,10 @@
 "use strict";
 
 /* ============================ Pitch geometry ============================ */
-const PW = 680, PH = 755.4, M = 34;         // logical canvas size + margin (field 0.7x length)
+const PW = 680, M = 34;                     // pitch width + side/bottom margin
+const MT = 80, MB = 34;                     // top margin has extra headroom for labels behind the goal
+const FIELD_LEN = 687.4;                    // playing-field length (goal line to goal line)
+const PH = MT + FIELD_LEN + MB;             // logical canvas height
 const canvas = document.getElementById('pitch');
 const ctx = canvas.getContext('2d');
 
@@ -241,8 +238,8 @@ function resize(){
 window.addEventListener('resize', resize);
 resize();
 
-const fx = x => M + x * (PW - 2*M);   // x: 0..1 across pitch
-const fy = y => M + y * (PH - 2*M);   // y: 0 (top goal) .. 1 (own goal)
+const fx = x => M + x * (PW - 2*M);         // x: 0..1 across pitch
+const fy = y => MT + y * FIELD_LEN;        // y: 0 (top goal) .. 1 (own goal)
 
 /* ============================ Scenario library ============================ */
 // red attacks TOWARD the top (y=0). Offside line is judged near the top goal.
@@ -718,7 +715,7 @@ const state = {
 
 const el = id => document.getElementById(id);
 const playBtn = el('playBtn'), flagBtn = el('flagBtn'), noOffBtn = el('noOffBtn'), nextBtn = el('nextBtn'), replayBtn = el('replayBtn'), scenarioSelect = el('scenarioSelect');
-const resultEl = el('result'), situationEl = el('situation'), chipEl = el('chip'), scnumEl = el('scnum');
+const resultEl = el('result'), situationEl = el('situation'), scnumEl = el('scnum');
 
 /* ============================ i18n ============================ */
 let lang = localStorage.getItem('offside-lang') || 'en';
@@ -1187,7 +1184,6 @@ function applyLanguage(){
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
   if(state.sc){
-    chipEl.textContent = scField(state.sc, 'category');
     scnumEl.textContent = tpl('scenario_of', {n: state.scNum, m: SCENARIOS.length});
     situationEl.textContent = scField(state.sc, 'situation');
   }
@@ -1236,7 +1232,6 @@ function showScenario(sc){
   const touchVia = via.map((v,i)=>({v,i})).filter(o=>o.v.touch).pop();
   state.anim.touch = touchVia ? touchVia.v : null;
   state.anim.touchT = touchVia ? (touchVia.i + 1) / segs : null;
-  chipEl.textContent = scField(sc, 'category');
   scnumEl.textContent = tpl('scenario_of', {n: state.scNum, m: SCENARIOS.length});
   situationEl.textContent = scField(sc, 'situation');
   state.lastChoice = null;
@@ -1438,7 +1433,7 @@ function drawPitch(){
   }
   // boundary
   ctx.strokeStyle = '#f4f7f5'; ctx.lineWidth = 2.5;
-  ctx.strokeRect(M, M, PW-2*M, PH-2*M);
+  ctx.strokeRect(M, MT, PW-2*M, FIELD_LEN);
 
   // halfway line + centre circle
   ctx.beginPath(); ctx.moveTo(M, fy(0.5)); ctx.lineTo(PW-M, fy(0.5)); ctx.stroke();
@@ -1450,16 +1445,16 @@ function drawPitch(){
   drawGoal(0.0); drawGoal(1.0);
 
   // corner arcs
-  [[M,M],[PW-M,M],[M,PH-M],[PW-M,PH-M]].forEach(([cx,cy])=>{
+  [[M,MT],[PW-M,MT],[M,PH-MB],[PW-M,PH-MB]].forEach(([cx,cy])=>{
     ctx.beginPath(); ctx.arc(cx,cy,9,0,Math.PI*2); ctx.stroke();
   });
 }
 
 function drawBox(endY){
   // endY 0 = top (attacking target), 1 = bottom (own goal)
-  const paW = (PW-2*M)*0.593, paH = (PH-2*M)*0.157;
-  const gaW = (PW-2*M)*0.269, gaH = (PH-2*M)*0.052;
-  const base = endY===0 ? M : PH-M;
+  const paW = (PW-2*M)*0.593, paH = FIELD_LEN*0.157;
+  const gaW = (PW-2*M)*0.269, gaH = FIELD_LEN*0.052;
+  const base = endY===0 ? MT : PH-MB;
   const dir = endY===0 ? 1 : -1;
   ctx.strokeStyle = '#f4f7f5'; ctx.lineWidth = 2;
   // penalty area
@@ -1467,7 +1462,7 @@ function drawBox(endY){
   // goal area
   ctx.strokeRect(fx(0.5)-gaW/2, base, gaW, dir*gaH);
   // penalty spot
-  const spotY = endY===0 ? M + (PH-2*M)*0.105 : PH-M - (PH-2*M)*0.105;
+  const spotY = endY===0 ? MT + FIELD_LEN*0.105 : PH-MB - FIELD_LEN*0.105;
   ctx.beginPath(); ctx.arc(fx(0.5), spotY, 3, 0, Math.PI*2); ctx.fillStyle='#f4f7f5'; ctx.fill();
   // arc
   const arcR = (PW-2*M)*0.12;
@@ -1478,7 +1473,7 @@ function drawBox(endY){
 
 function drawGoal(endY){
   const gw = (PW-2*M)*0.13;
-  const base = endY===0 ? M-8 : PH-M;
+  const base = endY===0 ? MT-8 : PH-MB;
   ctx.fillStyle = '#e8ece8'; ctx.strokeStyle='#cfd6cf'; ctx.lineWidth=1.5;
   ctx.fillRect(fx(0.5)-gw/2, base- (endY===0?0:0), gw, 8);
   ctx.strokeRect(fx(0.5)-gw/2, base- (endY===0?0:0), gw, 8);
@@ -1576,7 +1571,12 @@ function drawTouchFlash(tx, ty, label, pulse){
     const w = ctx.measureText(label).width + padX * 2;
     const h = fontLogical * 1.6;
     const lx = Math.max(M+4, Math.min(PW-M-w, x - w/2));
-    const ly = Math.max(M+4, y - h - fontLogical*0.5);
+    let ly = y - h - fontLogical*0.5;
+    if(ly < MT){
+      // Marker near the top goal: put the label behind (above) the goal, not below it.
+      ly = MT - 8 - h - fontLogical*0.25;
+    }
+    ly = Math.max(4, ly);
     ctx.fillStyle = 'rgba(0,0,0,.72)';
     ctx.beginPath();
     const r = fontLogical * 0.44;

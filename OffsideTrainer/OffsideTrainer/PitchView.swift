@@ -1,13 +1,14 @@
 import SwiftUI
 
 let PW: Double = 680
-// Field is 70% of the original vertical length (inner playing area, excluding margins).
-// Original: PH=1050, inner length = 1050-2*34 = 982. New inner = 982*0.7 = 687.4 => PH = 687.4+68.
-let PH: Double = 755.4
-let M: Double = 34
+let M: Double = 34              // side / bottom margin
+let MT: Double = 80             // top margin has extra headroom for labels behind the goal
+let MB: Double = 34
+let FIELD_LEN: Double = 687.4   // playing-field length (goal line to goal line)
+let PH: Double = MT + FIELD_LEN + MB
 
 private func fx(_ x: Double) -> CGFloat { CGFloat(M + x * (PW - 2 * M)) }
-private func fy(_ y: Double) -> CGFloat { CGFloat(M + y * (PH - 2 * M)) }
+private func fy(_ y: Double) -> CGFloat { CGFloat(MT + y * FIELD_LEN) }
 
 struct PitchView: View {
     @EnvironmentObject var app: AppModel
@@ -152,7 +153,7 @@ struct PitchView: View {
         }
 
         context.stroke(
-            Path(CGRect(x: M, y: M, width: PW - 2 * M, height: PH - 2 * M)),
+            Path(CGRect(x: M, y: MT, width: PW - 2 * M, height: FIELD_LEN)),
             with: .color(Theme.lineColor), lineWidth: 2.5
         )
 
@@ -176,10 +177,10 @@ struct PitchView: View {
         drawGoal(&context, endY: 1)
 
         let corners: [(CGFloat, CGFloat)] = [
-            (CGFloat(M), CGFloat(M)),
-            (CGFloat(PW - M), CGFloat(M)),
-            (CGFloat(M), CGFloat(PH - M)),
-            (CGFloat(PW - M), CGFloat(PH - M))
+            (CGFloat(M), CGFloat(MT)),
+            (CGFloat(PW - M), CGFloat(MT)),
+            (CGFloat(M), CGFloat(PH - MB)),
+            (CGFloat(PW - M), CGFloat(PH - MB))
         ]
         for (cx, cy) in corners {
             context.stroke(
@@ -192,12 +193,12 @@ struct PitchView: View {
     private func drawBox(_ context: inout GraphicsContext, endY: Double) {
         let isTop = endY == 0
         let paW = (PW - 2 * M) * 0.593
-        let paH = (PH - 2 * M) * 0.157
+        let paH = FIELD_LEN * 0.157
         let gaW = (PW - 2 * M) * 0.269
-        let gaH = (PH - 2 * M) * 0.052
+        let gaH = FIELD_LEN * 0.052
 
-        let paY = isTop ? M : (PH - M - paH)
-        let gaY = isTop ? M : (PH - M - gaH)
+        let paY = isTop ? MT : (PH - MB - paH)
+        let gaY = isTop ? MT : (PH - MB - gaH)
 
         context.stroke(
             Path(CGRect(x: fx(0.5) - paW / 2, y: paY, width: paW, height: paH)),
@@ -209,8 +210,8 @@ struct PitchView: View {
         )
 
         let spotY = isTop
-            ? M + (PH - 2 * M) * 0.105
-            : PH - M - (PH - 2 * M) * 0.105
+            ? MT + FIELD_LEN * 0.105
+            : PH - MB - FIELD_LEN * 0.105
         context.fill(
             Path(ellipseIn: CGRect(x: fx(0.5) - 3, y: spotY - 3, width: 6, height: 6)),
             with: .color(Theme.lineColor)
@@ -228,7 +229,7 @@ struct PitchView: View {
 
     private func drawGoal(_ context: inout GraphicsContext, endY: Double) {
         let gw = (PW - 2 * M) * 0.13
-        let base = endY == 0 ? M - 8 : PH - M
+        let base = endY == 0 ? MT - 8 : PH - MB
         let rect = CGRect(x: fx(0.5) - gw / 2, y: base, width: gw, height: 8)
         context.fill(Path(rect), with: .color(Color(hex: 0xe8ece8)))
         context.stroke(Path(rect), with: .color(Color(hex: 0xcfd6cf)), lineWidth: 1.5)
@@ -354,9 +355,15 @@ struct PitchView: View {
             let w = (CGFloat(label.count) * 7.0 + 18) * k
             let h = 25 * k
             let maxX = fx(1) - w - 4
+            var y = c.y - h - fontSize * 0.5
+            if y < CGFloat(MT) {
+                // Marker near the top goal: put the label behind (above) the goal.
+                y = CGFloat(MT) - 8 - h - fontSize * 0.25
+            }
+            y = max(y, 4)
             let rect = CGRect(
                 x: max(fx(0) + 4, min(maxX, c.x - w / 2)),
-                y: max(c.y - h - 8, 2),
+                y: y,
                 width: w,
                 height: h
             )
