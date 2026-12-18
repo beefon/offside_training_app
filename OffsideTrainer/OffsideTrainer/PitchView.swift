@@ -27,13 +27,13 @@ struct PitchView: View {
         Canvas { context, size in
             let s = size.width / CGFloat(PW)
             context.scaleBy(x: s, y: s)
-            draw(&context, now: now)
+            draw(&context, now: now, scale: s)
         }
     }
 
     // MARK: - Scene
 
-    private func draw(_ context: inout GraphicsContext, now: Date) {
+    private func draw(_ context: inout GraphicsContext, now: Date, scale: CGFloat) {
         drawPitch(&context)
         let sc = game.scenario
         let live = (game.phase == .live || game.phase == .replay)
@@ -74,7 +74,7 @@ struct PitchView: View {
         let ballPos = ballPosition(sc: sc, progress: progress)
         drawBall(&context, pos: ballPos)
 
-        drawTouchMarker(&context, sc: sc, progress: progress)
+        drawTouchMarker(&context, sc: sc, progress: progress, canvasScale: scale)
     }
 
     // MARK: - Geometry helpers
@@ -322,7 +322,7 @@ struct PitchView: View {
         context.draw(text, at: CGPoint(x: rect.midX, y: rect.midY), anchor: .center)
     }
 
-    private func drawTouchMarker(_ context: inout GraphicsContext, sc: Scenario, progress: Double) {
+    private func drawTouchMarker(_ context: inout GraphicsContext, sc: Scenario, progress: Double, canvasScale: CGFloat) {
         let touchItems = sc.via.enumerated().filter { $0.element.touch }
         guard let last = touchItems.last else { return }
         let path = ballPath(sc)
@@ -348,17 +348,21 @@ struct PitchView: View {
 
         if let raw = via.label {
             let label = localizedViaLabel(raw)
-            let w = CGFloat(label.count) * 7.0 + 18
+            // Match the scenario-description text size (~15 pt on screen), independent of pitch scale.
+            let fontSize = 15 / max(canvasScale, 0.01)
+            let k = fontSize / 13
+            let w = (CGFloat(label.count) * 7.0 + 18) * k
+            let h = 25 * k
             let maxX = fx(1) - w - 4
             let rect = CGRect(
                 x: max(fx(0) + 4, min(maxX, c.x - w / 2)),
-                y: max(c.y - 40, 2),
+                y: max(c.y - h - 8, 2),
                 width: w,
-                height: 25
+                height: h
             )
-            context.fill(Path(roundedRect: rect, cornerRadius: 7), with: .color(.black.opacity(0.72)))
+            context.fill(Path(roundedRect: rect, cornerRadius: 7 * k), with: .color(.black.opacity(0.72)))
             let text = Text(label)
-                .font(.system(size: 13, weight: .bold))
+                .font(.system(size: fontSize, weight: .bold))
                 .foregroundStyle(Color(hex: 0xffe08a))
             context.draw(text, at: CGPoint(x: rect.midX, y: rect.midY), anchor: .center)
         }

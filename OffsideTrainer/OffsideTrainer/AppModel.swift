@@ -77,6 +77,7 @@ final class OffsideGame: ObservableObject {
 
     private var voted = Set<Int>()
     private var replayWork: DispatchWorkItem?
+    private var replayKickWork: DispatchWorkItem?
     private var replayToken = 0
 
     init(scenarios: [Scenario]) {
@@ -156,10 +157,14 @@ final class OffsideGame: ObservableObject {
     func replay() {
         guard phase == .live || phase == .result || phase == .replay else { return }
         replayWork?.cancel()
+        replayKickWork?.cancel()
         replayToken += 1
         if phase == .result { phase = .replay }
-        animStart = Date()
-        Haptics.kick()
+        // Reset all players to base positions, pause 0.3 s, then replay.
+        animStart = Date().addingTimeInterval(0.3)
+        let kickWork = DispatchWorkItem { Haptics.kick() }
+        replayKickWork = kickWork
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: kickWork)
 
         if phase == .replay {
             let dur = (scenario.animDur ?? 900) / 1000.0
@@ -171,7 +176,7 @@ final class OffsideGame: ObservableObject {
                 }
             }
             replayWork = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + dur, execute: work)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3 + dur, execute: work)
         }
     }
 

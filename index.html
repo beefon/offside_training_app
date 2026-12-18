@@ -110,7 +110,10 @@
   #replayBtn{background:#7a6bb0; color:#fff}
   #replayBtn:hover:not(:disabled){background:#6a5b9f}
 
-  .kbd{font-size:.75rem; color:var(--muted); text-align:center}
+  .kbd{display:none; font-size:.75rem; color:var(--muted); text-align:center}
+  @media (hover: hover) and (pointer: fine){
+    .kbd{display:block}
+  }
 
   #result{min-height:60px}
   #result .verdict{font-size:1.15rem; font-weight:800; margin-bottom:8px; display:flex; align-items:center; gap:8px}
@@ -226,11 +229,14 @@ const PW = 680, PH = 755.4, M = 34;         // logical canvas size + margin (fie
 const canvas = document.getElementById('pitch');
 const ctx = canvas.getContext('2d');
 
+let canvasScale = 1;
 function resize(){
   const dpr = window.devicePixelRatio || 1;
   canvas.width = PW * dpr;
   canvas.height = PH * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cssW = canvas.clientWidth || canvas.getBoundingClientRect().width || PW;
+  canvasScale = cssW / PW;
 }
 window.addEventListener('resize', resize);
 resize();
@@ -1358,12 +1364,15 @@ function judge(choice){
   renderResult(choice, correct);
 }
 
+let replayKickTimer = null;
 function replayBall(){
   // Works while voting (live) and after the verdict (result/replay).
   if(state.phase === 'result') state.phase = 'replay';
   else if(state.phase !== 'live' && state.phase !== 'replay') return;
-  state.anim.start = performance.now();
-  playKickSound();
+  // Reset all players to base positions, pause 0.3 s, then replay.
+  state.anim.start = performance.now() + 300;
+  clearTimeout(replayKickTimer);
+  replayKickTimer = setTimeout(playKickSound, 300);
   syncControls();
 }
 
@@ -1481,7 +1490,7 @@ function playerRenderPos(p, now){
   // they stay at their base position.
   if(!p.run) return {x:p.x, y:p.y};
   if(state.phase !== 'live' && state.phase !== 'replay') return {x:p.x, y:p.y};
-  const t = Math.min(1, (now - state.anim.start)/state.anim.dur);
+  const t = Math.min(1, Math.max(0, (now - state.anim.start)/state.anim.dur));
   const e = 1 - Math.pow(1-t, 3); // ease-out
   return { x: p.x + (p.run.x - p.x)*e, y: p.y + (p.run.y - p.y)*e };
 }
@@ -1559,20 +1568,23 @@ function drawTouchFlash(tx, ty, label, pulse){
   // expanding ring
   ctx.beginPath(); ctx.arc(x, y, 18 + pulse*14, 0, Math.PI*2);
   ctx.lineWidth = 3.5; ctx.strokeStyle = `rgba(255,210,63,${0.9 - pulse*0.5})`; ctx.stroke();
-  // label pill
+  // label pill — sized in screen px to match the scenario-description text
   if(label){
-    ctx.font = 'bold 13px system-ui, sans-serif';
-    const w = ctx.measureText(label).width + 20;
+    const fontLogical = 16 / Math.max(canvasScale, 0.05);
+    ctx.font = `bold ${fontLogical}px system-ui, sans-serif`;
+    const padX = fontLogical * 0.6;
+    const w = ctx.measureText(label).width + padX * 2;
+    const h = fontLogical * 1.6;
     const lx = Math.max(M+4, Math.min(PW-M-w, x - w/2));
-    const ly = y - 40;
+    const ly = Math.max(M+4, y - h - fontLogical*0.5);
     ctx.fillStyle = 'rgba(0,0,0,.72)';
     ctx.beginPath();
-    const r = 7;
-    ctx.roundRect ? ctx.roundRect(lx, ly, w, 26, r) : ctx.rect(lx, ly, w, 26);
+    const r = fontLogical * 0.44;
+    ctx.roundRect ? ctx.roundRect(lx, ly, w, h, r) : ctx.rect(lx, ly, w, h);
     ctx.fill();
     ctx.fillStyle = '#ffe08a';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(label, lx + w/2, ly + 13);
+    ctx.fillText(label, lx + w/2, ly + h/2 + fontLogical*0.03);
   }
   ctx.restore();
 }
@@ -1585,10 +1597,10 @@ function ballPosition(now){
 
   let t;
   if(state.phase==='replay'){
-    t = Math.min(1, (now - a.start)/a.dur);
+    t = Math.min(1, Math.max(0, (now - a.start)/a.dur));
     if(t >= 1){ state.phase = 'result'; return path[path.length-1]; }
   } else {
-    t = Math.min(1, (now - a.start)/a.dur);
+    t = Math.min(1, Math.max(0, (now - a.start)/a.dur));
   }
 
   // interpolate along the full path with easing applied per-segment
