@@ -355,11 +355,8 @@ struct PitchView: View {
             let w = (CGFloat(label.count) * 7.0 + 18) * k
             let h = 25 * k
             let maxX = fx(1) - w - 4
-            var y = c.y - h - fontSize * 0.5
-            if y < CGFloat(MT) {
-                // Marker near the top goal: put the label behind (above) the goal.
-                y = CGFloat(MT) - 8 - h - fontSize * 0.25
-            }
+            // Always place the callout label behind (above) the top goal line so it never obscures the pitch.
+            var y = CGFloat(MT) - 8 - h - fontSize * 0.25
             y = max(y, 4)
             let rect = CGRect(
                 x: max(fx(0) + 4, min(maxX, c.x - w / 2)),

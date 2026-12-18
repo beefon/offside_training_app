@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Offside Trainer — Linesman Practice</title>
 <style>
   :root{
@@ -13,6 +13,8 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{touch-action:manipulation; -webkit-text-size-adjust:100%}
+  body{touch-action:manipulation}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:linear-gradient(180deg,#eef3ee,#e2eae3);
@@ -341,16 +343,6 @@ const SCENARIOS = [
     ]
   },
   {
-    id:'halfway', category:'Halfway line',
-    situation:'Open play. Red plays a long ball from inside their own half.',
-    red:[A(0.50,0.58,8), A(0.42,0.50,9), A(0.72,0.44,10), A(0.20,0.55,7)],
-    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
-    short:'<b>Red #9</b> was on the halfway line (his own half) — onside.',
-    noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.',
-    steps:[]
-  },
-  {
     id:'behind-ball-2', category:'Behind the ball',
     situation:'Open play. Red #8 has gone past the defence and squares it back.',
     red:[A(0.45,0.22,8), A(0.55,0.26,9), A(0.75,0.40,10), A(0.25,0.45,7)],
@@ -559,16 +551,6 @@ const SCENARIOS = [
     ball:{x:0.45,y:0.30}, passer:0, subject:1, involved:'play', exempt:false,
     short:'<b>Red #9</b> was behind the ball when it was played — onside.',
     noOffside:'No offside — Red #9 is <b>behind (or level with) the ball</b> when it is played, so he cannot be offside.',
-    steps:[]
-  },
-  {
-    id:'own-half', category:'Own half',
-    situation:'Open play. Red is building up deep in their own half.',
-    red:[A(0.50,0.60,8), A(0.50,0.55,9), A(0.75,0.52,10), A(0.25,0.62,7)],
-    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
-    short:'<b>Red #9</b> was in his own half when the ball was played — no offside.',
-    noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
     steps:[]
   },
   {
@@ -856,20 +838,6 @@ const SCENARIO_I18N = {
       situation: 'Открытая игра. Красный №8 обыграл линию и отдаёт передачу ближнему партнёру.',
       short:'<b>Красный №9</b> был за мячом в момент передачи — в игре.',
       noOffside: 'Нет офсайда — Красный №9 находится <b>за мячом (или на одной линии с ним)</b> в момент передачи, поэтому офсайд невозможен.',
-      steps: []
-    },
-    'own-half': {
-      category: 'Своя половина',
-      situation: 'Открытая игра. Красные строят атаку на своей половине.',
-      short:'<b>Красный №9</b> был на своей половине в момент передачи — офсайда нет.',
-      noOffside: 'Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может.',
-      steps: []
-    },
-    'halfway': {
-      category: 'Линия середины поля',
-      situation: 'Открытая игра. Красные играют длинную передачу со своей половины.',
-      short:'<b>Красный №9</b> был на линии середины поля (своя половина) — в игре.',
-      noOffside: 'Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной. Офсайда нет.',
       steps: []
     },
     'corner': {
@@ -1571,11 +1539,8 @@ function drawTouchFlash(tx, ty, label, pulse){
     const w = ctx.measureText(label).width + padX * 2;
     const h = fontLogical * 1.6;
     const lx = Math.max(M+4, Math.min(PW-M-w, x - w/2));
-    let ly = y - h - fontLogical*0.5;
-    if(ly < MT){
-      // Marker near the top goal: put the label behind (above) the goal, not below it.
-      ly = MT - 8 - h - fontLogical*0.25;
-    }
+    // Always place the callout label behind (above) the top goal line so it never obscures the pitch.
+    let ly = MT - 8 - h - fontLogical*0.25;
     ly = Math.max(4, ly);
     ctx.fillStyle = 'rgba(0,0,0,.72)';
     ctx.beginPath();

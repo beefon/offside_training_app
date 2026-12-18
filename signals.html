@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Assistant Referee Signals — Quiz</title>
 <style>
   :root{
@@ -11,6 +11,8 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{touch-action:manipulation; -webkit-text-size-adjust:100%}
+  body{touch-action:manipulation}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:linear-gradient(180deg,#eef3ee,#e2eae3); color:var(--ink); min-height:100vh;
