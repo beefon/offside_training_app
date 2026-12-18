@@ -164,6 +164,7 @@ struct OffsideTrainerView: View {
                     Text(htmlText(app.text(ui, "result_correct_offside")))
                         .font(.headline)
                         .foregroundStyle(Theme.ok)
+                    refLine(sc, lang)
                     Text(app.text(ui, "result_right_call")
                          + (sc.involved == "play" ? " " + app.text(ui, "result_interfered") : ""))
                         .font(.subheadline)
@@ -180,6 +181,7 @@ struct OffsideTrainerView: View {
                     Text(app.text(ui, "result_missed"))
                         .font(.headline)
                         .foregroundStyle(Theme.danger)
+                    refLine(sc, lang)
                     Text(app.text(ui, "result_here_why")).font(.subheadline)
                     stepsList(sc)
                 }
@@ -193,6 +195,7 @@ struct OffsideTrainerView: View {
                         .font(.headline)
                         .foregroundStyle(Theme.ok)
                 }
+                refLine(sc, lang)
                 Text(htmlText(sc.noOffside.value(lang)))
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
@@ -202,6 +205,21 @@ struct OffsideTrainerView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(.secondarySystemGroupedBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func refLine(_ sc: Scenario, _ lang: String) -> some View {
+        Text(htmlText(sc.short.value(lang)))
+            .font(.subheadline.weight(.semibold))
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.ok.opacity(0.10))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Theme.ok.opacity(0.35), lineWidth: 1)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     private func stepsList(_ sc: Scenario) -> some View {

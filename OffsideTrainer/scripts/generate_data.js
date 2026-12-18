@@ -78,6 +78,7 @@ const scenariosOut = SCENARIOS.map(sc => {
     animDur: sc.animDur || null,
     category: { en: sc.category, ru: ru.category !== undefined ? ru.category : sc.category },
     situation: { en: sc.situation, ru: ru.situation !== undefined ? ru.situation : sc.situation },
+    short: { en: sc.short, ru: ru.short !== undefined ? ru.short : sc.short },
     noOffside: { en: sc.noOffside, ru: ru.noOffside !== undefined ? ru.noOffside : sc.noOffside },
     steps,
     ball: sc.ball,

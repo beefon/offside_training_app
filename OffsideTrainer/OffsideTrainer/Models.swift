@@ -40,6 +40,7 @@ struct Scenario: Codable, Hashable, Identifiable {
     let animDur: Double?
     let category: LocalizedText
     let situation: LocalizedText
+    let short: LocalizedText
     let noOffside: LocalizedText
     let steps: [LocalizedText]
     let ball: PointData

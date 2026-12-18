@@ -117,6 +117,7 @@
   #result .verdict.offside{color:var(--danger)}
   #result .verdict.onside{color:var(--ok)}
   #result .reason{color:var(--ink); line-height:1.5}
+  #result .ref-line{margin:8px 0 10px; padding:9px 12px; background:#eef6f0; border-left:4px solid var(--green); border-radius:8px; font-weight:600; line-height:1.45}
   #result ol{margin:10px 0 0; padding-left:20px}
   #result ol li{margin:8px 0; line-height:1.5}
   #result ol li b{color:var(--green-dark)}
@@ -250,6 +251,7 @@ const SCENARIOS = [
     red:[A(0.45,0.52,8), A(0.50,0.24,9), A(0.72,0.46,10), A(0.20,0.50,7)],
     blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
     ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was beyond the second-last defender when the ball was played, then got involved by playing it.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the ball is played by <b>Red #8</b>.',
@@ -265,6 +267,7 @@ const SCENARIOS = [
     red:[A(0.45,0.52,8), A(0.38,0.32,9), A(0.72,0.46,10), A(0.20,0.50,7)],
     blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
     ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was level with the second-last defender at the pass — onside.',
     noOffside:'No offside — Red #9 is <b>level</b> with the second-last opponent, so he is not in an offside position.',
     steps:[]
   },
@@ -274,6 +277,7 @@ const SCENARIOS = [
     red:[A(0.45,0.30,8), A(0.60,0.33,9), A(0.72,0.40,10), A(0.20,0.44,7)],
     blue:[D(0.30,0.34,3), D(0.55,0.40,4), D(0.72,0.44,5)], gk:GK(0.50,0.06),
     ball:{x:0.45,y:0.30}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was behind the ball when it was played — onside.',
     noOffside:'No offside — Red #9 is <b>behind (or level with) the ball</b> when it is played, so he cannot be offside.',
     steps:[]
   },
@@ -283,6 +287,7 @@ const SCENARIOS = [
     red:[A(0.50,0.60,8), A(0.50,0.55,9), A(0.75,0.52,10), A(0.25,0.62,7)],
     blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was in his own half when the ball was played — no offside.',
     noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
     steps:[]
   },
@@ -292,6 +297,7 @@ const SCENARIOS = [
     red:[A(0.50,0.58,8), A(0.42,0.50,9), A(0.72,0.44,10), A(0.20,0.55,7)],
     blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was on the halfway line (his own half) — onside.',
     noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.',
     steps:[]
   },
@@ -301,6 +307,7 @@ const SCENARIOS = [
     red:[A(-0.012,-0.012,7), A(0.30,0.14,9), A(0.60,0.22,10), A(0.20,0.30,8)],
     blue:[D(0.35,0.20,3), D(0.55,0.22,4), D(0.75,0.26,5)], gk:GK(0.50,0.06),
     ball:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:true,
+    short:'The ball came directly from a corner kick — no offside.',
     noOffside:'No offside — the ball came <b>directly from a corner kick</b>. There is no offside from a corner kick.',
     steps:[]
   },
@@ -310,6 +317,7 @@ const SCENARIOS = [
     red:[A(-0.028,0.45,2), A(0.45,0.20,9), A(0.70,0.40,10), A(0.25,0.50,8)],
     blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
     ball:{x:-0.028,y:0.45}, passer:0, subject:1, involved:'play', exempt:true,
+    short:'The ball came directly from a throw-in — no offside.',
     noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
     steps:[]
   },
@@ -319,6 +327,7 @@ const SCENARIOS = [
     red:[A(0.50,0.95,1), A(0.50,0.18,9), A(0.70,0.34,10), A(0.28,0.44,7)],
     blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
+    short:'The ball came directly from a goal kick — no offside.',
     noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
     steps:[]
   },
@@ -329,6 +338,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.34,4), D(0.72,0.38,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'none', exempt:false,
     passTarget:{x:0.65,y:0.32},
+    short:'<b>Red #9</b> was in an offside position but did not touch the ball or interfere — no offence.',
     noOffside:'No offside — Red #9 is in an offside position, but he does <b>not</b> touch the ball or interfere with an opponent. Being in an offside position alone is <b>not</b> an offence.',
     steps:[]
   },
@@ -339,6 +349,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.195}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
     passTarget:{x:0.50,y:0.04},
+    short:'<b>Red #9</b> was in an offside position at the shot and blocked the keeper\'s view.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the shot is taken by <b>Red #10</b>.',
@@ -356,6 +367,7 @@ const SCENARIOS = [
     ball:{x:0.50,y:0.46}, passer:0, subject:1, involved:'opponent-challenge', exempt:false,
     via:[{x:0.34, y:0.30, touch:true, label:'challenge for the ball'}],
     passTarget:{x:0.34,y:0.30},
+    short:'<b>Red #9</b> was in an offside position at the pass and challenged an opponent for the ball.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the pass is played by <b>Red #8</b>.',
@@ -372,6 +384,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-rebound', exempt:false,
     via:[{x:0.44, y:0.02, touch:true, label:'rebound off the post'}],
+    short:'<b>Red #9</b> was in an offside position at the shot and scored from the rebound off the post.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the shot is taken by <b>Red #10</b>.',
@@ -387,6 +400,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-save', exempt:false,
     via:[{x:0.50, y:0.09, touch:true, label:'save by the keeper'}],
+    short:'<b>Red #9</b> was in an offside position at the shot and scored from the keeper\'s save.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the shot is taken by <b>Red #10</b>.',
@@ -402,6 +416,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.50,0.34,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
     via:[{x:0.50, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
+    short:'A defender deliberately played the ball (not a save) — onside.',
     noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
     steps:[]
   },
@@ -411,6 +426,7 @@ const SCENARIOS = [
     red:[A(0.50,0.55,6), A(0.50,0.22,9), A(0.72,0.44,10), A(0.25,0.50,7)],
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.55}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the free kick is taken by <b>Red #6</b>.',
@@ -425,6 +441,7 @@ const SCENARIOS = [
     red:[A(0.50,0.55,6), A(0.42,0.34,9), A(0.72,0.44,10), A(0.25,0.50,7)],
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.55}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was onside (behind the second-last defender) at the free kick.',
     noOffside:'No offside — Red #9 was <b>onside</b> (behind the second-last opponent) when the free kick was taken.',
     steps:[]
   },
@@ -435,6 +452,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
     ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.48,y:0.17},
+    short:'<b>Red #9</b> was beyond the second-last defender when the through-ball was played — offside.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment <b>Red #8</b> plays the through-ball.',
@@ -451,6 +469,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
     ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.48,y:0.17},
+    short:'<b>Red #9</b> was level with the second-last defender when the ball was played — onside.',
     noOffside:'No offside — <b>Red #9</b> was <b>level with the second-last opponent</b> when the ball was played. His run was well timed, so he is onside.',
     steps:[]
   },
@@ -461,6 +480,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.48,y:0.30},
+    short:'<b>Red #9</b> was on the halfway line when the ball was played — onside.',
     noOffside:'No offside — <b>Red #9</b> was on the <b>halfway line</b> (his own half) when the ball was played, so he cannot be offside. He then runs forward onto the ball.',
     steps:[]
   },
@@ -473,6 +493,7 @@ const SCENARIOS = [
     via:[{x:0.20, y:0.14, touch:true, label:'short corner to Red #8'}],
     passTarget:{x:0.44,y:0.09},
     animDur:1500,
+    short:'The corner was taken short, so the exemption ended — <b>Red #9</b> was offside at the cross.',
     noOffside:'No offside.',
     steps:[
       'No offside <b>directly</b> from a corner kick — but this corner was taken <b>short</b>, so the exemption is over.',
@@ -490,6 +511,7 @@ const SCENARIOS = [
     ball:{x:0.50,y:0.105}, passer:0, subject:1, involved:'none', exempt:true,
     via:[{x:0.50, y:0.04, touch:true, label:'rebound off the post'}],
     passTarget:{x:0.58,y:0.16},
+    short:'At a penalty everyone must be behind the ball — <b>Red #10</b> was onside and scored the rebound.',
     noOffside:'No offside — at a penalty, every other attacker must be <b>behind the ball</b>, so <b>Red #10</b> was onside when the penalty was taken. He can score the rebound.',
     steps:[]
   },
@@ -500,6 +522,7 @@ const SCENARIOS = [
     blue:[D(0.70,0.32,3), D(0.45,0.36,4), D(0.28,0.40,5)], gk:GK(0.50,0.06),
     ball:{x:0.55,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.50,y:0.24},
+    short:'<b>Red #9</b> was beyond the second-last defender at the pass, then played the ball.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the ball is played by <b>Red #11</b>.',
@@ -516,6 +539,7 @@ const SCENARIOS = [
     blue:[D(0.35,0.14,3), D(0.60,0.16,4), D(0.78,0.18,5)], gk:GK(0.50,0.06),
     ball:{x:0.15,y:0.25}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.80,y:0.10},
+    short:'<b>Red #9</b> was beyond the second-last defender at the cross, then played the ball.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the cross is played by <b>Red #7</b>.',
@@ -532,6 +556,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.28,3), D(0.62,0.32,4), D(0.78,0.38,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.62,y:0.32},
+    short:'<b>Red #9</b> was level with the second-last defender (<b>Blue #4</b>) at the pass — onside.',
     noOffside:'No offside — Red #9 is <b>level</b> with the second-last opponent (Blue #4), so he is not in an offside position.',
     steps:[]
   },
@@ -542,6 +567,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
     ball:{x:0.45,y:0.22}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.55,y:0.26},
+    short:'<b>Red #9</b> was behind the ball when it was played — onside.',
     noOffside:'No offside — Red #9 is <b>behind the ball</b> when it is played (and behind the second-last opponent), so he cannot be offside.',
     steps:[]
   },
@@ -552,6 +578,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.62}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.55,y:0.72},
+    short:'<b>Red #9</b> was in his own half when the ball was played — no offside.',
     noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
     steps:[]
   },
@@ -562,6 +589,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.60,y:0.50},
+    short:'<b>Red #9</b> was on the halfway line (his own half) — onside.',
     noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half.',
     steps:[]
   },
@@ -572,6 +600,7 @@ const SCENARIOS = [
     blue:[D(0.40,0.16,3), D(0.60,0.18,4), D(0.78,0.20,5)], gk:GK(0.50,0.06),
     ball:{x:-0.028,y:0.40}, passer:0, subject:1, involved:'play', exempt:true,
     passTarget:{x:0.60,y:0.10},
+    short:'The ball came directly from a throw-in — no offside.',
     noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
     steps:[]
   },
@@ -582,6 +611,7 @@ const SCENARIOS = [
     blue:[D(0.35,0.28,3), D(0.55,0.31,4), D(0.75,0.34,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
     passTarget:{x:0.45,y:0.16},
+    short:'The ball came directly from a goal kick — no offside.',
     noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
     steps:[]
   },
@@ -592,6 +622,7 @@ const SCENARIOS = [
     blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
     ball:{x:0.25,y:0.50}, passer:0, subject:1, involved:'play', exempt:false,
     passTarget:{x:0.70,y:0.20},
+    short:'<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the free kick is taken by <b>Red #6</b>.',
@@ -607,6 +638,7 @@ const SCENARIOS = [
     blue:[D(0.35,0.30,3), D(0.62,0.34,4), D(0.78,0.38,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
     via:[{x:0.62, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
+    short:'A defender deliberately headed it clear (not a save) — onside.',
     noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
     steps:[]
   },
@@ -618,6 +650,7 @@ const SCENARIOS = [
     ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-rebound', exempt:false,
     via:[{x:0.50, y:0.015, touch:true, label:'rebound off the crossbar'}],
     passTarget:{x:0.30,y:0.08},
+    short:'<b>Red #9</b> was in an offside position at the shot and scored off the crossbar rebound.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the shot is taken by <b>Red #10</b>.',
@@ -633,6 +666,7 @@ const SCENARIOS = [
     blue:[D(0.32,0.18,3), D(0.55,0.20,4), D(0.72,0.22,5)], gk:GK(0.50,0.06),
     ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
     passTarget:{x:0.50,y:0.04},
+    short:'<b>Red #9</b> was in an offside position at the free kick and blocked the keeper\'s view.',
     noOffside:'No offside.',
     steps:[
       'Freeze the moment the free kick is taken by <b>Red #6</b>.',
@@ -797,6 +831,7 @@ const SCENARIO_I18N = {
     'clear-offside': {
       category: 'Вмешательство в игру',
       situation: 'Открытая игра. Красный №8 отдаёт проникающую передачу к воротам.',
+      short:'<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи и затем сыграл в мяч.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент, когда мяч отдаёт <b>Красный №8</b>.',
@@ -809,54 +844,63 @@ const SCENARIO_I18N = {
     'level': {
       category: 'На одной линии = в игре',
       situation: 'Открытая игра. Красный №8 забрасывает мяч за спину защитникам.',
+      short:'<b>Красный №9</b> был на одной линии с предпоследним защитником в момент передачи — в игре.',
       noOffside: 'Нет офсайда — Красный №9 на <b>одной линии</b> с предпоследним соперником, поэтому он не в положении вне игры.',
       steps: []
     },
     'behind-ball': {
       category: 'За мячом',
       situation: 'Открытая игра. Красный №8 обыграл линию и отдаёт передачу ближнему партнёру.',
+      short:'<b>Красный №9</b> был за мячом в момент передачи — в игре.',
       noOffside: 'Нет офсайда — Красный №9 находится <b>за мячом (или на одной линии с ним)</b> в момент передачи, поэтому офсайд невозможен.',
       steps: []
     },
     'own-half': {
       category: 'Своя половина',
       situation: 'Открытая игра. Красные строят атаку на своей половине.',
+      short:'<b>Красный №9</b> был на своей половине в момент передачи — офсайда нет.',
       noOffside: 'Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может.',
       steps: []
     },
     'halfway': {
       category: 'Линия середины поля',
       situation: 'Открытая игра. Красные играют длинную передачу со своей половины.',
+      short:'<b>Красный №9</b> был на линии середины поля (своя половина) — в игре.',
       noOffside: 'Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной. Офсайда нет.',
       steps: []
     },
     'corner': {
       category: 'Угловой — без офсайда',
       situation: 'Угловой. Красный №7 навешивает в штрафную.',
+      short:'Мяч пришёл напрямую с углового — офсайда нет.',
       noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от углового</b>. С углового офсайда нет.',
       steps: []
     },
     'throwin': {
       category: 'Вбрасывание — без офсайда',
       situation: 'Вбрасывание. Красный №2 бросает мяч в штрафную.',
+      short:'Мяч пришёл напрямую с вбрасывания — офсайда нет.',
       noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от вбрасывания</b>. Со вбрасывания офсайда нет.',
       steps: []
     },
     'goalkick': {
       category: 'Удар от ворот — без офсайда',
       situation: 'Удар от ворот. Вратарь красных выбивает мяч далеко вперёд.',
+      short:'Мяч пришёл напрямую от удара от ворот — офсайда нет.',
       noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет.',
       steps: []
     },
     'not-involved': {
       category: 'Не участвует в игре',
       situation: 'Открытая игра. Красный №8 отдаёт передачу — но смотрите, кто на самом деле идёт за мячом.',
+      short:'<b>Красный №9</b> был в положении вне игры, но не коснулся мяча и не вмешался — нарушения нет.',
       noOffside: 'Нет офсайда — Красный №9 в положении вне игры, но он <b>не</b> касается мяча и не мешает сопернику. Само положение вне игры — <b>не</b> нарушение.',
       steps: []
     },
     'blocking-vision': {
       category: 'Перекрытие обзора вратарю',
       situation: 'Открытая игра. Красный №10 бьёт с края штрафной — прямо перед вратарём стоит атакующий.',
+      short:'<b>Красный №9</b> был в положении вне игры в момент удара и закрывал обзор вратарю.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №10</b>.',
@@ -869,6 +913,7 @@ const SCENARIO_I18N = {
     'challenge': {
       category: 'Борьба с соперником',
       situation: 'Открытая игра. Передача в канал — атакующий врывается в борьбу за мяч.',
+      short:'<b>Красный №9</b> был в положении вне игры в момент передачи и боролся с соперником за мяч.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент передачи <b>Красного №8</b>.',
@@ -881,6 +926,7 @@ const SCENARIO_I18N = {
     'rebound': {
       category: 'Отскок (получение преимущества)',
       situation: 'Открытая игра. Красный №10 бьёт — мяч отскакивает от штанги.',
+      short:'<b>Красный №9</b> был в положении вне игры в момент удара и забил после отскока от штанги.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №10</b>.',
@@ -892,6 +938,7 @@ const SCENARIO_I18N = {
     'save': {
       category: 'Умышленный сейв (получение преимущества)',
       situation: 'Открытая игра. Красный №10 бьёт — вратарь отбивает мяч.',
+      short:'<b>Красный №9</b> был в положении вне игры в момент удара и забил после сейва вратаря.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №10</b>.',
@@ -903,12 +950,14 @@ const SCENARIO_I18N = {
     'deliberate-play': {
       category: 'Умышленная игра соперника',
       situation: 'Открытая игра. Защитник умышленно касается мяча до того, как он дойдёт до нападающего.',
+      short:'Защитник сознательно сыграл в мяч (не сейв) — в игре.',
       noOffside: 'Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества.',
       steps: []
     },
     'freekick-offside': {
       category: 'Свободный удар — офсайд',
       situation: 'Свободный удар. Красный №6 навешивает в штрафную.',
+      short:'<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при штрафном и затем сыграл в мяч.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №6</b>.',
@@ -920,12 +969,14 @@ const SCENARIO_I18N = {
     'freekick-onside': {
       category: 'Свободный удар — в игре',
       situation: 'Свободный удар. Красный №6 перебрасывает мяч через защитников.',
+      short:'<b>Красный №9</b> был в игре (за предпоследним защитником) при штрафном.',
       noOffside: 'Нет офсайда — Красный №9 был <b>в игре</b> (за предпоследним соперником) в момент свободного удара.',
       steps: []
     },
     'runner-offside': {
       category: 'Рывок — ранний старт, офсайд',
       situation: 'Открытая игра. Красный №9 рано начинает рывок, а Красный №8 отдаёт проникающую передачу.',
+      short:'<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи — офсайд.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент, когда <b>Красный №8</b> отдаёт проникающую передачу.',
@@ -938,18 +989,21 @@ const SCENARIO_I18N = {
     'runner-onside': {
       category: 'Рывок — своевременный старт, в игре',
       situation: 'Открытая игра. Красный №9 рассчитывает рывок в момент передачи Красного №8.',
+      short:'<b>Красный №9</b> был на одной линии с предпоследним защитником в момент передачи — в игре.',
       noOffside: 'Нет офсайда — <b>Красный №9</b> был <b>на одной линии с предпоследним соперником</b> в момент передачи. Рывок был своевременным, он в игре.',
       steps: []
     },
     'runner-halfway': {
       category: 'Рывок с линии середины поля — в игре',
       situation: 'Открытая игра. Красный №9 стартует с линии середины поля и врывается к длинной передаче.',
+      short:'<b>Красный №9</b> был на линии середины поля в момент передачи — в игре.',
       noOffside: 'Нет офсайда — <b>Красный №9</b> был на <b>линии середины поля</b> (своя половина) в момент передачи, поэтому офсайда быть не может. Затем он бежит вперёд к мячу.',
       steps: []
     },
     'short-corner-cross': {
       category: 'Короткий угловой → навес (офсайд)',
       situation: 'Угловой разыгран коротко на Красного №8, который навешивает в штрафную.',
+      short:'Угловой был разыгран коротко, поэтому исключение закончилось — <b>Красный №9</b> был в офсайде при навесе.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Напрямую с углового офсайда нет — но этот угловой разыгран <b>коротко</b>, значит исключение больше не действует.',
@@ -962,12 +1016,14 @@ const SCENARIO_I18N = {
     'penalty-rebound': {
       category: 'Отскок после пенальти — без офсайда',
       situation: 'Пенальти. Удар Красного №9 отскакивает от штанги, и Красный №10 добивает.',
+      short:'При пенальти все должны быть за мячом — <b>Красный №10</b> был в игре и забил после отскока.',
       noOffside: 'Нет офсайда — при пенальти все остальные атакующие должны быть <b>за мячом</b>, поэтому <b>Красный №10</b> был в игре в момент удара. Он может забить с отскока.',
       steps: []
     },
     'offside-mirror': {
       category: 'Вмешательство в игру',
       situation: 'Открытая игра. Проникающая передача с правого фланга.',
+      short:'<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи и затем сыграл в мяч.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент, когда мяч отдаёт <b>Красный №11</b>.',
@@ -980,6 +1036,7 @@ const SCENARIO_I18N = {
     'offside-farpost': {
       category: 'Вмешательство в игру',
       situation: 'Открытая игра. Навес в сторону дальнего угла.',
+      short:'<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при навесе и затем сыграл в мяч.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент навеса <b>Красного №7</b>.',
@@ -992,42 +1049,49 @@ const SCENARIO_I18N = {
     'level-2': {
       category: 'На одной линии = в игре',
       situation: 'Открытая игра. Красный №9 на одной линии с последним защитником в момент передачи.',
+      short:'<b>Красный №9</b> был на одной линии с предпоследним защитником (<b>Синий №4</b>) в момент передачи — в игре.',
       noOffside: 'Нет офсайда — Красный №9 на <b>одной линии</b> с предпоследним соперником (Синий №4), поэтому он не в положении вне игры.',
       steps: []
     },
     'behind-ball-2': {
       category: 'За мячом',
       situation: 'Открытая игра. Красный №8 обошёл защиту и отдаёт назад.',
+      short:'<b>Красный №9</b> был за мячом в момент передачи — в игре.',
       noOffside: 'Нет офсайда — Красный №9 находится <b>за мячом</b> в момент передачи (и за предпоследним соперником), поэтому офсайд невозможен.',
       steps: []
     },
     'own-half-2': {
       category: 'Своя половина',
       situation: 'Открытая игра. Красные играют длинную передачу из глубины своей половины.',
+      short:'<b>Красный №9</b> был на своей половине в момент передачи — офсайда нет.',
       noOffside: 'Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может.',
       steps: []
     },
     'halfway-2': {
       category: 'Линия середины поля',
       situation: 'Открытая игра. Красный №9 стоит на линии середины поля в момент передачи.',
+      short:'<b>Красный №9</b> был на линии середины поля (своя половина) — в игре.',
       noOffside: 'Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной.',
       steps: []
     },
     'throwin-2': {
       category: 'Вбрасывание — без офсайда',
       situation: 'Вбрасывание. Красный №2 бросает мяч к дальнему углу.',
+      short:'Мяч пришёл напрямую с вбрасывания — офсайда нет.',
       noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от вбрасывания</b>. Со вбрасывания офсайда нет.',
       steps: []
     },
     'goalkick-2': {
       category: 'Удар от ворот — без офсайда',
       situation: 'Удар от ворот. Вратарь выбивает мяч далеко вперёд.',
+      short:'Мяч пришёл напрямую от удара от ворот — офсайда нет.',
       noOffside: 'Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет.',
       steps: []
     },
     'freekick-2': {
       category: 'Свободный удар — офсайд',
       situation: 'Свободный удар. Красный №6 закручивает мяч к дальнему углу.',
+      short:'<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при штрафном и затем сыграл в мяч.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №6</b>.',
@@ -1039,12 +1103,14 @@ const SCENARIO_I18N = {
     'deliberate-play-2': {
       category: 'Умышленная игра соперника',
       situation: 'Открытая игра. Защитник умышленно выбивает мяч головой.',
+      short:'Защитник сознательно выбил мяч головой (не сейв) — в игре.',
       noOffside: 'Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества.',
       steps: []
     },
     'rebound-crossbar': {
       category: 'Отскок (получение преимущества)',
       situation: 'Открытая игра. Удар Красного №10 возвращается от перекладины.',
+      short:'<b>Красный №9</b> был в положении вне игры в момент удара и забил после отскока от перекладины.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №10</b>.',
@@ -1056,6 +1122,7 @@ const SCENARIO_I18N = {
     'blocking-freekick': {
       category: 'Перекрытие обзора вратарю',
       situation: 'Свободный удар. Мяч летит в сторону ворот, атакующий перекрывает обзор вратарю.',
+      short:'<b>Красный №9</b> был в положении вне игры при штрафном и закрывал обзор вратарю.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №6</b>.',
@@ -1319,25 +1386,30 @@ function renderResult(choice, correct){
 
   const steps = scField(sc, 'steps') || [];
   const noOffside = scField(sc, 'noOffside');
+  const short = scField(sc, 'short') || '';
 
   let html = '';
   if(state.isOffside){
     if(correct){
       html += `<div class="verdict offside">${t('result_correct_offside')}</div>`;
+      if(short) html += `<div class="ref-line">${short}</div>`;
       html += `<div class="reason">${t('result_right_call')} ${sc.involved === 'play' ? t('result_interfered') : ''}</div>`;
       if(steps.length){
         html += `<details><summary style="cursor:pointer;color:var(--green-dark);font-weight:600">${t('result_show_reasoning')}</summary><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol></details>`;
       }
     } else {
       html += `<div class="verdict offside">${t('result_missed')}</div>`;
+      if(short) html += `<div class="ref-line">${short}</div>`;
       html += `<div class="reason">${t('result_here_why')}</div><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
     }
   } else {
     if(choice === 'offside'){
       html += `<div class="verdict onside">${t('result_no_offside')}</div>`;
+      if(short) html += `<div class="ref-line">${short}</div>`;
       html += `<div class="reason">${noOffside}</div>`;
     } else {
       html += `<div class="verdict onside">${t('result_correct_playon')}</div>`;
+      if(short) html += `<div class="ref-line">${short}</div>`;
       html += `<div class="reason">${noOffside}</div>`;
     }
   }
