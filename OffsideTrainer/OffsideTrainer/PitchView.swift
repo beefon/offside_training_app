@@ -57,8 +57,10 @@ struct PitchView: View {
         }
 
         let gkPos = renderPos(sc.gk, live: live, progress: progress)
+        let gkRing: Color? = (game.phase == .result && !sc.exempt && sc.gk == secondLast)
+            ? Color.white : nil
         drawPlayer(&context, pos: gkPos, fill: Theme.amber, stroke: Color(hex: 0x8a6d12),
-                   number: sc.gk.n, radius: 16, ring: nil)
+                   number: sc.gk.n, radius: 16, ring: gkRing)
 
         for p in sc.red {
             let pos = renderPos(p, live: live, progress: progress)
