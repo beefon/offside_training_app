@@ -105,7 +105,6 @@
       <span class="stat good">✅ <span data-i18n="stat_correct">Correct</span> <b id="stCorrect">0</b></span>
       <span class="stat bad">❌ <span data-i18n="stat_wrong">Wrong</span> <b id="stWrong">0</b></span>
       <span class="stat">📈 <span data-i18n="stat_accuracy">Accuracy</span> <b id="stAcc">—</b></span>
-      <span class="stat">🔥 <span data-i18n="stat_streak">Streak</span> <b id="stStreak">0</b></span>
     </div>
   </div>
 </header>
@@ -149,7 +148,6 @@ const I18N = {
     stat_correct: 'Correct',
     stat_wrong: 'Wrong',
     stat_accuracy: 'Accuracy',
-    stat_streak: 'Streak',
     question_of: 'Question {n} / {m}',
     next: 'Next question ▶',
     see_results: 'See results ▶',
@@ -169,7 +167,6 @@ const I18N = {
     stat_correct: 'Верно',
     stat_wrong: 'Неверно',
     stat_accuracy: 'Точность',
-    stat_streak: 'Серия',
     question_of: 'Вопрос {n} из {m}',
     next: 'Следующий вопрос ▶',
     see_results: 'Итоги ▶',
@@ -532,7 +529,7 @@ const state = {
   answered: false,
   chosen: -1,
   currentOpts: [],
-  stats: { correct:0, wrong:0, streak:0, total:0 }
+  stats: { correct:0, wrong:0, total:0 }
 };
 
 const el = id => document.getElementById(id);
@@ -549,7 +546,6 @@ function updateStatsUI(){
   el('stCorrect').textContent = s.correct;
   el('stWrong').textContent = s.wrong;
   el('stAcc').textContent = s.total ? Math.round(100*s.correct/s.total) + '%' : '—';
-  el('stStreak').textContent = s.streak + (s.streak>0 ? ' 🔥' : '');
 }
 
 /* ============================ Quiz flow ============================ */
@@ -558,7 +554,7 @@ function startQuiz(){
   state.i = 0;
   state.answered = false;
   state.chosen = -1;
-  state.stats = { correct:0, wrong:0, streak:0, total:0 };
+  state.stats = { correct:0, wrong:0, total:0 };
   updateStatsUI();
   renderQuestion();
 }
@@ -611,8 +607,8 @@ function answer(idx){
 
   const s = state.stats;
   s.total++;
-  if(state.currentOpts[idx].correct){ s.correct++; s.streak++; }
-  else { s.wrong++; s.streak = 0; }
+  if(state.currentOpts[idx].correct){ s.correct++; }
+  else { s.wrong++; }
   updateStatsUI();
 
   paintOptions();

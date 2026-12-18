@@ -45,8 +45,6 @@ struct SignalsQuizView: View {
                 statPill("❌ " + app.text(ui, "stat_wrong"), "\(quiz.stats.wrong)", color: Theme.danger)
                 statPill("📈 " + app.text(ui, "stat_accuracy"),
                          quiz.stats.total > 0 ? "\(quiz.stats.accuracy)%" : "—")
-                statPill("🔥 " + app.text(ui, "stat_streak"),
-                         quiz.stats.streak > 0 ? "\(quiz.stats.streak) 🔥" : "\(quiz.stats.streak)")
             }
         }
     }

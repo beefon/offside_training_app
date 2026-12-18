@@ -673,7 +673,7 @@ const state = {
   order:[], idx:0,
   randomOrder: (localStorage.getItem('offside-order') || 'sequential') === 'random',
   lastChoice:null, lastCorrect:false,
-  stats:{correct:0, missed:0, wrong:0, playOn:0, streak:0, best:0, total:0},
+  stats:{correct:0, missed:0, wrong:0, playOn:0, total:0},
 };
 
 const el = id => document.getElementById(id);
@@ -693,7 +693,6 @@ const I18N = {
     stat_missed: 'Missed',
     stat_wrong: 'Wrong flags',
     stat_accuracy: 'Accuracy',
-    stat_streak: 'Streak',
     scenario_of: 'Scenario #{n} of {m}',
     jump_label: 'Jump to scenario:',
     order_label: 'Order:',
@@ -741,7 +740,6 @@ const I18N = {
     stat_missed: 'Пропущено',
     stat_wrong: 'Ложные сигналы',
     stat_accuracy: 'Точность',
-    stat_streak: 'Серия',
     scenario_of: 'Сценарий №{n} из {m}',
     jump_label: 'Перейти к сценарию:',
     order_label: 'Порядок:',
@@ -1306,11 +1304,8 @@ function updateStats(choice, correct, wasOffside){
   s.total++;
   if(correct){
     if(choice === 'offside') s.correct++; else s.playOn++;
-    s.streak++;
-    s.best = Math.max(s.best, s.streak);
   } else {
     if(wasOffside) s.missed++; else s.wrong++;
-    s.streak = 0;
   }
   el('stCorrect').textContent = s.correct + s.playOn;
   el('stNotCorrect').textContent = s.missed + s.wrong;

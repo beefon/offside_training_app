@@ -52,8 +52,6 @@ struct OffsideStats {
     var missed = 0
     var wrong = 0
     var playOn = 0
-    var streak = 0
-    var best = 0
     var total = 0
 
     var correctTotal: Int { correct + playOn }
@@ -155,11 +153,8 @@ final class OffsideGame: ObservableObject {
         stats.total += 1
         if correct {
             if choice == .offside { stats.correct += 1 } else { stats.playOn += 1 }
-            stats.streak += 1
-            stats.best = max(stats.best, stats.streak)
         } else {
             if sc.isOffside { stats.missed += 1 } else { stats.wrong += 1 }
-            stats.streak = 0
         }
         Haptics.result(correct)
     }
@@ -198,7 +193,6 @@ final class OffsideGame: ObservableObject {
 struct QuizStats {
     var correct = 0
     var wrong = 0
-    var streak = 0
     var total = 0
 
     var accuracy: Int {
@@ -250,10 +244,8 @@ final class SignalsGame: ObservableObject {
         stats.total += 1
         if correct {
             stats.correct += 1
-            stats.streak += 1
         } else {
             stats.wrong += 1
-            stats.streak = 0
         }
         Haptics.result(correct)
     }

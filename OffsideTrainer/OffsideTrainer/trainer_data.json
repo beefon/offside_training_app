@@ -29,10 +29,6 @@
         "en": "Accuracy",
         "ru": "Точность"
       },
-      "stat_streak": {
-        "en": "Streak",
-        "ru": "Серия"
-      },
       "scenario_of": {
         "en": "Scenario #{n} of {m}",
         "ru": "Сценарий №{n} из {m}"
@@ -3479,10 +3475,6 @@
       "stat_accuracy": {
         "en": "Accuracy",
         "ru": "Точность"
-      },
-      "stat_streak": {
-        "en": "Streak",
-        "ru": "Серия"
       },
       "question_of": {
         "en": "Question {n} / {m}",
