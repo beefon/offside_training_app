@@ -74,9 +74,7 @@ struct PitchView: View {
         let ballPos = ballPosition(sc: sc, progress: progress)
         drawBall(&context, pos: ballPos)
 
-        if live {
-            drawTouchFlash(&context, sc: sc, progress: progress, now: now)
-        }
+        drawTouchMarker(&context, sc: sc, progress: progress)
     }
 
     // MARK: - Geometry helpers
@@ -324,7 +322,7 @@ struct PitchView: View {
         context.draw(text, at: CGPoint(x: rect.midX, y: rect.midY), anchor: .center)
     }
 
-    private func drawTouchFlash(_ context: inout GraphicsContext, sc: Scenario, progress: Double, now: Date) {
+    private func drawTouchMarker(_ context: inout GraphicsContext, sc: Scenario, progress: Double) {
         let touchItems = sc.via.enumerated().filter { $0.element.touch }
         guard let last = touchItems.last else { return }
         let path = ballPath(sc)
@@ -332,15 +330,20 @@ struct PitchView: View {
         guard segs > 0 else { return }
 
         let touchT = Double(last.offset + 1) / Double(segs)
-        guard progress >= touchT, progress < touchT + 0.5 else { return }
+        let reached: Bool
+        switch game.phase {
+        case .setup: reached = false
+        case .result: reached = true
+        case .live, .replay: reached = progress >= touchT
+        }
+        guard reached else { return }
 
         let via = last.element
         let c = CGPoint(x: fx(via.x), y: fy(via.y))
-        let pulse = 0.5 + 0.5 * sin(now.timeIntervalSince1970 * 8)
-        let r = CGFloat(18 + pulse * 14)
+        let r: CGFloat = 25
         context.stroke(
             Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r)),
-            with: .color(Theme.offsideLine.opacity(0.9 - pulse * 0.5)), lineWidth: 3.5
+            with: .color(Theme.offsideLine.opacity(0.65)), lineWidth: 3.5
         )
 
         if let raw = via.label {
