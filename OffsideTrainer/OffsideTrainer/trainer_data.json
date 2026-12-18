@@ -187,8 +187,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Level = onside",
-          "ru": "На одной линии = в игре"
+          "en": "Level",
+          "ru": "На одной линии"
         },
         "situation": {
           "en": "Open play. Red #8 plays a ball over the top of the defence.",
@@ -279,8 +279,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Penalty rebound — no offside",
-          "ru": "Отскок после пенальти — без офсайда"
+          "en": "Penalty rebound",
+          "ru": "Отскок после пенальти"
         },
         "situation": {
           "en": "Penalty. Red #9's shot rebounds off the post, and Red #10 taps in the rebound.",
@@ -381,8 +381,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Corner kick — no offside",
-          "ru": "Угловой — без офсайда"
+          "en": "Corner kick",
+          "ru": "Угловой"
         },
         "situation": {
           "en": "Corner kick. Red #7 swings the ball into the box.",
@@ -592,8 +592,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Free kick — onside",
-          "ru": "Свободный удар — в игре"
+          "en": "Free kick",
+          "ru": "Свободный удар"
         },
         "situation": {
           "en": "Free kick. Red #6 clips the ball over the top of the defence.",
@@ -800,8 +800,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Runner — early sprint, offside",
-          "ru": "Рывок — ранний старт, офсайд"
+          "en": "Runner — early sprint",
+          "ru": "Рывок — ранний старт"
         },
         "situation": {
           "en": "Open play. Red #9 makes an early sprint as Red #8 plays a through-ball.",
@@ -1103,8 +1103,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Throw-in — no offside",
-          "ru": "Вбрасывание — без офсайда"
+          "en": "Throw-in",
+          "ru": "Вбрасывание"
         },
         "situation": {
           "en": "Throw-in. Red #2 launches a long throw into the penalty area.",
@@ -1195,8 +1195,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Runner from halfway line — onside",
-          "ru": "Рывок с линии середины поля — в игре"
+          "en": "Runner from halfway line",
+          "ru": "Рывок с линии середины поля"
         },
         "situation": {
           "en": "Open play. Red #9 starts on the halfway line and bursts forward onto a long ball.",
@@ -1290,8 +1290,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Runner — well-timed run, onside",
-          "ru": "Рывок — своевременный старт, в игре"
+          "en": "Runner — well-timed run",
+          "ru": "Рывок — своевременный старт"
         },
         "situation": {
           "en": "Open play. Red #9 times his run as Red #8 plays the pass.",
@@ -1508,8 +1508,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Goal kick — no offside",
-          "ru": "Удар от ворот — без офсайда"
+          "en": "Goal kick",
+          "ru": "Удар от ворот"
         },
         "situation": {
           "en": "Goal kick. Red's goalkeeper plays it long upfield.",
@@ -1893,8 +1893,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Free kick — offside",
-          "ru": "Свободный удар — офсайд"
+          "en": "Free kick",
+          "ru": "Свободный удар"
         },
         "situation": {
           "en": "Free kick. Red #6 curls it toward the far post.",
@@ -2005,8 +2005,8 @@
         "subject": 1,
         "animDur": 1500,
         "category": {
-          "en": "Short corner → cross (offside)",
-          "ru": "Короткий угловой → навес (офсайд)"
+          "en": "Short corner → cross",
+          "ru": "Короткий угловой → навес"
         },
         "situation": {
           "en": "Corner taken short to Red #8, who then crosses the ball into the box.",
@@ -2131,8 +2131,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Goal kick — no offside",
-          "ru": "Удар от ворот — без офсайда"
+          "en": "Goal kick",
+          "ru": "Удар от ворот"
         },
         "situation": {
           "en": "Goal kick. The keeper launches it long to a deep runner.",
@@ -2758,8 +2758,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Throw-in — no offside",
-          "ru": "Вбрасывание — без офсайда"
+          "en": "Throw-in",
+          "ru": "Вбрасывание"
         },
         "situation": {
           "en": "Throw-in. Red #2 hurls a long throw toward the back post.",
@@ -3085,8 +3085,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Free kick — offside",
-          "ru": "Свободный удар — офсайд"
+          "en": "Free kick",
+          "ru": "Свободный удар"
         },
         "situation": {
           "en": "Free kick. Red #6 delivers the ball into the penalty area.",
@@ -3289,8 +3289,8 @@
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Level = onside",
-          "ru": "На одной линии = в игре"
+          "en": "Level",
+          "ru": "На одной линии"
         },
         "situation": {
           "en": "Open play. Red #9 is level with the last defender as the pass is played.",
