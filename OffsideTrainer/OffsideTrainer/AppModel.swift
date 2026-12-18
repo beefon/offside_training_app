@@ -75,25 +75,19 @@ final class OffsideGame: ObservableObject {
     @Published var stats = OffsideStats()
     @Published var randomOrder: Bool
 
-    private var order: [Int]
-    private var orderPos: Int
+    private var voted = Set<Int>()
     private var replayWork: DispatchWorkItem?
     private var replayToken = 0
 
     init(scenarios: [Scenario]) {
         self.scenarios = scenarios
-        // Default to consecutive order; remember the user's choice across launches.
+        // Default to random order; remember the user's choice across launches.
         let saved = UserDefaults.standard.object(forKey: Self.orderModeKey) as? Bool
-        let random = saved ?? false
+        let random = saved ?? true
         self.randomOrder = random
         if random {
-            let shuffled = Array(0..<scenarios.count).shuffled()
-            self.order = shuffled
-            self.orderPos = 1
-            self.index = shuffled.first ?? 0
+            self.index = Int.random(in: 0..<max(scenarios.count, 1))
         } else {
-            self.order = []
-            self.orderPos = 0
             self.index = 0
         }
         self.phase = .setup
@@ -105,12 +99,13 @@ final class OffsideGame: ObservableObject {
         replayWork?.cancel()
         replayToken += 1
         if randomOrder {
-            if order.isEmpty || orderPos >= order.count {
-                order = Array(0..<scenarios.count).shuffled()
-                orderPos = 0
+            var remaining = (0..<scenarios.count).filter { !voted.contains($0) }
+            if remaining.isEmpty {
+                // all scenarios voted — start a fresh cycle
+                voted.removeAll()
+                remaining = Array(0..<scenarios.count)
             }
-            let idx = order[orderPos]
-            orderPos += 1
+            let idx = remaining.randomElement() ?? 0
             load(idx)
         } else {
             load((index + 1) % scenarios.count)
@@ -131,8 +126,6 @@ final class OffsideGame: ObservableObject {
     func setRandomOrder(_ value: Bool) {
         guard value != randomOrder else { return }
         randomOrder = value
-        order = []
-        orderPos = 0
         UserDefaults.standard.set(value, forKey: Self.orderModeKey)
     }
 
@@ -151,6 +144,7 @@ final class OffsideGame: ObservableObject {
         lastChoice = choice
         lastCorrect = correct
         stats.total += 1
+        voted.insert(index)
         if correct {
             if choice == .offside { stats.correct += 1 } else { stats.playOn += 1 }
         } else {

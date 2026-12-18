@@ -180,8 +180,8 @@
       <div class="order-row">
         <span class="order-label" data-i18n="order_label">Order:</span>
         <div class="seg" id="orderSeg">
-          <button type="button" data-order="sequential" class="active" data-i18n="order_sequential">Consecutive</button>
-          <button type="button" data-order="random" data-i18n="order_random">Random</button>
+          <button type="button" data-order="sequential" data-i18n="order_sequential">Consecutive</button>
+          <button type="button" data-order="random" class="active" data-i18n="order_random">Random</button>
         </div>
       </div>
       <div class="controls">
@@ -670,8 +670,8 @@ const state = {
   scNum:1,
   isOffside:false,
   anim:{path:[], start:0, dur:900, touch:null, touchT:null},
-  order:[], idx:0,
-  randomOrder: (localStorage.getItem('offside-order') || 'sequential') === 'random',
+  voted:new Set(),        // scenarios already voted on (in-memory, resets on reload)
+  randomOrder: (localStorage.getItem('offside-order') || 'random') === 'random',
   lastChoice:null, lastCorrect:false,
   stats:{correct:0, missed:0, wrong:0, playOn:0, total:0},
 };
@@ -1174,13 +1174,14 @@ function showScenario(sc){
 
 function loadNext(){
   if(state.randomOrder){
-    if(state.order.length === 0 || state.idx >= state.order.length){
-      state.order = shuffle(SCENARIOS.map((_,i)=>i));
-      state.idx = 0;
+    let remaining = SCENARIOS.map((_,i)=>i).filter(i => !state.voted.has(i));
+    if(remaining.length === 0){
+      // all scenarios voted — start a fresh cycle
+      state.voted.clear();
+      remaining = SCENARIOS.map((_,i)=>i);
     }
-    const sc = SCENARIOS[state.order[state.idx]];
-    state.idx++;
-    showScenario(sc);
+    const pick = remaining[Math.floor(Math.random() * remaining.length)];
+    showScenario(SCENARIOS[pick]);
   } else {
     const cur = state.sc ? SCENARIOS.indexOf(state.sc) : -1;
     showScenario(SCENARIOS[(cur + 1) % SCENARIOS.length]);
@@ -1189,7 +1190,6 @@ function loadNext(){
 
 function setOrder(mode){
   state.randomOrder = (mode === 'random');
-  state.order = []; state.idx = 0;
   localStorage.setItem('offside-order', mode);
   applyOrderUI();
 }
@@ -1281,6 +1281,7 @@ function showToast(correct){
 function judge(choice){
   if(state.phase !== 'live') return;
   const correct = (choice === 'offside') === state.isOffside;
+  state.voted.add(SCENARIOS.indexOf(state.sc));
   showToast(correct);
   state.phase = 'result';
   state.lastChoice = choice;
