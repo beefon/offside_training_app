@@ -180,119 +180,6 @@
     },
     "scenarios": [
       {
-        "id": "clear-offside",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Interfering with play",
-          "ru": "Вмешательство в игру"
-        },
-        "situation": {
-          "en": "Open play. Red #8 threads a through-ball toward goal.",
-          "ru": "Открытая игра. Красный №8 отдаёт проникающую передачу к воротам."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was beyond the second-last defender when the ball was played, then got involved by playing it.",
-          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи и затем сыграл в мяч."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the ball is played by <b>Red #8</b>.",
-            "ru": "Зафиксируйте момент, когда мяч отдаёт <b>Красный №8</b>."
-          },
-          {
-            "en": "Find the <b>second-last opponent</b> — the defender nearest the goal line after the goalkeeper. The offside line is drawn level with them (dashed line).",
-            "ru": "Найдите <b>предпоследнего соперника</b> — защитника, ближайшего к линии ворот после вратаря. Линия офсайда проводится по нему (пунктир)."
-          },
-          {
-            "en": "<b>Red #9</b> has part of his body nearer to the goal line than <b>both</b> the ball and that second-last opponent → he is in an <b>offside position</b>.",
-            "ru": "<b>Красный №9</b> частью тела находится ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> этот предпоследний соперник → он <b>в положении вне игры</b>."
-          },
-          {
-            "en": "He then plays the ball — that is <b>interfering with play</b>.",
-            "ru": "Затем он играет в мяч — это <b>вмешательство в игру</b>."
-          },
-          {
-            "en": "Offside position + involvement = <b>offside offence</b>. Flag it. 🚩",
-            "ru": "Положение вне игры + участие в игре = <b>нарушение (офсайд)</b>. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.45,
-          "y": 0.52
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [],
-        "red": [
-          {
-            "x": 0.45,
-            "y": 0.52,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.24,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.46,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.32,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.36,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.4,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
         "id": "level",
         "isOffside": false,
         "exempt": false,
@@ -370,6 +257,2301 @@
           },
           {
             "x": 0.72,
+            "y": 0.4,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "penalty-rebound",
+        "isOffside": false,
+        "exempt": true,
+        "involved": "none",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Penalty rebound — no offside",
+          "ru": "Отскок после пенальти — без офсайда"
+        },
+        "situation": {
+          "en": "Penalty. Red #9's shot rebounds off the post, and Red #10 taps in the rebound.",
+          "ru": "Пенальти. Удар Красного №9 отскакивает от штанги, и Красный №10 добивает."
+        },
+        "short": {
+          "en": "At a penalty everyone must be behind the ball — <b>Red #10</b> was onside and scored the rebound.",
+          "ru": "При пенальти все должны быть за мячом — <b>Красный №10</b> был в игре и забил после отскока."
+        },
+        "noOffside": {
+          "en": "No offside — at a penalty, every other attacker must be <b>behind the ball</b>, so <b>Red #10</b> was onside when the penalty was taken. He can score the rebound.",
+          "ru": "Нет офсайда — при пенальти все остальные атакующие должны быть <b>за мячом</b>, поэтому <b>Красный №10</b> был в игре в момент удара. Он может забить с отскока."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.105
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.58,
+          "y": 0.16
+        },
+        "via": [
+          {
+            "x": 0.5,
+            "y": 0.04,
+            "touch": true,
+            "label": "rebound off the post"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.105,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.62,
+            "y": 0.28,
+            "n": 10,
+            "runX": 0.58,
+            "runY": 0.16
+          },
+          {
+            "x": 0.3,
+            "y": 0.32,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.36,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.37,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "corner",
+        "isOffside": false,
+        "exempt": true,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Corner kick — no offside",
+          "ru": "Угловой — без офсайда"
+        },
+        "situation": {
+          "en": "Corner kick. Red #7 swings the ball into the box.",
+          "ru": "Угловой. Красный №7 навешивает в штрафную."
+        },
+        "short": {
+          "en": "The ball came directly from a corner kick — no offside.",
+          "ru": "Мяч пришёл напрямую с углового — офсайда нет."
+        },
+        "noOffside": {
+          "en": "No offside — the ball came <b>directly from a corner kick</b>. There is no offside from a corner kick.",
+          "ru": "Нет офсайда — мяч пришёл <b>напрямую от углового</b>. С углового офсайда нет."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.006,
+          "y": 0.006
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [],
+        "red": [
+          {
+            "x": -0.012,
+            "y": -0.012,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.3,
+            "y": 0.14,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.6,
+            "y": 0.22,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.3,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.35,
+            "y": 0.2,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.22,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.26,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "rebound-crossbar",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "advantage-rebound",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Rebound (gaining advantage)",
+          "ru": "Отскок (получение преимущества)"
+        },
+        "situation": {
+          "en": "Open play. Red #10's shot comes back off the crossbar.",
+          "ru": "Открытая игра. Удар Красного №10 возвращается от перекладины."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position at the shot and scored off the crossbar rebound.",
+          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и забил после отскока от перекладины."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
+          },
+          {
+            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
+            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
+          },
+          {
+            "en": "The ball <b>rebounds off the crossbar</b> to Red #9, who then plays it.",
+            "ru": "Мяч <b>отскакивает от перекладины</b> к Красному №9, и он играет в него."
+          },
+          {
+            "en": "Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩",
+            "ru": "Игра в мяч, отскочивший от каркаса ворот из положения вне игры = <b>получение преимущества</b>. Офсайд. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.2
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.3,
+          "y": 0.08
+        },
+        "via": [
+          {
+            "x": 0.5,
+            "y": 0.015,
+            "touch": true,
+            "label": "rebound off the crossbar"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.2,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.3,
+            "y": 0.08,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.3,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.32,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.32,
+            "y": 0.13,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.15,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.17,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "freekick-onside",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Free kick — onside",
+          "ru": "Свободный удар — в игре"
+        },
+        "situation": {
+          "en": "Free kick. Red #6 clips the ball over the top of the defence.",
+          "ru": "Свободный удар. Красный №6 перебрасывает мяч через защитников."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was onside (behind the second-last defender) at the free kick.",
+          "ru": "<b>Красный №9</b> был в игре (за предпоследним защитником) при штрафном."
+        },
+        "noOffside": {
+          "en": "No offside — Red #9 was <b>onside</b> (behind the second-last opponent) when the free kick was taken.",
+          "ru": "Нет офсайда — Красный №9 был <b>в игре</b> (за предпоследним соперником) в момент свободного удара."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.55
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.55,
+            "n": 6,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.42,
+            "y": 0.34,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.44,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.37,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "save",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "advantage-save",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Deliberate save (gaining advantage)",
+          "ru": "Умышленный сейв (получение преимущества)"
+        },
+        "situation": {
+          "en": "Open play. Red #10 shoots — the keeper parries it away.",
+          "ru": "Открытая игра. Красный №10 бьёт — вратарь отбивает мяч."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position at the shot and scored from the keeper's save — a save doesn't cancel offside.",
+          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и забил после сейва вратаря — сейв не отменяет офсайд."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
+          },
+          {
+            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
+            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
+          },
+          {
+            "en": "The goalkeeper makes a <b>deliberate save</b> (stops a ball going near the goal).",
+            "ru": "Вратарь совершает <b>умышленный сейв</b> (останавливает мяч, летящий в ворота)."
+          },
+          {
+            "en": "A save is <b>not</b> a “deliberate play” by an opponent, so Red #9 has <b>gained an advantage</b>. Offside offence. 🚩",
+            "ru": "Сейв — это <b>не</b> «умышленная игра» соперника, поэтому Красный №9 <b>получил преимущество</b>. Офсайд. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.2
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [
+          {
+            "x": 0.5,
+            "y": 0.09,
+            "touch": true,
+            "label": "save by the keeper"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.2,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.43,
+            "y": 0.1,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.22,
+            "y": 0.28,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.78,
+            "y": 0.29,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.13,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.15,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.17,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "runner-offside",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Runner — early sprint, offside",
+          "ru": "Рывок — ранний старт, офсайд"
+        },
+        "situation": {
+          "en": "Open play. Red #9 makes an early sprint as Red #8 plays a through-ball.",
+          "ru": "Открытая игра. Красный №9 рано начинает рывок, а Красный №8 отдаёт проникающую передачу."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was beyond the second-last defender when the through-ball was played — offside.",
+          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи — офсайд."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment <b>Red #8</b> plays the through-ball.",
+            "ru": "Зафиксируйте момент, когда <b>Красный №8</b> отдаёт проникающую передачу."
+          },
+          {
+            "en": "The second-last opponent is Blue #3, so the offside line runs through him.",
+            "ru": "Предпоследний соперник — Синий №3, линия офсайда проходит по нему."
+          },
+          {
+            "en": "<b>Red #9</b> had already started his run and is nearer the goal line than the line → <b>offside position</b> at the moment of the pass.",
+            "ru": "<b>Красный №9</b> уже начал рывок и находится ближе к линии ворот, чем линия → <b>положение вне игры</b> в момент передачи."
+          },
+          {
+            "en": "He then plays the ball — <b>interfering with play</b>.",
+            "ru": "Затем он играет в мяч — <b>вмешательство в игру</b>."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.45,
+          "y": 0.52
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.48,
+          "y": 0.17
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.45,
+            "y": 0.52,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.42,
+            "y": 0.24,
+            "n": 9,
+            "runX": 0.48,
+            "runY": 0.15
+          },
+          {
+            "x": 0.72,
+            "y": 0.46,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.5,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.37,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "halfway",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Halfway line",
+          "ru": "Линия середины поля"
+        },
+        "situation": {
+          "en": "Open play. Red plays a long ball from inside their own half.",
+          "ru": "Открытая игра. Красные играют длинную передачу со своей половины."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was on the halfway line (his own half) — onside.",
+          "ru": "<b>Красный №9</b> был на линии середины поля (своя половина) — в игре."
+        },
+        "noOffside": {
+          "en": "No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.",
+          "ru": "Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной. Офсайда нет."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.58
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.58,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.42,
+            "y": 0.5,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.44,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.55,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.32,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.36,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.4,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "behind-ball-2",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Behind the ball",
+          "ru": "За мячом"
+        },
+        "situation": {
+          "en": "Open play. Red #8 has gone past the defence and squares it back.",
+          "ru": "Открытая игра. Красный №8 обошёл защиту и отдаёт назад."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was behind the ball when it was played — onside.",
+          "ru": "<b>Красный №9</b> был за мячом в момент передачи — в игре."
+        },
+        "noOffside": {
+          "en": "No offside — Red #9 is <b>behind the ball</b> when it is played (and behind the second-last opponent), so he cannot be offside.",
+          "ru": "Нет офсайда — Красный №9 находится <b>за мячом</b> в момент передачи (и за предпоследним соперником), поэтому офсайд невозможен."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.45,
+          "y": 0.22
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.55,
+          "y": 0.26
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.45,
+            "y": 0.22,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.26,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.4,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.25,
+            "y": 0.45,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.36,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "throwin",
+        "isOffside": false,
+        "exempt": true,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Throw-in — no offside",
+          "ru": "Вбрасывание — без офсайда"
+        },
+        "situation": {
+          "en": "Throw-in. Red #2 launches a long throw into the penalty area.",
+          "ru": "Вбрасывание. Красный №2 бросает мяч в штрафную."
+        },
+        "short": {
+          "en": "The ball came directly from a throw-in — no offside.",
+          "ru": "Мяч пришёл напрямую с вбрасывания — офсайда нет."
+        },
+        "noOffside": {
+          "en": "No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.",
+          "ru": "Нет офсайда — мяч пришёл <b>напрямую от вбрасывания</b>. Со вбрасывания офсайда нет."
+        },
+        "steps": [],
+        "ball": {
+          "x": -0.028,
+          "y": 0.45
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [],
+        "red": [
+          {
+            "x": -0.028,
+            "y": 0.45,
+            "n": 2,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.45,
+            "y": 0.2,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.7,
+            "y": 0.4,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.35,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.36,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "runner-halfway",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Runner from halfway line — onside",
+          "ru": "Рывок с линии середины поля — в игре"
+        },
+        "situation": {
+          "en": "Open play. Red #9 starts on the halfway line and bursts forward onto a long ball.",
+          "ru": "Открытая игра. Красный №9 стартует с линии середины поля и врывается к длинной передаче."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was on the halfway line when the ball was played — onside.",
+          "ru": "<b>Красный №9</b> был на линии середины поля в момент передачи — в игре."
+        },
+        "noOffside": {
+          "en": "No offside — <b>Red #9</b> was on the <b>halfway line</b> (his own half) when the ball was played, so he cannot be offside. He then runs forward onto the ball.",
+          "ru": "Нет офсайда — <b>Красный №9</b> был на <b>линии середины поля</b> (своя половина) в момент передачи, поэтому офсайда быть не может. Затем он бежит вперёд к мячу."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.6
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.48,
+          "y": 0.3
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.6,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.45,
+            "y": 0.5,
+            "n": 9,
+            "runX": 0.48,
+            "runY": 0.32
+          },
+          {
+            "x": 0.72,
+            "y": 0.46,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.55,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.37,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "runner-onside",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Runner — well-timed run, onside",
+          "ru": "Рывок — своевременный старт, в игре"
+        },
+        "situation": {
+          "en": "Open play. Red #9 times his run as Red #8 plays the pass.",
+          "ru": "Открытая игра. Красный №9 рассчитывает рывок в момент передачи Красного №8."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was level with the second-last defender when the ball was played — onside.",
+          "ru": "<b>Красный №9</b> был на одной линии с предпоследним защитником в момент передачи — в игре."
+        },
+        "noOffside": {
+          "en": "No offside — <b>Red #9</b> was <b>level with the second-last opponent</b> when the ball was played. His run was well timed, so he is onside.",
+          "ru": "Нет офсайда — <b>Красный №9</b> был <b>на одной линии с предпоследним соперником</b> в момент передачи. Рывок был своевременным, он в игре."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.45,
+          "y": 0.52
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.48,
+          "y": 0.17
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.45,
+            "y": 0.52,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.4,
+            "y": 0.3,
+            "n": 9,
+            "runX": 0.48,
+            "runY": 0.15
+          },
+          {
+            "x": 0.72,
+            "y": 0.46,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.5,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.37,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "challenge",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "opponent-challenge",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Challenging an opponent",
+          "ru": "Борьба с соперником"
+        },
+        "situation": {
+          "en": "Open play. A ball into the channel — an attacker races in to challenge for it.",
+          "ru": "Открытая игра. Передача в канал — атакующий врывается в борьбу за мяч."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position at the pass and challenged an opponent for the ball.",
+          "ru": "<b>Красный №9</b> был в положении вне игры в момент передачи и боролся с соперником за мяч."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the pass is played by <b>Red #8</b>.",
+            "ru": "Зафиксируйте момент передачи <b>Красного №8</b>."
+          },
+          {
+            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
+            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
+          },
+          {
+            "en": "Red #9 runs in and <b>challenges the defender (Blue #3) for the ball</b>, preventing the defender from playing it.",
+            "ru": "Красный №9 врывается и <b>вступает в борьбу с защитником (Синий №3) за мяч</b>, не давая ему сыграть."
+          },
+          {
+            "en": "<b>Red #9 does not need to touch the ball</b> — challenging an opponent for the ball is itself <b>interfering with an opponent</b>.",
+            "ru": "<b>Красному №9 не нужно касаться мяча</b> — борьба с соперником за мяч сама по себе является <b>вмешательством в действия соперника</b>."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.46
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.34,
+          "y": 0.3
+        },
+        "via": [
+          {
+            "x": 0.34,
+            "y": 0.3,
+            "touch": true,
+            "label": "challenge for the ball"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.46,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.36,
+            "y": 0.26,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.7,
+            "y": 0.4,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.5,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.34,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.6,
+            "y": 0.34,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.38,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "goalkick",
+        "isOffside": false,
+        "exempt": true,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Goal kick — no offside",
+          "ru": "Удар от ворот — без офсайда"
+        },
+        "situation": {
+          "en": "Goal kick. Red's goalkeeper plays it long upfield.",
+          "ru": "Удар от ворот. Вратарь красных выбивает мяч далеко вперёд."
+        },
+        "short": {
+          "en": "The ball came directly from a goal kick — no offside.",
+          "ru": "Мяч пришёл напрямую от удара от ворот — офсайда нет."
+        },
+        "noOffside": {
+          "en": "No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.",
+          "ru": "Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.95
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.95,
+            "n": 1,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.18,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.7,
+            "y": 0.34,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.28,
+            "y": 0.44,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.35,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.36,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "deliberate-play-2",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "deliberate-opponent",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Deliberate play by opponent",
+          "ru": "Умышленная игра соперника"
+        },
+        "situation": {
+          "en": "Open play. A defender deliberately heads the ball clear.",
+          "ru": "Открытая игра. Защитник умышленно выбивает мяч головой."
+        },
+        "short": {
+          "en": "A defender deliberately headed it clear (not a save) — a deliberate play cancels offside.",
+          "ru": "Защитник сознательно выбил мяч головой (не сейв) — умышленная игра отменяет офсайд."
+        },
+        "noOffside": {
+          "en": "No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.",
+          "ru": "Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [
+          {
+            "x": 0.62,
+            "y": 0.34,
+            "touch": true,
+            "label": "deliberate touch by Blue #4"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.62,
+            "y": 0.18,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.3,
+            "y": 0.4,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.8,
+            "y": 0.45,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.35,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.62,
+            "y": 0.34,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.78,
+            "y": 0.38,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "deliberate-play",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "deliberate-opponent",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Deliberate play by opponent",
+          "ru": "Умышленная игра соперника"
+        },
+        "situation": {
+          "en": "Open play. A defender gets a deliberate touch on the ball before it reaches the striker.",
+          "ru": "Открытая игра. Защитник умышленно касается мяча до того, как он дойдёт до нападающего."
+        },
+        "short": {
+          "en": "A defender deliberately played the ball (not a save) — a deliberate play cancels offside.",
+          "ru": "Защитник сознательно сыграл в мяч (не сейв) — умышленная игра отменяет офсайд."
+        },
+        "noOffside": {
+          "en": "No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.",
+          "ru": "Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [
+          {
+            "x": 0.5,
+            "y": 0.34,
+            "touch": true,
+            "label": "deliberate touch by Blue #4"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.4,
+            "y": 0.2,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.42,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.54,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.34,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.36,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "own-half-2",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Own half",
+          "ru": "Своя половина"
+        },
+        "situation": {
+          "en": "Open play. Red plays a long ball from deep in their own half.",
+          "ru": "Открытая игра. Красные играют длинную передачу из глубины своей половины."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in his own half when the ball was played — no offside.",
+          "ru": "<b>Красный №9</b> был на своей половине в момент передачи — офсайда нет."
+        },
+        "noOffside": {
+          "en": "No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.",
+          "ru": "Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.62
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.55,
+          "y": 0.72
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.62,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.72,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.7,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.25,
+            "y": 0.65,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.36,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "freekick-2",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Free kick — offside",
+          "ru": "Свободный удар — офсайд"
+        },
+        "situation": {
+          "en": "Free kick. Red #6 curls it toward the far post.",
+          "ru": "Свободный удар. Красный №6 закручивает мяч к дальнему углу."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.",
+          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при штрафном и затем сыграл в мяч."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the free kick is taken by <b>Red #6</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №6</b>."
+          },
+          {
+            "en": "A free kick is judged <b>like open play</b> — no offside exemption.",
+            "ru": "Свободный удар оценивается <b>как открытая игра</b> — без исключения для офсайда."
+          },
+          {
+            "en": "<b>Red #9</b> at the far post is beyond the second-last opponent → offside position, and he plays the ball.",
+            "ru": "<b>Красный №9</b> у дальнего угла за предпоследним соперником → положение вне игры, и он играет в мяч."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.25,
+          "y": 0.5
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.7,
+          "y": 0.2
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "n": 6,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.7,
+            "y": 0.2,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.35,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.45,
+            "y": 0.45,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.36,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "short-corner-cross",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": 1500,
+        "category": {
+          "en": "Short corner → cross (offside)",
+          "ru": "Короткий угловой → навес (офсайд)"
+        },
+        "situation": {
+          "en": "Corner taken short to Red #8, who then crosses the ball into the box.",
+          "ru": "Угловой разыгран коротко на Красного №8, который навешивает в штрафную."
+        },
+        "short": {
+          "en": "The corner was taken short, so the exemption ended — <b>Red #9</b> was offside at the cross.",
+          "ru": "Угловой был разыгран коротко, поэтому исключение закончилось — <b>Красный №9</b> был в офсайде при навесе."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "No offside <b>directly</b> from a corner kick — but this corner was taken <b>short</b>, so the exemption is over.",
+            "ru": "Напрямую с углового офсайда нет — но этот угловой разыгран <b>коротко</b>, значит исключение больше не действует."
+          },
+          {
+            "en": "The moment to judge is when <b>Red #8</b> plays the ball again (the cross), not the corner itself.",
+            "ru": "Оценивать нужно момент, когда <b>Красный №8</b> снова играет в мяч (навес), а не сам угловой."
+          },
+          {
+            "en": "The second-last opponent is Blue #3, so the line runs through him.",
+            "ru": "Предпоследний соперник — Синий №3, линия проходит по нему."
+          },
+          {
+            "en": "<b>Red #9</b> is beyond the line at that moment → offside position, and he plays the ball.",
+            "ru": "<b>Красный №9</b> в этот момент за линией → положение вне игры, и он играет в мяч."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.2,
+          "y": 0.14
+        },
+        "ballStart": {
+          "x": 0.006,
+          "y": 0.006
+        },
+        "passTarget": {
+          "x": 0.44,
+          "y": 0.09
+        },
+        "via": [
+          {
+            "x": 0.2,
+            "y": 0.14,
+            "touch": true,
+            "label": "short corner to Red #8"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.2,
+            "y": 0.14,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.42,
+            "y": 0.1,
+            "n": 9,
+            "runX": 0.45,
+            "runY": 0.07
+          },
+          {
+            "x": -0.012,
+            "y": -0.012,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.7,
+            "y": 0.3,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.16,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.18,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.2,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "goalkick-2",
+        "isOffside": false,
+        "exempt": true,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Goal kick — no offside",
+          "ru": "Удар от ворот — без офсайда"
+        },
+        "situation": {
+          "en": "Goal kick. The keeper launches it long to a deep runner.",
+          "ru": "Удар от ворот. Вратарь выбивает мяч далеко вперёд."
+        },
+        "short": {
+          "en": "The ball came directly from a goal kick — no offside.",
+          "ru": "Мяч пришёл напрямую от удара от ворот — офсайда нет."
+        },
+        "noOffside": {
+          "en": "No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.",
+          "ru": "Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.95
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.45,
+          "y": 0.16
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.95,
+            "n": 1,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.45,
+            "y": 0.16,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.65,
+            "y": 0.3,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.25,
+            "y": 0.4,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.35,
+            "y": 0.28,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.31,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.75,
+            "y": 0.34,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "blocking-vision",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "opponent-blocking",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Blocking the keeper",
+          "ru": "Перекрытие обзора вратарю"
+        },
+        "situation": {
+          "en": "Open play. Red #10 shoots from the edge of the box — an attacker is right in front of the keeper.",
+          "ru": "Открытая игра. Красный №10 бьёт с края штрафной — прямо перед вратарём стоит атакующий."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position at the shot and blocked the keeper's view.",
+          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и закрывал обзор вратарю."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
+          },
+          {
+            "en": "<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).",
+            "ru": "<b>Красный №9</b> находится <b>в положении вне игры</b> (ближе к линии ворот, чем мяч и предпоследний соперник)."
+          },
+          {
+            "en": "Red #9 is standing directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b> to the ball.",
+            "ru": "Красный №9 стоит прямо перед вратарём и явно <b>перекрывает ему обзор</b> мяча."
+          },
+          {
+            "en": "<b>Touching the ball is not required</b> — a player in an offside position is also penalised for <b>interfering with an opponent</b>. Clearly obstructing the keeper’s line of vision counts.",
+            "ru": "<b>Касание мяча не требуется</b> — игрок в положении вне игры наказывается и за <b>вмешательство в действия соперника</b>. Явное перекрытие линии обзора вратарю считается таковым."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.195
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.5,
+          "y": 0.04
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.195,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.1,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.18,
+            "y": 0.26,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.78,
+            "y": 0.27,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.13,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.15,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.17,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "blocking-freekick",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "opponent-blocking",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Blocking the keeper",
+          "ru": "Перекрытие обзора вратарю"
+        },
+        "situation": {
+          "en": "Free kick. The ball is driven goalwards with an attacker screening the keeper.",
+          "ru": "Свободный удар. Мяч летит в сторону ворот, атакующий перекрывает обзор вратарю."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position at the free kick and blocked the keeper's view.",
+          "ru": "<b>Красный №9</b> был в положении вне игры при штрафном и закрывал обзор вратарю."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the free kick is taken by <b>Red #6</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №6</b>."
+          },
+          {
+            "en": "<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).",
+            "ru": "<b>Красный №9</b> находится <b>в положении вне игры</b> (ближе к линии ворот, чем мяч и предпоследний соперник)."
+          },
+          {
+            "en": "Red #9 stands directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b>.",
+            "ru": "Красный №9 стоит прямо перед вратарём и явно <b>перекрывает ему обзор</b>."
+          },
+          {
+            "en": "<b>Touching the ball is not required</b> — obstructing the keeper is <b>interfering with an opponent</b>.",
+            "ru": "<b>Касание мяча не требуется</b> — перекрытие обзора вратарю является <b>вмешательством в действия соперника</b>."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.5,
+          "y": 0.04
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "n": 6,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.1,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.7,
+            "y": 0.32,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.32,
+            "y": 0.18,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.2,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.22,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "offside-mirror",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Interfering with play",
+          "ru": "Вмешательство в игру"
+        },
+        "situation": {
+          "en": "Open play. A through-ball is played from the right side.",
+          "ru": "Открытая игра. Проникающая передача с правого фланга."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was beyond the second-last defender at the pass, then played the ball.",
+          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи и затем сыграл в мяч."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the ball is played by <b>Red #11</b>.",
+            "ru": "Зафиксируйте момент, когда мяч отдаёт <b>Красный №11</b>."
+          },
+          {
+            "en": "The second-last opponent is Blue #3 — the offside line runs through him.",
+            "ru": "Предпоследний соперник — Синий №3, линия офсайда проходит по нему."
+          },
+          {
+            "en": "<b>Red #9</b> is nearer the goal line than <b>both</b> the ball and that defender → <b>offside position</b>.",
+            "ru": "<b>Красный №9</b> ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> этот защитник → <b>положение вне игры</b>."
+          },
+          {
+            "en": "He then plays the ball — <b>interfering with play</b>.",
+            "ru": "Затем он играет в мяч — <b>вмешательство в игру</b>."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.55,
+          "y": 0.52
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.5,
+          "y": 0.24
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.55,
+            "y": 0.52,
+            "n": 11,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.24,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.28,
+            "y": 0.46,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.8,
+            "y": 0.5,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.7,
+            "y": 0.32,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.45,
+            "y": 0.36,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.28,
             "y": 0.4,
             "n": 5,
             "runX": null,
@@ -569,191 +2751,7 @@
         }
       },
       {
-        "id": "halfway",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Halfway line",
-          "ru": "Линия середины поля"
-        },
-        "situation": {
-          "en": "Open play. Red plays a long ball from inside their own half.",
-          "ru": "Открытая игра. Красные играют длинную передачу со своей половины."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was on the halfway line (his own half) — onside.",
-          "ru": "<b>Красный №9</b> был на линии середины поля (своя половина) — в игре."
-        },
-        "noOffside": {
-          "en": "No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.",
-          "ru": "Нет офсайда — Красный №9 на <b>линии середины поля</b>, которая считается его половиной. Офсайда нет."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.58
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.58,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.42,
-            "y": 0.5,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.44,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.55,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.32,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.36,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.4,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "corner",
-        "isOffside": false,
-        "exempt": true,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Corner kick — no offside",
-          "ru": "Угловой — без офсайда"
-        },
-        "situation": {
-          "en": "Corner kick. Red #7 swings the ball into the box.",
-          "ru": "Угловой. Красный №7 навешивает в штрафную."
-        },
-        "short": {
-          "en": "The ball came directly from a corner kick — no offside.",
-          "ru": "Мяч пришёл напрямую с углового — офсайда нет."
-        },
-        "noOffside": {
-          "en": "No offside — the ball came <b>directly from a corner kick</b>. There is no offside from a corner kick.",
-          "ru": "Нет офсайда — мяч пришёл <b>напрямую от углового</b>. С углового офсайда нет."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.006,
-          "y": 0.006
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [],
-        "red": [
-          {
-            "x": -0.012,
-            "y": -0.012,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.3,
-            "y": 0.14,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.6,
-            "y": 0.22,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.3,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.35,
-            "y": 0.2,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.22,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.26,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "throwin",
+        "id": "throwin-2",
         "isOffside": false,
         "exempt": true,
         "involved": "play",
@@ -764,8 +2762,8 @@
           "ru": "Вбрасывание — без офсайда"
         },
         "situation": {
-          "en": "Throw-in. Red #2 launches a long throw into the penalty area.",
-          "ru": "Вбрасывание. Красный №2 бросает мяч в штрафную."
+          "en": "Throw-in. Red #2 hurls a long throw toward the back post.",
+          "ru": "Вбрасывание. Красный №2 бросает мяч к дальнему углу."
         },
         "short": {
           "en": "The ball came directly from a throw-in — no offside.",
@@ -778,1667 +2776,62 @@
         "steps": [],
         "ball": {
           "x": -0.028,
-          "y": 0.45
+          "y": 0.4
         },
         "ballStart": null,
-        "passTarget": null,
+        "passTarget": {
+          "x": 0.6,
+          "y": 0.1
+        },
         "via": [],
         "red": [
           {
             "x": -0.028,
-            "y": 0.45,
+            "y": 0.4,
             "n": 2,
             "runX": null,
             "runY": null
           },
           {
-            "x": 0.45,
-            "y": 0.2,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.7,
-            "y": 0.4,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.25,
-            "y": 0.5,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.35,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.36,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "goalkick",
-        "isOffside": false,
-        "exempt": true,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Goal kick — no offside",
-          "ru": "Удар от ворот — без офсайда"
-        },
-        "situation": {
-          "en": "Goal kick. Red's goalkeeper plays it long upfield.",
-          "ru": "Удар от ворот. Вратарь красных выбивает мяч далеко вперёд."
-        },
-        "short": {
-          "en": "The ball came directly from a goal kick — no offside.",
-          "ru": "Мяч пришёл напрямую от удара от ворот — офсайда нет."
-        },
-        "noOffside": {
-          "en": "No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.",
-          "ru": "Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.95
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.95,
-            "n": 1,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.18,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.7,
-            "y": 0.34,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.28,
-            "y": 0.44,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.35,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.36,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "not-involved",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "none",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Not involved",
-          "ru": "Не участвует в игре"
-        },
-        "situation": {
-          "en": "Open play. Red #8 passes — but watch which player actually goes for the ball.",
-          "ru": "Открытая игра. Красный №8 отдаёт передачу — но смотрите, кто на самом деле идёт за мячом."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position but did not touch the ball or interfere — no offence.",
-          "ru": "<b>Красный №9</b> был в положении вне игры, но не коснулся мяча и не вмешался — нарушения нет."
-        },
-        "noOffside": {
-          "en": "No offside — Red #9 is in an offside position, but he does <b>not</b> touch the ball or interfere with an opponent. Being in an offside position alone is <b>not</b> an offence.",
-          "ru": "Нет офсайда — Красный №9 в положении вне игры, но он <b>не</b> касается мяча и не мешает сопернику. Само положение вне игры — <b>не</b> нарушение."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.65,
-          "y": 0.32
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.5,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.3,
-            "y": 0.22,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.65,
-            "y": 0.32,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.55,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.34,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.38,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "blocking-vision",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "opponent-blocking",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Blocking the keeper",
-          "ru": "Перекрытие обзора вратарю"
-        },
-        "situation": {
-          "en": "Open play. Red #10 shoots from the edge of the box — an attacker is right in front of the keeper.",
-          "ru": "Открытая игра. Красный №10 бьёт с края штрафной — прямо перед вратарём стоит атакующий."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position at the shot and blocked the keeper's view.",
-          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и закрывал обзор вратарю."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
-          },
-          {
-            "en": "<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).",
-            "ru": "<b>Красный №9</b> находится <b>в положении вне игры</b> (ближе к линии ворот, чем мяч и предпоследний соперник)."
-          },
-          {
-            "en": "Red #9 is standing directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b> to the ball.",
-            "ru": "Красный №9 стоит прямо перед вратарём и явно <b>перекрывает ему обзор</b> мяча."
-          },
-          {
-            "en": "<b>Touching the ball is not required</b> — a player in an offside position is also penalised for <b>interfering with an opponent</b>. Clearly obstructing the keeper’s line of vision counts.",
-            "ru": "<b>Касание мяча не требуется</b> — игрок в положении вне игры наказывается и за <b>вмешательство в действия соперника</b>. Явное перекрытие линии обзора вратарю считается таковым."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.195
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.5,
-          "y": 0.04
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.195,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.1,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.18,
-            "y": 0.26,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.78,
-            "y": 0.27,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.13,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.15,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.17,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "challenge",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "opponent-challenge",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Challenging an opponent",
-          "ru": "Борьба с соперником"
-        },
-        "situation": {
-          "en": "Open play. A ball into the channel — an attacker races in to challenge for it.",
-          "ru": "Открытая игра. Передача в канал — атакующий врывается в борьбу за мяч."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position at the pass and challenged an opponent for the ball.",
-          "ru": "<b>Красный №9</b> был в положении вне игры в момент передачи и боролся с соперником за мяч."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the pass is played by <b>Red #8</b>.",
-            "ru": "Зафиксируйте момент передачи <b>Красного №8</b>."
-          },
-          {
-            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
-            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
-          },
-          {
-            "en": "Red #9 runs in and <b>challenges the defender (Blue #3) for the ball</b>, preventing the defender from playing it.",
-            "ru": "Красный №9 врывается и <b>вступает в борьбу с защитником (Синий №3) за мяч</b>, не давая ему сыграть."
-          },
-          {
-            "en": "<b>Red #9 does not need to touch the ball</b> — challenging an opponent for the ball is itself <b>interfering with an opponent</b>.",
-            "ru": "<b>Красному №9 не нужно касаться мяча</b> — борьба с соперником за мяч сама по себе является <b>вмешательством в действия соперника</b>."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.46
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.34,
-          "y": 0.3
-        },
-        "via": [
-          {
-            "x": 0.34,
-            "y": 0.3,
-            "touch": true,
-            "label": "challenge for the ball"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.46,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.36,
-            "y": 0.26,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.7,
-            "y": 0.4,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.34,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
             "x": 0.6,
-            "y": 0.34,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.38,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "rebound",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "advantage-rebound",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Rebound (gaining advantage)",
-          "ru": "Отскок (получение преимущества)"
-        },
-        "situation": {
-          "en": "Open play. Red #10 shoots — the ball rebounds off the post.",
-          "ru": "Открытая игра. Красный №10 бьёт — мяч отскакивает от штанги."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position at the shot and scored from the rebound off the post.",
-          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и забил после отскока от штанги."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
-          },
-          {
-            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
-            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
-          },
-          {
-            "en": "The ball <b>rebounded off the goalpost/crossbar</b> to Red #9, who then plays it.",
-            "ru": "Мяч <b>отскочил от штанги или перекладины</b> к Красному №9, и он играет в него."
-          },
-          {
-            "en": "Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩",
-            "ru": "Игра в мяч, отскочивший от каркаса ворот из положения вне игры = <b>получение преимущества</b>. Офсайд. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.2
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [
-          {
-            "x": 0.44,
-            "y": 0.02,
-            "touch": true,
-            "label": "rebound off the post"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.2,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.38,
             "y": 0.1,
             "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.35,
+            "y": 0.3,
+            "n": 10,
             "runX": null,
             "runY": null
           },
           {
             "x": 0.2,
-            "y": 0.28,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.78,
-            "y": 0.29,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.13,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.15,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.17,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "save",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "advantage-save",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Deliberate save (gaining advantage)",
-          "ru": "Умышленный сейв (получение преимущества)"
-        },
-        "situation": {
-          "en": "Open play. Red #10 shoots — the keeper parries it away.",
-          "ru": "Открытая игра. Красный №10 бьёт — вратарь отбивает мяч."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position at the shot and scored from the keeper's save.",
-          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и забил после сейва вратаря."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
-          },
-          {
-            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
-            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
-          },
-          {
-            "en": "The goalkeeper makes a <b>deliberate save</b> (stops a ball going near the goal).",
-            "ru": "Вратарь совершает <b>умышленный сейв</b> (останавливает мяч, летящий в ворота)."
-          },
-          {
-            "en": "A save is <b>not</b> a “deliberate play” by an opponent, so Red #9 has <b>gained an advantage</b>. Offside offence. 🚩",
-            "ru": "Сейв — это <b>не</b> «умышленная игра» соперника, поэтому Красный №9 <b>получил преимущество</b>. Офсайд. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.2
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [
-          {
-            "x": 0.5,
-            "y": 0.09,
-            "touch": true,
-            "label": "save by the keeper"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.2,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.43,
-            "y": 0.1,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.22,
-            "y": 0.28,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.78,
-            "y": 0.29,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.13,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.15,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.17,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "deliberate-play",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "deliberate-opponent",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Deliberate play by opponent",
-          "ru": "Умышленная игра соперника"
-        },
-        "situation": {
-          "en": "Open play. A defender gets a deliberate touch on the ball before it reaches the striker.",
-          "ru": "Открытая игра. Защитник умышленно касается мяча до того, как он дойдёт до нападающего."
-        },
-        "short": {
-          "en": "A defender deliberately played the ball (not a save) — onside.",
-          "ru": "Защитник сознательно сыграл в мяч (не сейв) — в игре."
-        },
-        "noOffside": {
-          "en": "No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.",
-          "ru": "Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [
-          {
-            "x": 0.5,
-            "y": 0.34,
-            "touch": true,
-            "label": "deliberate touch by Blue #4"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.5,
             "y": 0.5,
             "n": 8,
             "runX": null,
             "runY": null
-          },
+          }
+        ],
+        "blue": [
           {
             "x": 0.4,
-            "y": 0.2,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.42,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.54,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.34,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.36,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "freekick-offside",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Free kick — offside",
-          "ru": "Свободный удар — офсайд"
-        },
-        "situation": {
-          "en": "Free kick. Red #6 delivers the ball into the penalty area.",
-          "ru": "Свободный удар. Красный №6 навешивает в штрафную."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.",
-          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при штрафном и затем сыграл в мяч."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the free kick is taken by <b>Red #6</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №6</b>."
-          },
-          {
-            "en": "A free kick is judged <b>exactly like open play</b> — there is <b>no</b> offside exemption.",
-            "ru": "Свободный удар оценивается <b>точно так же, как открытая игра</b> — <b>никакого</b> исключения для офсайда нет."
-          },
-          {
-            "en": "<b>Red #9</b> is beyond the second-last opponent → offside position, and he plays the ball.",
-            "ru": "<b>Красный №9</b> находится за предпоследним соперником → положение вне игры, и он играет в мяч."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.55
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.55,
-            "n": 6,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.22,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.44,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.25,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.37,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "freekick-onside",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Free kick — onside",
-          "ru": "Свободный удар — в игре"
-        },
-        "situation": {
-          "en": "Free kick. Red #6 clips the ball over the top of the defence.",
-          "ru": "Свободный удар. Красный №6 перебрасывает мяч через защитников."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was onside (behind the second-last defender) at the free kick.",
-          "ru": "<b>Красный №9</b> был в игре (за предпоследним защитником) при штрафном."
-        },
-        "noOffside": {
-          "en": "No offside — Red #9 was <b>onside</b> (behind the second-last opponent) when the free kick was taken.",
-          "ru": "Нет офсайда — Красный №9 был <b>в игре</b> (за предпоследним соперником) в момент свободного удара."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.55
-        },
-        "ballStart": null,
-        "passTarget": null,
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.55,
-            "n": 6,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.42,
-            "y": 0.34,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.44,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.25,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.37,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "runner-offside",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Runner — early sprint, offside",
-          "ru": "Рывок — ранний старт, офсайд"
-        },
-        "situation": {
-          "en": "Open play. Red #9 makes an early sprint as Red #8 plays a through-ball.",
-          "ru": "Открытая игра. Красный №9 рано начинает рывок, а Красный №8 отдаёт проникающую передачу."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was beyond the second-last defender when the through-ball was played — offside.",
-          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи — офсайд."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment <b>Red #8</b> plays the through-ball.",
-            "ru": "Зафиксируйте момент, когда <b>Красный №8</b> отдаёт проникающую передачу."
-          },
-          {
-            "en": "The second-last opponent is Blue #3, so the offside line runs through him.",
-            "ru": "Предпоследний соперник — Синий №3, линия офсайда проходит по нему."
-          },
-          {
-            "en": "<b>Red #9</b> had already started his run and is nearer the goal line than the line → <b>offside position</b> at the moment of the pass.",
-            "ru": "<b>Красный №9</b> уже начал рывок и находится ближе к линии ворот, чем линия → <b>положение вне игры</b> в момент передачи."
-          },
-          {
-            "en": "He then plays the ball — <b>interfering with play</b>.",
-            "ru": "Затем он играет в мяч — <b>вмешательство в игру</b>."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.45,
-          "y": 0.52
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.48,
-          "y": 0.17
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.45,
-            "y": 0.52,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.42,
-            "y": 0.24,
-            "n": 9,
-            "runX": 0.48,
-            "runY": 0.15
-          },
-          {
-            "x": 0.72,
-            "y": 0.46,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.37,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "runner-onside",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Runner — well-timed run, onside",
-          "ru": "Рывок — своевременный старт, в игре"
-        },
-        "situation": {
-          "en": "Open play. Red #9 times his run as Red #8 plays the pass.",
-          "ru": "Открытая игра. Красный №9 рассчитывает рывок в момент передачи Красного №8."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was level with the second-last defender when the ball was played — onside.",
-          "ru": "<b>Красный №9</b> был на одной линии с предпоследним защитником в момент передачи — в игре."
-        },
-        "noOffside": {
-          "en": "No offside — <b>Red #9</b> was <b>level with the second-last opponent</b> when the ball was played. His run was well timed, so he is onside.",
-          "ru": "Нет офсайда — <b>Красный №9</b> был <b>на одной линии с предпоследним соперником</b> в момент передачи. Рывок был своевременным, он в игре."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.45,
-          "y": 0.52
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.48,
-          "y": 0.17
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.45,
-            "y": 0.52,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.4,
-            "y": 0.3,
-            "n": 9,
-            "runX": 0.48,
-            "runY": 0.15
-          },
-          {
-            "x": 0.72,
-            "y": 0.46,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.37,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "runner-halfway",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Runner from halfway line — onside",
-          "ru": "Рывок с линии середины поля — в игре"
-        },
-        "situation": {
-          "en": "Open play. Red #9 starts on the halfway line and bursts forward onto a long ball.",
-          "ru": "Открытая игра. Красный №9 стартует с линии середины поля и врывается к длинной передаче."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was on the halfway line when the ball was played — onside.",
-          "ru": "<b>Красный №9</b> был на линии середины поля в момент передачи — в игре."
-        },
-        "noOffside": {
-          "en": "No offside — <b>Red #9</b> was on the <b>halfway line</b> (his own half) when the ball was played, so he cannot be offside. He then runs forward onto the ball.",
-          "ru": "Нет офсайда — <b>Красный №9</b> был на <b>линии середины поля</b> (своя половина) в момент передачи, поэтому офсайда быть не может. Затем он бежит вперёд к мячу."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.6
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.48,
-          "y": 0.3
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.6,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.45,
-            "y": 0.5,
-            "n": 9,
-            "runX": 0.48,
-            "runY": 0.32
-          },
-          {
-            "x": 0.72,
-            "y": 0.46,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.55,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.37,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "short-corner-cross",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": 1500,
-        "category": {
-          "en": "Short corner → cross (offside)",
-          "ru": "Короткий угловой → навес (офсайд)"
-        },
-        "situation": {
-          "en": "Corner taken short to Red #8, who then crosses the ball into the box.",
-          "ru": "Угловой разыгран коротко на Красного №8, который навешивает в штрафную."
-        },
-        "short": {
-          "en": "The corner was taken short, so the exemption ended — <b>Red #9</b> was offside at the cross.",
-          "ru": "Угловой был разыгран коротко, поэтому исключение закончилось — <b>Красный №9</b> был в офсайде при навесе."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "No offside <b>directly</b> from a corner kick — but this corner was taken <b>short</b>, so the exemption is over.",
-            "ru": "Напрямую с углового офсайда нет — но этот угловой разыгран <b>коротко</b>, значит исключение больше не действует."
-          },
-          {
-            "en": "The moment to judge is when <b>Red #8</b> plays the ball again (the cross), not the corner itself.",
-            "ru": "Оценивать нужно момент, когда <b>Красный №8</b> снова играет в мяч (навес), а не сам угловой."
-          },
-          {
-            "en": "The second-last opponent is Blue #3, so the line runs through him.",
-            "ru": "Предпоследний соперник — Синий №3, линия проходит по нему."
-          },
-          {
-            "en": "<b>Red #9</b> is beyond the line at that moment → offside position, and he plays the ball.",
-            "ru": "<b>Красный №9</b> в этот момент за линией → положение вне игры, и он играет в мяч."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.2,
-          "y": 0.14
-        },
-        "ballStart": {
-          "x": 0.006,
-          "y": 0.006
-        },
-        "passTarget": {
-          "x": 0.44,
-          "y": 0.09
-        },
-        "via": [
-          {
-            "x": 0.2,
-            "y": 0.14,
-            "touch": true,
-            "label": "short corner to Red #8"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.2,
-            "y": 0.14,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.42,
-            "y": 0.1,
-            "n": 9,
-            "runX": 0.45,
-            "runY": 0.07
-          },
-          {
-            "x": -0.012,
-            "y": -0.012,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.7,
-            "y": 0.3,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
             "y": 0.16,
             "n": 3,
             "runX": null,
             "runY": null
           },
           {
-            "x": 0.55,
+            "x": 0.6,
             "y": 0.18,
             "n": 4,
             "runX": null,
             "runY": null
           },
           {
-            "x": 0.75,
+            "x": 0.78,
             "y": 0.2,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "penalty-rebound",
-        "isOffside": false,
-        "exempt": true,
-        "involved": "none",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Penalty rebound — no offside",
-          "ru": "Отскок после пенальти — без офсайда"
-        },
-        "situation": {
-          "en": "Penalty. Red #9's shot rebounds off the post, and Red #10 taps in the rebound.",
-          "ru": "Пенальти. Удар Красного №9 отскакивает от штанги, и Красный №10 добивает."
-        },
-        "short": {
-          "en": "At a penalty everyone must be behind the ball — <b>Red #10</b> was onside and scored the rebound.",
-          "ru": "При пенальти все должны быть за мячом — <b>Красный №10</b> был в игре и забил после отскока."
-        },
-        "noOffside": {
-          "en": "No offside — at a penalty, every other attacker must be <b>behind the ball</b>, so <b>Red #10</b> was onside when the penalty was taken. He can score the rebound.",
-          "ru": "Нет офсайда — при пенальти все остальные атакующие должны быть <b>за мячом</b>, поэтому <b>Красный №10</b> был в игре в момент удара. Он может забить с отскока."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.105
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.58,
-          "y": 0.16
-        },
-        "via": [
-          {
-            "x": 0.5,
-            "y": 0.04,
-            "touch": true,
-            "label": "rebound off the post"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.105,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.62,
-            "y": 0.28,
-            "n": 10,
-            "runX": 0.58,
-            "runY": 0.16
-          },
-          {
-            "x": 0.3,
-            "y": 0.32,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.36,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.37,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "offside-mirror",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Interfering with play",
-          "ru": "Вмешательство в игру"
-        },
-        "situation": {
-          "en": "Open play. A through-ball is played from the right side.",
-          "ru": "Открытая игра. Проникающая передача с правого фланга."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was beyond the second-last defender at the pass, then played the ball.",
-          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи и затем сыграл в мяч."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the ball is played by <b>Red #11</b>.",
-            "ru": "Зафиксируйте момент, когда мяч отдаёт <b>Красный №11</b>."
-          },
-          {
-            "en": "The second-last opponent is Blue #3 — the offside line runs through him.",
-            "ru": "Предпоследний соперник — Синий №3, линия офсайда проходит по нему."
-          },
-          {
-            "en": "<b>Red #9</b> is nearer the goal line than <b>both</b> the ball and that defender → <b>offside position</b>.",
-            "ru": "<b>Красный №9</b> ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> этот защитник → <b>положение вне игры</b>."
-          },
-          {
-            "en": "He then plays the ball — <b>interfering with play</b>.",
-            "ru": "Затем он играет в мяч — <b>вмешательство в игру</b>."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.55,
-          "y": 0.52
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.5,
-          "y": 0.24
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.55,
-            "y": 0.52,
-            "n": 11,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.24,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.28,
-            "y": 0.46,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.8,
-            "y": 0.5,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.7,
-            "y": 0.32,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.45,
-            "y": 0.36,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.28,
-            "y": 0.4,
             "n": 5,
             "runX": null,
             "runY": null
@@ -2569,6 +2962,326 @@
         }
       },
       {
+        "id": "rebound",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "advantage-rebound",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Rebound (gaining advantage)",
+          "ru": "Отскок (получение преимущества)"
+        },
+        "situation": {
+          "en": "Open play. Red #10 shoots — the ball rebounds off the post.",
+          "ru": "Открытая игра. Красный №10 бьёт — мяч отскакивает от штанги."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position at the shot and scored from the rebound off the post.",
+          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и забил после отскока от штанги."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
+          },
+          {
+            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
+            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
+          },
+          {
+            "en": "The ball <b>rebounded off the goalpost/crossbar</b> to Red #9, who then plays it.",
+            "ru": "Мяч <b>отскочил от штанги или перекладины</b> к Красному №9, и он играет в него."
+          },
+          {
+            "en": "Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩",
+            "ru": "Игра в мяч, отскочивший от каркаса ворот из положения вне игры = <b>получение преимущества</b>. Офсайд. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.2
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [
+          {
+            "x": 0.44,
+            "y": 0.02,
+            "touch": true,
+            "label": "rebound off the post"
+          }
+        ],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.2,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.38,
+            "y": 0.1,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.28,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.78,
+            "y": 0.29,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.13,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.15,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.17,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "freekick-offside",
+        "isOffside": true,
+        "exempt": false,
+        "involved": "play",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Free kick — offside",
+          "ru": "Свободный удар — офсайд"
+        },
+        "situation": {
+          "en": "Free kick. Red #6 delivers the ball into the penalty area.",
+          "ru": "Свободный удар. Красный №6 навешивает в штрафную."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.",
+          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при штрафном и затем сыграл в мяч."
+        },
+        "noOffside": {
+          "en": "No offside.",
+          "ru": "Нет офсайда."
+        },
+        "steps": [
+          {
+            "en": "Freeze the moment the free kick is taken by <b>Red #6</b>.",
+            "ru": "Зафиксируйте момент удара <b>Красного №6</b>."
+          },
+          {
+            "en": "A free kick is judged <b>exactly like open play</b> — there is <b>no</b> offside exemption.",
+            "ru": "Свободный удар оценивается <b>точно так же, как открытая игра</b> — <b>никакого</b> исключения для офсайда нет."
+          },
+          {
+            "en": "<b>Red #9</b> is beyond the second-last opponent → offside position, and he plays the ball.",
+            "ru": "<b>Красный №9</b> находится за предпоследним соперником → положение вне игры, и он играет в мяч."
+          },
+          {
+            "en": "Offside offence. Flag it. 🚩",
+            "ru": "Офсайд. Взять флаг. 🚩"
+          }
+        ],
+        "ball": {
+          "x": 0.5,
+          "y": 0.55
+        },
+        "ballStart": null,
+        "passTarget": null,
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.55,
+            "n": 6,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.5,
+            "y": 0.22,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.44,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.25,
+            "y": 0.5,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.33,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.37,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
+        "id": "not-involved",
+        "isOffside": false,
+        "exempt": false,
+        "involved": "none",
+        "subject": 1,
+        "animDur": null,
+        "category": {
+          "en": "Not involved",
+          "ru": "Не участвует в игре"
+        },
+        "situation": {
+          "en": "Open play. Red #8 passes — but watch which player actually goes for the ball.",
+          "ru": "Открытая игра. Красный №8 отдаёт передачу — но смотрите, кто на самом деле идёт за мячом."
+        },
+        "short": {
+          "en": "<b>Red #9</b> was in an offside position but did not touch the ball or interfere — no offence.",
+          "ru": "<b>Красный №9</b> был в положении вне игры, но не коснулся мяча и не вмешался — нарушения нет."
+        },
+        "noOffside": {
+          "en": "No offside — Red #9 is in an offside position, but he does <b>not</b> touch the ball or interfere with an opponent. Being in an offside position alone is <b>not</b> an offence.",
+          "ru": "Нет офсайда — Красный №9 в положении вне игры, но он <b>не</b> касается мяча и не мешает сопернику. Само положение вне игры — <b>не</b> нарушение."
+        },
+        "steps": [],
+        "ball": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "ballStart": null,
+        "passTarget": {
+          "x": 0.65,
+          "y": 0.32
+        },
+        "via": [],
+        "red": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "n": 8,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.3,
+            "y": 0.22,
+            "n": 9,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.65,
+            "y": 0.32,
+            "n": 10,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.2,
+            "y": 0.55,
+            "n": 7,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "blue": [
+          {
+            "x": 0.3,
+            "y": 0.3,
+            "n": 3,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.55,
+            "y": 0.34,
+            "n": 4,
+            "runX": null,
+            "runY": null
+          },
+          {
+            "x": 0.72,
+            "y": 0.38,
+            "n": 5,
+            "runX": null,
+            "runY": null
+          }
+        ],
+        "gk": {
+          "x": 0.5,
+          "y": 0.06,
+          "n": 1,
+          "runX": null,
+          "runY": null
+        }
+      },
+      {
         "id": "level-2",
         "isOffside": false,
         "exempt": false,
@@ -2650,196 +3363,6 @@
           {
             "x": 0.78,
             "y": 0.38,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "behind-ball-2",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Behind the ball",
-          "ru": "За мячом"
-        },
-        "situation": {
-          "en": "Open play. Red #8 has gone past the defence and squares it back.",
-          "ru": "Открытая игра. Красный №8 обошёл защиту и отдаёт назад."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was behind the ball when it was played — onside.",
-          "ru": "<b>Красный №9</b> был за мячом в момент передачи — в игре."
-        },
-        "noOffside": {
-          "en": "No offside — Red #9 is <b>behind the ball</b> when it is played (and behind the second-last opponent), so he cannot be offside.",
-          "ru": "Нет офсайда — Красный №9 находится <b>за мячом</b> в момент передачи (и за предпоследним соперником), поэтому офсайд невозможен."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.45,
-          "y": 0.22
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.55,
-          "y": 0.26
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.45,
-            "y": 0.22,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.26,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.4,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.25,
-            "y": 0.45,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.36,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "own-half-2",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Own half",
-          "ru": "Своя половина"
-        },
-        "situation": {
-          "en": "Open play. Red plays a long ball from deep in their own half.",
-          "ru": "Открытая игра. Красные играют длинную передачу из глубины своей половины."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in his own half when the ball was played — no offside.",
-          "ru": "<b>Красный №9</b> был на своей половине в момент передачи — офсайда нет."
-        },
-        "noOffside": {
-          "en": "No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.",
-          "ru": "Нет офсайда — Красный №9 на <b>своей половине</b>. В своей половине офсайда быть не может."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.62
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.55,
-          "y": 0.72
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.62,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.72,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.7,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.25,
-            "y": 0.65,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.36,
             "n": 5,
             "runX": null,
             "runY": null
@@ -2949,213 +3472,23 @@
         }
       },
       {
-        "id": "throwin-2",
-        "isOffside": false,
-        "exempt": true,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Throw-in — no offside",
-          "ru": "Вбрасывание — без офсайда"
-        },
-        "situation": {
-          "en": "Throw-in. Red #2 hurls a long throw toward the back post.",
-          "ru": "Вбрасывание. Красный №2 бросает мяч к дальнему углу."
-        },
-        "short": {
-          "en": "The ball came directly from a throw-in — no offside.",
-          "ru": "Мяч пришёл напрямую с вбрасывания — офсайда нет."
-        },
-        "noOffside": {
-          "en": "No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.",
-          "ru": "Нет офсайда — мяч пришёл <b>напрямую от вбрасывания</b>. Со вбрасывания офсайда нет."
-        },
-        "steps": [],
-        "ball": {
-          "x": -0.028,
-          "y": 0.4
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.6,
-          "y": 0.1
-        },
-        "via": [],
-        "red": [
-          {
-            "x": -0.028,
-            "y": 0.4,
-            "n": 2,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.6,
-            "y": 0.1,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.35,
-            "y": 0.3,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.2,
-            "y": 0.5,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.4,
-            "y": 0.16,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.6,
-            "y": 0.18,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.78,
-            "y": 0.2,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "goalkick-2",
-        "isOffside": false,
-        "exempt": true,
-        "involved": "play",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Goal kick — no offside",
-          "ru": "Удар от ворот — без офсайда"
-        },
-        "situation": {
-          "en": "Goal kick. The keeper launches it long to a deep runner.",
-          "ru": "Удар от ворот. Вратарь выбивает мяч далеко вперёд."
-        },
-        "short": {
-          "en": "The ball came directly from a goal kick — no offside.",
-          "ru": "Мяч пришёл напрямую от удара от ворот — офсайда нет."
-        },
-        "noOffside": {
-          "en": "No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.",
-          "ru": "Нет офсайда — мяч пришёл <b>напрямую от удара от ворот</b>. С удара от ворот офсайда нет."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.95
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.45,
-          "y": 0.16
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.95,
-            "n": 1,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.45,
-            "y": 0.16,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.65,
-            "y": 0.3,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.25,
-            "y": 0.4,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.35,
-            "y": 0.28,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.31,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.34,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "freekick-2",
+        "id": "clear-offside",
         "isOffside": true,
         "exempt": false,
         "involved": "play",
         "subject": 1,
         "animDur": null,
         "category": {
-          "en": "Free kick — offside",
-          "ru": "Свободный удар — офсайд"
+          "en": "Interfering with play",
+          "ru": "Вмешательство в игру"
         },
         "situation": {
-          "en": "Free kick. Red #6 curls it toward the far post.",
-          "ru": "Свободный удар. Красный №6 закручивает мяч к дальнему углу."
+          "en": "Open play. Red #8 threads a through-ball toward goal.",
+          "ru": "Открытая игра. Красный №8 отдаёт проникающую передачу к воротам."
         },
         "short": {
-          "en": "<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.",
-          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, при штрафном и затем сыграл в мяч."
+          "en": "<b>Red #9</b> was beyond the second-last defender when the ball was played, then got involved by playing it.",
+          "ru": "<b>Красный №9</b> был ближе к воротам, чем предпоследний защитник, в момент передачи и затем сыграл в мяч."
         },
         "noOffside": {
           "en": "No offside.",
@@ -3163,414 +3496,81 @@
         },
         "steps": [
           {
-            "en": "Freeze the moment the free kick is taken by <b>Red #6</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №6</b>."
+            "en": "Freeze the moment the ball is played by <b>Red #8</b>.",
+            "ru": "Зафиксируйте момент, когда мяч отдаёт <b>Красный №8</b>."
           },
           {
-            "en": "A free kick is judged <b>like open play</b> — no offside exemption.",
-            "ru": "Свободный удар оценивается <b>как открытая игра</b> — без исключения для офсайда."
+            "en": "Find the <b>second-last opponent</b> — the defender nearest the goal line after the goalkeeper. The offside line is drawn level with them (dashed line).",
+            "ru": "Найдите <b>предпоследнего соперника</b> — защитника, ближайшего к линии ворот после вратаря. Линия офсайда проводится по нему (пунктир)."
           },
           {
-            "en": "<b>Red #9</b> at the far post is beyond the second-last opponent → offside position, and he plays the ball.",
-            "ru": "<b>Красный №9</b> у дальнего угла за предпоследним соперником → положение вне игры, и он играет в мяч."
+            "en": "<b>Red #9</b> has part of his body nearer to the goal line than <b>both</b> the ball and that second-last opponent → he is in an <b>offside position</b>.",
+            "ru": "<b>Красный №9</b> частью тела находится ближе к линии ворот, чем <b>и</b> мяч, <b>и</b> этот предпоследний соперник → он <b>в положении вне игры</b>."
           },
           {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
+            "en": "He then plays the ball — that is <b>interfering with play</b>.",
+            "ru": "Затем он играет в мяч — это <b>вмешательство в игру</b>."
+          },
+          {
+            "en": "Offside position + involvement = <b>offside offence</b>. Flag it. 🚩",
+            "ru": "Положение вне игры + участие в игре = <b>нарушение (офсайд)</b>. Взять флаг. 🚩"
           }
         ],
         "ball": {
-          "x": 0.25,
-          "y": 0.5
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.7,
-          "y": 0.2
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.25,
-            "y": 0.5,
-            "n": 6,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.7,
-            "y": 0.2,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.35,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.45,
-            "y": 0.45,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.3,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.33,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.36,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "deliberate-play-2",
-        "isOffside": false,
-        "exempt": false,
-        "involved": "deliberate-opponent",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Deliberate play by opponent",
-          "ru": "Умышленная игра соперника"
-        },
-        "situation": {
-          "en": "Open play. A defender deliberately heads the ball clear.",
-          "ru": "Открытая игра. Защитник умышленно выбивает мяч головой."
-        },
-        "short": {
-          "en": "A defender deliberately headed it clear (not a save) — onside.",
-          "ru": "Защитник сознательно выбил мяч головой (не сейв) — в игре."
-        },
-        "noOffside": {
-          "en": "No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.",
-          "ru": "Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества."
-        },
-        "steps": [],
-        "ball": {
-          "x": 0.5,
-          "y": 0.5
+          "x": 0.45,
+          "y": 0.52
         },
         "ballStart": null,
         "passTarget": null,
-        "via": [
-          {
-            "x": 0.62,
-            "y": 0.34,
-            "touch": true,
-            "label": "deliberate touch by Blue #4"
-          }
-        ],
+        "via": [],
         "red": [
           {
-            "x": 0.5,
-            "y": 0.5,
+            "x": 0.45,
+            "y": 0.52,
             "n": 8,
             "runX": null,
             "runY": null
           },
           {
-            "x": 0.62,
-            "y": 0.18,
+            "x": 0.5,
+            "y": 0.24,
             "n": 9,
             "runX": null,
             "runY": null
           },
           {
-            "x": 0.3,
-            "y": 0.4,
+            "x": 0.72,
+            "y": 0.46,
             "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.8,
-            "y": 0.45,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.35,
-            "y": 0.3,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.62,
-            "y": 0.34,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.78,
-            "y": 0.38,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "rebound-crossbar",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "advantage-rebound",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Rebound (gaining advantage)",
-          "ru": "Отскок (получение преимущества)"
-        },
-        "situation": {
-          "en": "Open play. Red #10's shot comes back off the crossbar.",
-          "ru": "Открытая игра. Удар Красного №10 возвращается от перекладины."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position at the shot and scored off the crossbar rebound.",
-          "ru": "<b>Красный №9</b> был в положении вне игры в момент удара и забил после отскока от перекладины."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the shot is taken by <b>Red #10</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №10</b>."
-          },
-          {
-            "en": "<b>Red #9</b> is in an <b>offside position</b> at that moment.",
-            "ru": "<b>Красный №9</b> в этот момент <b>в положении вне игры</b>."
-          },
-          {
-            "en": "The ball <b>rebounds off the crossbar</b> to Red #9, who then plays it.",
-            "ru": "Мяч <b>отскакивает от перекладины</b> к Красному №9, и он играет в него."
-          },
-          {
-            "en": "Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩",
-            "ru": "Игра в мяч, отскочивший от каркаса ворот из положения вне игры = <b>получение преимущества</b>. Офсайд. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.2
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.3,
-          "y": 0.08
-        },
-        "via": [
-          {
-            "x": 0.5,
-            "y": 0.015,
-            "touch": true,
-            "label": "rebound off the crossbar"
-          }
-        ],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.2,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.3,
-            "y": 0.08,
-            "n": 9,
             "runX": null,
             "runY": null
           },
           {
             "x": 0.2,
-            "y": 0.3,
-            "n": 8,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.75,
-            "y": 0.32,
+            "y": 0.5,
             "n": 7,
             "runX": null,
             "runY": null
           }
         ],
         "blue": [
-          {
-            "x": 0.32,
-            "y": 0.13,
-            "n": 3,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.55,
-            "y": 0.15,
-            "n": 4,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.72,
-            "y": 0.17,
-            "n": 5,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "gk": {
-          "x": 0.5,
-          "y": 0.06,
-          "n": 1,
-          "runX": null,
-          "runY": null
-        }
-      },
-      {
-        "id": "blocking-freekick",
-        "isOffside": true,
-        "exempt": false,
-        "involved": "opponent-blocking",
-        "subject": 1,
-        "animDur": null,
-        "category": {
-          "en": "Blocking the keeper",
-          "ru": "Перекрытие обзора вратарю"
-        },
-        "situation": {
-          "en": "Free kick. The ball is driven goalwards with an attacker screening the keeper.",
-          "ru": "Свободный удар. Мяч летит в сторону ворот, атакующий перекрывает обзор вратарю."
-        },
-        "short": {
-          "en": "<b>Red #9</b> was in an offside position at the free kick and blocked the keeper's view.",
-          "ru": "<b>Красный №9</b> был в положении вне игры при штрафном и закрывал обзор вратарю."
-        },
-        "noOffside": {
-          "en": "No offside.",
-          "ru": "Нет офсайда."
-        },
-        "steps": [
-          {
-            "en": "Freeze the moment the free kick is taken by <b>Red #6</b>.",
-            "ru": "Зафиксируйте момент удара <b>Красного №6</b>."
-          },
-          {
-            "en": "<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).",
-            "ru": "<b>Красный №9</b> находится <b>в положении вне игры</b> (ближе к линии ворот, чем мяч и предпоследний соперник)."
-          },
-          {
-            "en": "Red #9 stands directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b>.",
-            "ru": "Красный №9 стоит прямо перед вратарём и явно <b>перекрывает ему обзор</b>."
-          },
-          {
-            "en": "<b>Touching the ball is not required</b> — obstructing the keeper is <b>interfering with an opponent</b>.",
-            "ru": "<b>Касание мяча не требуется</b> — перекрытие обзора вратарю является <b>вмешательством в действия соперника</b>."
-          },
-          {
-            "en": "Offside offence. Flag it. 🚩",
-            "ru": "Офсайд. Взять флаг. 🚩"
-          }
-        ],
-        "ball": {
-          "x": 0.5,
-          "y": 0.5
-        },
-        "ballStart": null,
-        "passTarget": {
-          "x": 0.5,
-          "y": 0.04
-        },
-        "via": [],
-        "red": [
-          {
-            "x": 0.5,
-            "y": 0.5,
-            "n": 6,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.5,
-            "y": 0.1,
-            "n": 9,
-            "runX": null,
-            "runY": null
-          },
           {
             "x": 0.3,
-            "y": 0.3,
-            "n": 10,
-            "runX": null,
-            "runY": null
-          },
-          {
-            "x": 0.7,
             "y": 0.32,
-            "n": 7,
-            "runX": null,
-            "runY": null
-          }
-        ],
-        "blue": [
-          {
-            "x": 0.32,
-            "y": 0.18,
             "n": 3,
             "runX": null,
             "runY": null
           },
           {
             "x": 0.55,
-            "y": 0.2,
+            "y": 0.36,
             "n": 4,
             "runX": null,
             "runY": null
           },
           {
             "x": 0.72,
-            "y": 0.22,
+            "y": 0.4,
             "n": 5,
             "runX": null,
             "runY": null

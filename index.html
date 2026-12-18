@@ -246,22 +246,6 @@ function GK(x,y){ return {x,y,n:1,t:'gk', run:null}; }
 
 const SCENARIOS = [
   {
-    id:'clear-offside', category:'Interfering with play',
-    situation:'Open play. Red #8 threads a through-ball toward goal.',
-    red:[A(0.45,0.52,8), A(0.50,0.24,9), A(0.72,0.46,10), A(0.20,0.50,7)],
-    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
-    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
-    short:'<b>Red #9</b> was beyond the second-last defender when the ball was played, then got involved by playing it.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the ball is played by <b>Red #8</b>.',
-      'Find the <b>second-last opponent</b> — the defender nearest the goal line after the goalkeeper. The offside line is drawn level with them (dashed line).',
-      '<b>Red #9</b> has part of his body nearer to the goal line than <b>both</b> the ball and that second-last opponent → he is in an <b>offside position</b>.',
-      'He then plays the ball — that is <b>interfering with play</b>.',
-      'Offside position + involvement = <b>offside offence</b>. Flag it. 🚩'
-    ]
-  },
-  {
     id:'level', category:'Level = onside',
     situation:'Open play. Red #8 plays a ball over the top of the defence.',
     red:[A(0.45,0.52,8), A(0.38,0.32,9), A(0.72,0.46,10), A(0.20,0.50,7)],
@@ -270,6 +254,299 @@ const SCENARIOS = [
     short:'<b>Red #9</b> was level with the second-last defender at the pass — onside.',
     noOffside:'No offside — Red #9 is <b>level</b> with the second-last opponent, so he is not in an offside position.',
     steps:[]
+  },
+  {
+    id:'penalty-rebound', category:'Penalty rebound — no offside',
+    situation:"Penalty. Red #9's shot rebounds off the post, and Red #10 taps in the rebound.",
+    red:[A(0.50,0.105,9), A(0.62,0.28,10,{x:0.58,y:0.16}), A(0.30,0.32,7), A(0.72,0.36,8)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.105}, passer:0, subject:1, involved:'none', exempt:true,
+    via:[{x:0.50, y:0.04, touch:true, label:'rebound off the post'}],
+    passTarget:{x:0.58,y:0.16},
+    short:'At a penalty everyone must be behind the ball — <b>Red #10</b> was onside and scored the rebound.',
+    noOffside:'No offside — at a penalty, every other attacker must be <b>behind the ball</b>, so <b>Red #10</b> was onside when the penalty was taken. He can score the rebound.',
+    steps:[]
+  },
+  {
+    id:'corner', category:'Corner kick — no offside',
+    situation:'Corner kick. Red #7 swings the ball into the box.',
+    red:[A(-0.012,-0.012,7), A(0.30,0.14,9), A(0.60,0.22,10), A(0.20,0.30,8)],
+    blue:[D(0.35,0.20,3), D(0.55,0.22,4), D(0.75,0.26,5)], gk:GK(0.50,0.06),
+    ball:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:true,
+    short:'The ball came directly from a corner kick — no offside.',
+    noOffside:'No offside — the ball came <b>directly from a corner kick</b>. There is no offside from a corner kick.',
+    steps:[]
+  },
+  {
+    id:'rebound-crossbar', category:'Rebound (gaining advantage)',
+    situation:"Open play. Red #10's shot comes back off the crossbar.",
+    red:[A(0.50,0.20,10), A(0.30,0.08,9), A(0.20,0.30,8), A(0.75,0.32,7)],
+    blue:[D(0.32,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-rebound', exempt:false,
+    via:[{x:0.50, y:0.015, touch:true, label:'rebound off the crossbar'}],
+    passTarget:{x:0.30,y:0.08},
+    short:'<b>Red #9</b> was in an offside position at the shot and scored off the crossbar rebound.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'The ball <b>rebounds off the crossbar</b> to Red #9, who then plays it.',
+      'Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩'
+    ]
+  },
+  {
+    id:'freekick-onside', category:'Free kick — onside',
+    situation:'Free kick. Red #6 clips the ball over the top of the defence.',
+    red:[A(0.50,0.55,6), A(0.42,0.34,9), A(0.72,0.44,10), A(0.25,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.55}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was onside (behind the second-last defender) at the free kick.',
+    noOffside:'No offside — Red #9 was <b>onside</b> (behind the second-last opponent) when the free kick was taken.',
+    steps:[]
+  },
+  {
+    id:'save', category:'Deliberate save (gaining advantage)',
+    situation:'Open play. Red #10 shoots — the keeper parries it away.',
+    red:[A(0.50,0.20,10), A(0.43,0.10,9), A(0.22,0.28,8), A(0.78,0.29,7)],
+    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-save', exempt:false,
+    via:[{x:0.50, y:0.09, touch:true, label:'save by the keeper'}],
+    short:'<b>Red #9</b> was in an offside position at the shot and scored from the keeper\'s save — a save doesn\'t cancel offside.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'The goalkeeper makes a <b>deliberate save</b> (stops a ball going near the goal).',
+      'A save is <b>not</b> a “deliberate play” by an opponent, so Red #9 has <b>gained an advantage</b>. Offside offence. 🚩'
+    ]
+  },
+  {
+    id:'runner-offside', category:'Runner — early sprint, offside',
+    situation:'Open play. Red #9 makes an early sprint as Red #8 plays a through-ball.',
+    red:[A(0.45,0.52,8), A(0.42,0.24,9,{x:0.48,y:0.15}), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.48,y:0.17},
+    short:'<b>Red #9</b> was beyond the second-last defender when the through-ball was played — offside.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment <b>Red #8</b> plays the through-ball.',
+      'The second-last opponent is Blue #3, so the offside line runs through him.',
+      '<b>Red #9</b> had already started his run and is nearer the goal line than the line → <b>offside position</b> at the moment of the pass.',
+      'He then plays the ball — <b>interfering with play</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'halfway', category:'Halfway line',
+    situation:'Open play. Red plays a long ball from inside their own half.',
+    red:[A(0.50,0.58,8), A(0.42,0.50,9), A(0.72,0.44,10), A(0.20,0.55,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was on the halfway line (his own half) — onside.',
+    noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.',
+    steps:[]
+  },
+  {
+    id:'behind-ball-2', category:'Behind the ball',
+    situation:'Open play. Red #8 has gone past the defence and squares it back.',
+    red:[A(0.45,0.22,8), A(0.55,0.26,9), A(0.75,0.40,10), A(0.25,0.45,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.22}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.55,y:0.26},
+    short:'<b>Red #9</b> was behind the ball when it was played — onside.',
+    noOffside:'No offside — Red #9 is <b>behind the ball</b> when it is played (and behind the second-last opponent), so he cannot be offside.',
+    steps:[]
+  },
+  {
+    id:'throwin', category:'Throw-in — no offside',
+    situation:'Throw-in. Red #2 launches a long throw into the penalty area.',
+    red:[A(-0.028,0.45,2), A(0.45,0.20,9), A(0.70,0.40,10), A(0.25,0.50,8)],
+    blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:-0.028,y:0.45}, passer:0, subject:1, involved:'play', exempt:true,
+    short:'The ball came directly from a throw-in — no offside.',
+    noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
+    steps:[]
+  },
+  {
+    id:'runner-halfway', category:'Runner from halfway line — onside',
+    situation:'Open play. Red #9 starts on the halfway line and bursts forward onto a long ball.',
+    red:[A(0.50,0.60,8), A(0.45,0.50,9,{x:0.48,y:0.32}), A(0.72,0.46,10), A(0.20,0.55,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.48,y:0.30},
+    short:'<b>Red #9</b> was on the halfway line when the ball was played — onside.',
+    noOffside:'No offside — <b>Red #9</b> was on the <b>halfway line</b> (his own half) when the ball was played, so he cannot be offside. He then runs forward onto the ball.',
+    steps:[]
+  },
+  {
+    id:'runner-onside', category:'Runner — well-timed run, onside',
+    situation:'Open play. Red #9 times his run as Red #8 plays the pass.',
+    red:[A(0.45,0.52,8), A(0.40,0.30,9,{x:0.48,y:0.15}), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.48,y:0.17},
+    short:'<b>Red #9</b> was level with the second-last defender when the ball was played — onside.',
+    noOffside:'No offside — <b>Red #9</b> was <b>level with the second-last opponent</b> when the ball was played. His run was well timed, so he is onside.',
+    steps:[]
+  },
+  {
+    id:'challenge', category:'Challenging an opponent',
+    situation:'Open play. A ball into the channel — an attacker races in to challenge for it.',
+    red:[A(0.50,0.46,8), A(0.36,0.26,9), A(0.70,0.40,10), A(0.20,0.50,7)],
+    blue:[D(0.34,0.30,3), D(0.60,0.34,4), D(0.75,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.46}, passer:0, subject:1, involved:'opponent-challenge', exempt:false,
+    via:[{x:0.34, y:0.30, touch:true, label:'challenge for the ball'}],
+    passTarget:{x:0.34,y:0.30},
+    short:'<b>Red #9</b> was in an offside position at the pass and challenged an opponent for the ball.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the pass is played by <b>Red #8</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
+      'Red #9 runs in and <b>challenges the defender (Blue #3) for the ball</b>, preventing the defender from playing it.',
+      '<b>Red #9 does not need to touch the ball</b> — challenging an opponent for the ball is itself <b>interfering with an opponent</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'goalkick', category:'Goal kick — no offside',
+    situation:"Goal kick. Red's goalkeeper plays it long upfield.",
+    red:[A(0.50,0.95,1), A(0.50,0.18,9), A(0.70,0.34,10), A(0.28,0.44,7)],
+    blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
+    short:'The ball came directly from a goal kick — no offside.',
+    noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
+    steps:[]
+  },
+  {
+    id:'deliberate-play-2', category:'Deliberate play by opponent',
+    situation:'Open play. A defender deliberately heads the ball clear.',
+    red:[A(0.50,0.50,8), A(0.62,0.18,9), A(0.30,0.40,10), A(0.80,0.45,7)],
+    blue:[D(0.35,0.30,3), D(0.62,0.34,4), D(0.78,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
+    via:[{x:0.62, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
+    short:'A defender deliberately headed it clear (not a save) — a deliberate play cancels offside.',
+    noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
+    steps:[]
+  },
+  {
+    id:'deliberate-play', category:'Deliberate play by opponent',
+    situation:'Open play. A defender gets a deliberate touch on the ball before it reaches the striker.',
+    red:[A(0.50,0.50,8), A(0.40,0.20,9), A(0.72,0.42,10), A(0.20,0.54,7)],
+    blue:[D(0.30,0.30,3), D(0.50,0.34,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
+    via:[{x:0.50, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
+    short:'A defender deliberately played the ball (not a save) — a deliberate play cancels offside.',
+    noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
+    steps:[]
+  },
+  {
+    id:'own-half-2', category:'Own half',
+    situation:'Open play. Red plays a long ball from deep in their own half.',
+    red:[A(0.50,0.62,8), A(0.55,0.72,9), A(0.75,0.70,10), A(0.25,0.65,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.62}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.55,y:0.72},
+    short:'<b>Red #9</b> was in his own half when the ball was played — no offside.',
+    noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
+    steps:[]
+  },
+  {
+    id:'freekick-2', category:'Free kick — offside',
+    situation:'Free kick. Red #6 curls it toward the far post.',
+    red:[A(0.25,0.50,6), A(0.70,0.20,9), A(0.50,0.35,10), A(0.45,0.45,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
+    ball:{x:0.25,y:0.50}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.70,y:0.20},
+    short:'<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
+      'A free kick is judged <b>like open play</b> — no offside exemption.',
+      '<b>Red #9</b> at the far post is beyond the second-last opponent → offside position, and he plays the ball.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'short-corner-cross', category:'Short corner → cross (offside)',
+    situation:'Corner taken short to Red #8, who then crosses the ball into the box.',
+    red:[A(0.20,0.14,8), A(0.42,0.10,9,{x:0.45,y:0.07}), A(-0.012,-0.012,7), A(0.70,0.30,10)],
+    blue:[D(0.30,0.16,3), D(0.55,0.18,4), D(0.75,0.20,5)], gk:GK(0.50,0.06),
+    ball:{x:0.20,y:0.14}, ballStart:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:false,
+    via:[{x:0.20, y:0.14, touch:true, label:'short corner to Red #8'}],
+    passTarget:{x:0.44,y:0.09},
+    animDur:1500,
+    short:'The corner was taken short, so the exemption ended — <b>Red #9</b> was offside at the cross.',
+    noOffside:'No offside.',
+    steps:[
+      'No offside <b>directly</b> from a corner kick — but this corner was taken <b>short</b>, so the exemption is over.',
+      'The moment to judge is when <b>Red #8</b> plays the ball again (the cross), not the corner itself.',
+      'The second-last opponent is Blue #3, so the line runs through him.',
+      '<b>Red #9</b> is beyond the line at that moment → offside position, and he plays the ball.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'goalkick-2', category:'Goal kick — no offside',
+    situation:'Goal kick. The keeper launches it long to a deep runner.',
+    red:[A(0.50,0.95,1), A(0.45,0.16,9), A(0.65,0.30,10), A(0.25,0.40,7)],
+    blue:[D(0.35,0.28,3), D(0.55,0.31,4), D(0.75,0.34,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
+    passTarget:{x:0.45,y:0.16},
+    short:'The ball came directly from a goal kick — no offside.',
+    noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
+    steps:[]
+  },
+  {
+    id:'blocking-vision', category:'Blocking the keeper',
+    situation:'Open play. Red #10 shoots from the edge of the box — an attacker is right in front of the keeper.',
+    red:[A(0.50,0.195,10), A(0.50,0.10,9), A(0.18,0.26,8), A(0.78,0.27,7)],
+    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.195}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
+    passTarget:{x:0.50,y:0.04},
+    short:'<b>Red #9</b> was in an offside position at the shot and blocked the keeper\'s view.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the shot is taken by <b>Red #10</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).',
+      'Red #9 is standing directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b> to the ball.',
+      '<b>Touching the ball is not required</b> — a player in an offside position is also penalised for <b>interfering with an opponent</b>. Clearly obstructing the keeper’s line of vision counts.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'blocking-freekick', category:'Blocking the keeper',
+    situation:'Free kick. The ball is driven goalwards with an attacker screening the keeper.',
+    red:[A(0.50,0.50,6), A(0.50,0.10,9), A(0.30,0.30,10), A(0.70,0.32,7)],
+    blue:[D(0.32,0.18,3), D(0.55,0.20,4), D(0.72,0.22,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
+    passTarget:{x:0.50,y:0.04},
+    short:'<b>Red #9</b> was in an offside position at the free kick and blocked the keeper\'s view.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
+      '<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).',
+      'Red #9 stands directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b>.',
+      '<b>Touching the ball is not required</b> — obstructing the keeper is <b>interfering with an opponent</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
+  },
+  {
+    id:'offside-mirror', category:'Interfering with play',
+    situation:'Open play. A through-ball is played from the right side.',
+    red:[A(0.55,0.52,11), A(0.50,0.24,9), A(0.28,0.46,10), A(0.80,0.50,7)],
+    blue:[D(0.70,0.32,3), D(0.45,0.36,4), D(0.28,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.55,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.50,y:0.24},
+    short:'<b>Red #9</b> was beyond the second-last defender at the pass, then played the ball.',
+    noOffside:'No offside.',
+    steps:[
+      'Freeze the moment the ball is played by <b>Red #11</b>.',
+      'The second-last opponent is Blue #3 — the offside line runs through him.',
+      '<b>Red #9</b> is nearer the goal line than <b>both</b> the ball and that defender → <b>offside position</b>.',
+      'He then plays the ball — <b>interfering with play</b>.',
+      'Offside offence. Flag it. 🚩'
+    ]
   },
   {
     id:'behind-ball', category:'Behind the ball',
@@ -292,88 +569,30 @@ const SCENARIOS = [
     steps:[]
   },
   {
-    id:'halfway', category:'Halfway line',
-    situation:'Open play. Red plays a long ball from inside their own half.',
-    red:[A(0.50,0.58,8), A(0.42,0.50,9), A(0.72,0.44,10), A(0.20,0.55,7)],
-    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.58}, passer:0, subject:1, involved:'play', exempt:false,
-    short:'<b>Red #9</b> was on the halfway line (his own half) — onside.',
-    noOffside:'No offside — Red #9 is on the <b>halfway line</b>, which counts as his own half. Not offside.',
-    steps:[]
-  },
-  {
-    id:'corner', category:'Corner kick — no offside',
-    situation:'Corner kick. Red #7 swings the ball into the box.',
-    red:[A(-0.012,-0.012,7), A(0.30,0.14,9), A(0.60,0.22,10), A(0.20,0.30,8)],
-    blue:[D(0.35,0.20,3), D(0.55,0.22,4), D(0.75,0.26,5)], gk:GK(0.50,0.06),
-    ball:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:true,
-    short:'The ball came directly from a corner kick — no offside.',
-    noOffside:'No offside — the ball came <b>directly from a corner kick</b>. There is no offside from a corner kick.',
-    steps:[]
-  },
-  {
-    id:'throwin', category:'Throw-in — no offside',
-    situation:'Throw-in. Red #2 launches a long throw into the penalty area.',
-    red:[A(-0.028,0.45,2), A(0.45,0.20,9), A(0.70,0.40,10), A(0.25,0.50,8)],
-    blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
-    ball:{x:-0.028,y:0.45}, passer:0, subject:1, involved:'play', exempt:true,
+    id:'throwin-2', category:'Throw-in — no offside',
+    situation:'Throw-in. Red #2 hurls a long throw toward the back post.',
+    red:[A(-0.028,0.40,2), A(0.60,0.10,9), A(0.35,0.30,10), A(0.20,0.50,8)],
+    blue:[D(0.40,0.16,3), D(0.60,0.18,4), D(0.78,0.20,5)], gk:GK(0.50,0.06),
+    ball:{x:-0.028,y:0.40}, passer:0, subject:1, involved:'play', exempt:true,
+    passTarget:{x:0.60,y:0.10},
     short:'The ball came directly from a throw-in — no offside.',
     noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
     steps:[]
   },
   {
-    id:'goalkick', category:'Goal kick — no offside',
-    situation:"Goal kick. Red's goalkeeper plays it long upfield.",
-    red:[A(0.50,0.95,1), A(0.50,0.18,9), A(0.70,0.34,10), A(0.28,0.44,7)],
-    blue:[D(0.35,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
-    short:'The ball came directly from a goal kick — no offside.',
-    noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
-    steps:[]
-  },
-  {
-    id:'not-involved', category:'Not involved',
-    situation:'Open play. Red #8 passes — but watch which player actually goes for the ball.',
-    red:[A(0.50,0.50,8), A(0.30,0.22,9), A(0.65,0.32,10), A(0.20,0.55,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.34,4), D(0.72,0.38,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'none', exempt:false,
-    passTarget:{x:0.65,y:0.32},
-    short:'<b>Red #9</b> was in an offside position but did not touch the ball or interfere — no offence.',
-    noOffside:'No offside — Red #9 is in an offside position, but he does <b>not</b> touch the ball or interfere with an opponent. Being in an offside position alone is <b>not</b> an offence.',
-    steps:[]
-  },
-  {
-    id:'blocking-vision', category:'Blocking the keeper',
-    situation:'Open play. Red #10 shoots from the edge of the box — an attacker is right in front of the keeper.',
-    red:[A(0.50,0.195,10), A(0.50,0.10,9), A(0.18,0.26,8), A(0.78,0.27,7)],
-    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.195}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
-    passTarget:{x:0.50,y:0.04},
-    short:'<b>Red #9</b> was in an offside position at the shot and blocked the keeper\'s view.',
+    id:'offside-farpost', category:'Interfering with play',
+    situation:'Open play. A cross is whipped in toward the far post.',
+    red:[A(0.15,0.25,7), A(0.80,0.10,9), A(0.50,0.30,10), A(0.28,0.36,8)],
+    blue:[D(0.35,0.14,3), D(0.60,0.16,4), D(0.78,0.18,5)], gk:GK(0.50,0.06),
+    ball:{x:0.15,y:0.25}, passer:0, subject:1, involved:'play', exempt:false,
+    passTarget:{x:0.80,y:0.10},
+    short:'<b>Red #9</b> was beyond the second-last defender at the cross, then played the ball.',
     noOffside:'No offside.',
     steps:[
-      'Freeze the moment the shot is taken by <b>Red #10</b>.',
-      '<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).',
-      'Red #9 is standing directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b> to the ball.',
-      '<b>Touching the ball is not required</b> — a player in an offside position is also penalised for <b>interfering with an opponent</b>. Clearly obstructing the keeper’s line of vision counts.',
-      'Offside offence. Flag it. 🚩'
-    ]
-  },
-  {
-    id:'challenge', category:'Challenging an opponent',
-    situation:'Open play. A ball into the channel — an attacker races in to challenge for it.',
-    red:[A(0.50,0.46,8), A(0.36,0.26,9), A(0.70,0.40,10), A(0.20,0.50,7)],
-    blue:[D(0.34,0.30,3), D(0.60,0.34,4), D(0.75,0.38,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.46}, passer:0, subject:1, involved:'opponent-challenge', exempt:false,
-    via:[{x:0.34, y:0.30, touch:true, label:'challenge for the ball'}],
-    passTarget:{x:0.34,y:0.30},
-    short:'<b>Red #9</b> was in an offside position at the pass and challenged an opponent for the ball.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the pass is played by <b>Red #8</b>.',
-      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
-      'Red #9 runs in and <b>challenges the defender (Blue #3) for the ball</b>, preventing the defender from playing it.',
-      '<b>Red #9 does not need to touch the ball</b> — challenging an opponent for the ball is itself <b>interfering with an opponent</b>.',
+      'Freeze the moment the cross is played by <b>Red #7</b>.',
+      'The second-last opponent is Blue #3, so the offside line runs through him.',
+      '<b>Red #9</b> at the far post is nearer the goal line than both the ball and Blue #3 → <b>offside position</b>.',
+      'He then heads/plays the ball — <b>interfering with play</b>.',
       'Offside offence. Flag it. 🚩'
     ]
   },
@@ -394,33 +613,6 @@ const SCENARIOS = [
     ]
   },
   {
-    id:'save', category:'Deliberate save (gaining advantage)',
-    situation:'Open play. Red #10 shoots — the keeper parries it away.',
-    red:[A(0.50,0.20,10), A(0.43,0.10,9), A(0.22,0.28,8), A(0.78,0.29,7)],
-    blue:[D(0.30,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-save', exempt:false,
-    via:[{x:0.50, y:0.09, touch:true, label:'save by the keeper'}],
-    short:'<b>Red #9</b> was in an offside position at the shot and scored from the keeper\'s save.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the shot is taken by <b>Red #10</b>.',
-      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
-      'The goalkeeper makes a <b>deliberate save</b> (stops a ball going near the goal).',
-      'A save is <b>not</b> a “deliberate play” by an opponent, so Red #9 has <b>gained an advantage</b>. Offside offence. 🚩'
-    ]
-  },
-  {
-    id:'deliberate-play', category:'Deliberate play by opponent',
-    situation:'Open play. A defender gets a deliberate touch on the ball before it reaches the striker.',
-    red:[A(0.50,0.50,8), A(0.40,0.20,9), A(0.72,0.42,10), A(0.20,0.54,7)],
-    blue:[D(0.30,0.30,3), D(0.50,0.34,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
-    via:[{x:0.50, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
-    short:'A defender deliberately played the ball (not a save) — onside.',
-    noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
-    steps:[]
-  },
-  {
     id:'freekick-offside', category:'Free kick — offside',
     situation:'Free kick. Red #6 delivers the ball into the penalty area.',
     red:[A(0.50,0.55,6), A(0.50,0.22,9), A(0.72,0.44,10), A(0.25,0.50,7)],
@@ -436,118 +628,15 @@ const SCENARIOS = [
     ]
   },
   {
-    id:'freekick-onside', category:'Free kick — onside',
-    situation:'Free kick. Red #6 clips the ball over the top of the defence.',
-    red:[A(0.50,0.55,6), A(0.42,0.34,9), A(0.72,0.44,10), A(0.25,0.50,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.55}, passer:0, subject:1, involved:'play', exempt:false,
-    short:'<b>Red #9</b> was onside (behind the second-last defender) at the free kick.',
-    noOffside:'No offside — Red #9 was <b>onside</b> (behind the second-last opponent) when the free kick was taken.',
+    id:'not-involved', category:'Not involved',
+    situation:'Open play. Red #8 passes — but watch which player actually goes for the ball.',
+    red:[A(0.50,0.50,8), A(0.30,0.22,9), A(0.65,0.32,10), A(0.20,0.55,7)],
+    blue:[D(0.30,0.30,3), D(0.55,0.34,4), D(0.72,0.38,5)], gk:GK(0.50,0.06),
+    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'none', exempt:false,
+    passTarget:{x:0.65,y:0.32},
+    short:'<b>Red #9</b> was in an offside position but did not touch the ball or interfere — no offence.',
+    noOffside:'No offside — Red #9 is in an offside position, but he does <b>not</b> touch the ball or interfere with an opponent. Being in an offside position alone is <b>not</b> an offence.',
     steps:[]
-  },
-  {
-    id:'runner-offside', category:'Runner — early sprint, offside',
-    situation:'Open play. Red #9 makes an early sprint as Red #8 plays a through-ball.',
-    red:[A(0.45,0.52,8), A(0.42,0.24,9,{x:0.48,y:0.15}), A(0.72,0.46,10), A(0.20,0.50,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
-    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.48,y:0.17},
-    short:'<b>Red #9</b> was beyond the second-last defender when the through-ball was played — offside.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment <b>Red #8</b> plays the through-ball.',
-      'The second-last opponent is Blue #3, so the offside line runs through him.',
-      '<b>Red #9</b> had already started his run and is nearer the goal line than the line → <b>offside position</b> at the moment of the pass.',
-      'He then plays the ball — <b>interfering with play</b>.',
-      'Offside offence. Flag it. 🚩'
-    ]
-  },
-  {
-    id:'runner-onside', category:'Runner — well-timed run, onside',
-    situation:'Open play. Red #9 times his run as Red #8 plays the pass.',
-    red:[A(0.45,0.52,8), A(0.40,0.30,9,{x:0.48,y:0.15}), A(0.72,0.46,10), A(0.20,0.50,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
-    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.48,y:0.17},
-    short:'<b>Red #9</b> was level with the second-last defender when the ball was played — onside.',
-    noOffside:'No offside — <b>Red #9</b> was <b>level with the second-last opponent</b> when the ball was played. His run was well timed, so he is onside.',
-    steps:[]
-  },
-  {
-    id:'runner-halfway', category:'Runner from halfway line — onside',
-    situation:'Open play. Red #9 starts on the halfway line and bursts forward onto a long ball.',
-    red:[A(0.50,0.60,8), A(0.45,0.50,9,{x:0.48,y:0.32}), A(0.72,0.46,10), A(0.20,0.55,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.60}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.48,y:0.30},
-    short:'<b>Red #9</b> was on the halfway line when the ball was played — onside.',
-    noOffside:'No offside — <b>Red #9</b> was on the <b>halfway line</b> (his own half) when the ball was played, so he cannot be offside. He then runs forward onto the ball.',
-    steps:[]
-  },
-  {
-    id:'short-corner-cross', category:'Short corner → cross (offside)',
-    situation:'Corner taken short to Red #8, who then crosses the ball into the box.',
-    red:[A(0.20,0.14,8), A(0.42,0.10,9,{x:0.45,y:0.07}), A(-0.012,-0.012,7), A(0.70,0.30,10)],
-    blue:[D(0.30,0.16,3), D(0.55,0.18,4), D(0.75,0.20,5)], gk:GK(0.50,0.06),
-    ball:{x:0.20,y:0.14}, ballStart:{x:0.006,y:0.006}, passer:0, subject:1, involved:'play', exempt:false,
-    via:[{x:0.20, y:0.14, touch:true, label:'short corner to Red #8'}],
-    passTarget:{x:0.44,y:0.09},
-    animDur:1500,
-    short:'The corner was taken short, so the exemption ended — <b>Red #9</b> was offside at the cross.',
-    noOffside:'No offside.',
-    steps:[
-      'No offside <b>directly</b> from a corner kick — but this corner was taken <b>short</b>, so the exemption is over.',
-      'The moment to judge is when <b>Red #8</b> plays the ball again (the cross), not the corner itself.',
-      'The second-last opponent is Blue #3, so the line runs through him.',
-      '<b>Red #9</b> is beyond the line at that moment → offside position, and he plays the ball.',
-      'Offside offence. Flag it. 🚩'
-    ]
-  },
-  {
-    id:'penalty-rebound', category:'Penalty rebound — no offside',
-    situation:"Penalty. Red #9's shot rebounds off the post, and Red #10 taps in the rebound.",
-    red:[A(0.50,0.105,9), A(0.62,0.28,10,{x:0.58,y:0.16}), A(0.30,0.32,7), A(0.72,0.36,8)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.37,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.105}, passer:0, subject:1, involved:'none', exempt:true,
-    via:[{x:0.50, y:0.04, touch:true, label:'rebound off the post'}],
-    passTarget:{x:0.58,y:0.16},
-    short:'At a penalty everyone must be behind the ball — <b>Red #10</b> was onside and scored the rebound.',
-    noOffside:'No offside — at a penalty, every other attacker must be <b>behind the ball</b>, so <b>Red #10</b> was onside when the penalty was taken. He can score the rebound.',
-    steps:[]
-  },
-  {
-    id:'offside-mirror', category:'Interfering with play',
-    situation:'Open play. A through-ball is played from the right side.',
-    red:[A(0.55,0.52,11), A(0.50,0.24,9), A(0.28,0.46,10), A(0.80,0.50,7)],
-    blue:[D(0.70,0.32,3), D(0.45,0.36,4), D(0.28,0.40,5)], gk:GK(0.50,0.06),
-    ball:{x:0.55,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.50,y:0.24},
-    short:'<b>Red #9</b> was beyond the second-last defender at the pass, then played the ball.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the ball is played by <b>Red #11</b>.',
-      'The second-last opponent is Blue #3 — the offside line runs through him.',
-      '<b>Red #9</b> is nearer the goal line than <b>both</b> the ball and that defender → <b>offside position</b>.',
-      'He then plays the ball — <b>interfering with play</b>.',
-      'Offside offence. Flag it. 🚩'
-    ]
-  },
-  {
-    id:'offside-farpost', category:'Interfering with play',
-    situation:'Open play. A cross is whipped in toward the far post.',
-    red:[A(0.15,0.25,7), A(0.80,0.10,9), A(0.50,0.30,10), A(0.28,0.36,8)],
-    blue:[D(0.35,0.14,3), D(0.60,0.16,4), D(0.78,0.18,5)], gk:GK(0.50,0.06),
-    ball:{x:0.15,y:0.25}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.80,y:0.10},
-    short:'<b>Red #9</b> was beyond the second-last defender at the cross, then played the ball.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the cross is played by <b>Red #7</b>.',
-      'The second-last opponent is Blue #3, so the offside line runs through him.',
-      '<b>Red #9</b> at the far post is nearer the goal line than both the ball and Blue #3 → <b>offside position</b>.',
-      'He then heads/plays the ball — <b>interfering with play</b>.',
-      'Offside offence. Flag it. 🚩'
-    ]
   },
   {
     id:'level-2', category:'Level = onside',
@@ -558,28 +647,6 @@ const SCENARIOS = [
     passTarget:{x:0.62,y:0.32},
     short:'<b>Red #9</b> was level with the second-last defender (<b>Blue #4</b>) at the pass — onside.',
     noOffside:'No offside — Red #9 is <b>level</b> with the second-last opponent (Blue #4), so he is not in an offside position.',
-    steps:[]
-  },
-  {
-    id:'behind-ball-2', category:'Behind the ball',
-    situation:'Open play. Red #8 has gone past the defence and squares it back.',
-    red:[A(0.45,0.22,8), A(0.55,0.26,9), A(0.75,0.40,10), A(0.25,0.45,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
-    ball:{x:0.45,y:0.22}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.55,y:0.26},
-    short:'<b>Red #9</b> was behind the ball when it was played — onside.',
-    noOffside:'No offside — Red #9 is <b>behind the ball</b> when it is played (and behind the second-last opponent), so he cannot be offside.',
-    steps:[]
-  },
-  {
-    id:'own-half-2', category:'Own half',
-    situation:'Open play. Red plays a long ball from deep in their own half.',
-    red:[A(0.50,0.62,8), A(0.55,0.72,9), A(0.75,0.70,10), A(0.25,0.65,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.72,0.36,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.62}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.55,y:0.72},
-    short:'<b>Red #9</b> was in his own half when the ball was played — no offside.',
-    noOffside:'No offside — Red #9 is in <b>his own half</b>. A player cannot be offside in his own half.',
     steps:[]
   },
   {
@@ -594,86 +661,19 @@ const SCENARIOS = [
     steps:[]
   },
   {
-    id:'throwin-2', category:'Throw-in — no offside',
-    situation:'Throw-in. Red #2 hurls a long throw toward the back post.',
-    red:[A(-0.028,0.40,2), A(0.60,0.10,9), A(0.35,0.30,10), A(0.20,0.50,8)],
-    blue:[D(0.40,0.16,3), D(0.60,0.18,4), D(0.78,0.20,5)], gk:GK(0.50,0.06),
-    ball:{x:-0.028,y:0.40}, passer:0, subject:1, involved:'play', exempt:true,
-    passTarget:{x:0.60,y:0.10},
-    short:'The ball came directly from a throw-in — no offside.',
-    noOffside:'No offside — the ball came <b>directly from a throw-in</b>. There is no offside from a throw-in.',
-    steps:[]
-  },
-  {
-    id:'goalkick-2', category:'Goal kick — no offside',
-    situation:'Goal kick. The keeper launches it long to a deep runner.',
-    red:[A(0.50,0.95,1), A(0.45,0.16,9), A(0.65,0.30,10), A(0.25,0.40,7)],
-    blue:[D(0.35,0.28,3), D(0.55,0.31,4), D(0.75,0.34,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.95}, passer:0, subject:1, involved:'play', exempt:true,
-    passTarget:{x:0.45,y:0.16},
-    short:'The ball came directly from a goal kick — no offside.',
-    noOffside:'No offside — the ball came <b>directly from a goal kick</b>. There is no offside from a goal kick.',
-    steps:[]
-  },
-  {
-    id:'freekick-2', category:'Free kick — offside',
-    situation:'Free kick. Red #6 curls it toward the far post.',
-    red:[A(0.25,0.50,6), A(0.70,0.20,9), A(0.50,0.35,10), A(0.45,0.45,7)],
-    blue:[D(0.30,0.30,3), D(0.55,0.33,4), D(0.75,0.36,5)], gk:GK(0.50,0.06),
-    ball:{x:0.25,y:0.50}, passer:0, subject:1, involved:'play', exempt:false,
-    passTarget:{x:0.70,y:0.20},
-    short:'<b>Red #9</b> was beyond the second-last defender at the free kick, then played the ball.',
+    id:'clear-offside', category:'Interfering with play',
+    situation:'Open play. Red #8 threads a through-ball toward goal.',
+    red:[A(0.45,0.52,8), A(0.50,0.24,9), A(0.72,0.46,10), A(0.20,0.50,7)],
+    blue:[D(0.30,0.32,3), D(0.55,0.36,4), D(0.72,0.40,5)], gk:GK(0.50,0.06),
+    ball:{x:0.45,y:0.52}, passer:0, subject:1, involved:'play', exempt:false,
+    short:'<b>Red #9</b> was beyond the second-last defender when the ball was played, then got involved by playing it.',
     noOffside:'No offside.',
     steps:[
-      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
-      'A free kick is judged <b>like open play</b> — no offside exemption.',
-      '<b>Red #9</b> at the far post is beyond the second-last opponent → offside position, and he plays the ball.',
-      'Offside offence. Flag it. 🚩'
-    ]
-  },
-  {
-    id:'deliberate-play-2', category:'Deliberate play by opponent',
-    situation:'Open play. A defender deliberately heads the ball clear.',
-    red:[A(0.50,0.50,8), A(0.62,0.18,9), A(0.30,0.40,10), A(0.80,0.45,7)],
-    blue:[D(0.35,0.30,3), D(0.62,0.34,4), D(0.78,0.38,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'deliberate-opponent', exempt:false,
-    via:[{x:0.62, y:0.34, touch:true, label:'deliberate touch by Blue #4'}],
-    short:'A defender deliberately headed it clear (not a save) — onside.',
-    noOffside:'No offside — the ball was <b>deliberately played by an opponent</b> (not a save), so Red #9 has not gained an advantage.',
-    steps:[]
-  },
-  {
-    id:'rebound-crossbar', category:'Rebound (gaining advantage)',
-    situation:"Open play. Red #10's shot comes back off the crossbar.",
-    red:[A(0.50,0.20,10), A(0.30,0.08,9), A(0.20,0.30,8), A(0.75,0.32,7)],
-    blue:[D(0.32,0.13,3), D(0.55,0.15,4), D(0.72,0.17,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.20}, passer:0, subject:1, involved:'advantage-rebound', exempt:false,
-    via:[{x:0.50, y:0.015, touch:true, label:'rebound off the crossbar'}],
-    passTarget:{x:0.30,y:0.08},
-    short:'<b>Red #9</b> was in an offside position at the shot and scored off the crossbar rebound.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the shot is taken by <b>Red #10</b>.',
-      '<b>Red #9</b> is in an <b>offside position</b> at that moment.',
-      'The ball <b>rebounds off the crossbar</b> to Red #9, who then plays it.',
-      'Playing a ball that rebounded off the goal frame while in an offside position = <b>gaining an advantage</b>. Offside offence. 🚩'
-    ]
-  },
-  {
-    id:'blocking-freekick', category:'Blocking the keeper',
-    situation:'Free kick. The ball is driven goalwards with an attacker screening the keeper.',
-    red:[A(0.50,0.50,6), A(0.50,0.10,9), A(0.30,0.30,10), A(0.70,0.32,7)],
-    blue:[D(0.32,0.18,3), D(0.55,0.20,4), D(0.72,0.22,5)], gk:GK(0.50,0.06),
-    ball:{x:0.50,y:0.50}, passer:0, subject:1, involved:'opponent-blocking', exempt:false,
-    passTarget:{x:0.50,y:0.04},
-    short:'<b>Red #9</b> was in an offside position at the free kick and blocked the keeper\'s view.',
-    noOffside:'No offside.',
-    steps:[
-      'Freeze the moment the free kick is taken by <b>Red #6</b>.',
-      '<b>Red #9</b> is in an <b>offside position</b> (nearer the goal line than the ball and the second-last opponent).',
-      'Red #9 stands directly in front of the goalkeeper, clearly <b>blocking the keeper’s line of vision</b>.',
-      '<b>Touching the ball is not required</b> — obstructing the keeper is <b>interfering with an opponent</b>.',
-      'Offside offence. Flag it. 🚩'
+      'Freeze the moment the ball is played by <b>Red #8</b>.',
+      'Find the <b>second-last opponent</b> — the defender nearest the goal line after the goalkeeper. The offside line is drawn level with them (dashed line).',
+      '<b>Red #9</b> has part of his body nearer to the goal line than <b>both</b> the ball and that second-last opponent → he is in an <b>offside position</b>.',
+      'He then plays the ball — that is <b>interfering with play</b>.',
+      'Offside position + involvement = <b>offside offence</b>. Flag it. 🚩'
     ]
   }
 ];
@@ -938,7 +938,7 @@ const SCENARIO_I18N = {
     'save': {
       category: 'Умышленный сейв (получение преимущества)',
       situation: 'Открытая игра. Красный №10 бьёт — вратарь отбивает мяч.',
-      short:'<b>Красный №9</b> был в положении вне игры в момент удара и забил после сейва вратаря.',
+      short:'<b>Красный №9</b> был в положении вне игры в момент удара и забил после сейва вратаря — сейв не отменяет офсайд.',
       noOffside: 'Нет офсайда.',
       steps: [
         'Зафиксируйте момент удара <b>Красного №10</b>.',
@@ -950,7 +950,7 @@ const SCENARIO_I18N = {
     'deliberate-play': {
       category: 'Умышленная игра соперника',
       situation: 'Открытая игра. Защитник умышленно касается мяча до того, как он дойдёт до нападающего.',
-      short:'Защитник сознательно сыграл в мяч (не сейв) — в игре.',
+      short:'Защитник сознательно сыграл в мяч (не сейв) — умышленная игра отменяет офсайд.',
       noOffside: 'Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества.',
       steps: []
     },
@@ -1103,7 +1103,7 @@ const SCENARIO_I18N = {
     'deliberate-play-2': {
       category: 'Умышленная игра соперника',
       situation: 'Открытая игра. Защитник умышленно выбивает мяч головой.',
-      short:'Защитник сознательно выбил мяч головой (не сейв) — в игре.',
+      short:'Защитник сознательно выбил мяч головой (не сейв) — умышленная игра отменяет офсайд.',
       noOffside: 'Нет офсайда — мяч был <b>умышленно сыгран соперником</b> (не сейв), поэтому Красный №9 не получил преимущества.',
       steps: []
     },
